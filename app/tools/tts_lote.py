@@ -135,8 +135,8 @@ def piloto():
     steps = [s for s in lesson["steps"] if s["id"] in ("s03", "s04", "s05")]
     segs = list({audio.key(s): s for s in audio.segments_of_lesson({"steps": steps})}.values())  # sem repetidas
     cfg = audio.load_config()
-    out = audio.OUT.parent / "audio-piloto"
-    out.mkdir(exist_ok=True)
+    out = audio.ORIG / "pilotos"
+    out.mkdir(parents=True, exist_ok=True)
     print(f"{len(segs)} falas numa requisição:")
     for s in segs:
         print(f"  {SPEAKERS[s['lang']]:6} {'(devagar) ' if s['slow'] else ''}{s['text']}")

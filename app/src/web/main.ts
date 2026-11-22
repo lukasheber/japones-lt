@@ -2,7 +2,7 @@
 import { Engine } from "../engine/engine";
 import type { Status } from "../engine/ports";
 import type { Lesson } from "../engine/types";
-import { ServerAI, ServerLog, WebMic, WebPlayer } from "./adapters";
+import { OPUS, ServerAI, ServerLog, WebMic, WebPlayer } from "./adapters";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -65,6 +65,7 @@ async function start(from: number) {
   $("title").textContent = `${lesson.lesson} · ${lesson.title}`;
   $("heard").textContent = "";
   const log = await ServerLog.start(lesson.lesson, lesson.version);
+  log.event({ type: "client", opus: OPUS });
   const ids = lesson.steps.map((s) => s.id);
   engine = new Engine(lesson, { player, mic, ai: new ServerAI(), log, onStatus: (s) => status(s, ids) });
   try {

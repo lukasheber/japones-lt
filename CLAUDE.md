@@ -11,6 +11,8 @@ roteiro/
   curso.yaml            panorama: conceitos, dependências, transferências do português, vocabulário
   plano.yaml            lições 01–10: o que cada uma introduz, revisita e antecipa
   licao-01.yaml         lição de referência para o gerador (passa no validador)
+  regras-do-gerador.md  todas as regras de escrita de lição (fonte única; o briefing inclui inteiro)
+  briefing.py           monta o briefing da lição NN para o agente criador de lições
   roteiro.schema.json   schema de curso, plano e lição
   validar.py            schema + regras do método
   requirements.txt      pyyaml, jsonschema
@@ -20,7 +22,10 @@ app/                    fase 1: lição jogável no celular, na rede local
   src/engine/           motor sem plataforma: types, ports (Player, Mic, AI, Log), match (comparação), engine
   src/web/              adaptadores do navegador (player, microfone + VAD por energia, servidor) e tela
   public/               index.html, app.js (gerado por npm run build), audio/ (gerado pelo script)
-  tools/audio.py        autoria do áudio: gerar | conferir | audicao; config em audio-config.json
+  tools/audio.py        autoria do áudio: gerar | recortar | conferir | audicao; config em audio-config.json
+  tools/alinhar.py      alinhamento forçado (faster-whisper) para cortar cada fala de um trecho
+  tools/tts_lote.py     várias falas numa requisição (Interactions API, dois falantes)
+  audio-originais/      respostas do TTS inteiras, sem corte, + indice.json (onde cada fala está); fora do git
   test/                 vitest: comparação com transcrições reais e o motor com aluno falso
 teste-transcricao/
   amostras.md           as 30 frases gravadas para o teste (+ amostras-extras.json)
@@ -43,6 +48,12 @@ Validar sempre depois de mexer em qualquer arquivo do roteiro:
 pip install -r roteiro/requirements.txt
 python roteiro/validar.py roteiro/curso.yaml roteiro/plano.yaml roteiro/licao-*.yaml
 ```
+
+Criar uma lição: `/criar-licao NN` (agente `.claude/agents/criador-de-licao.md`, que roda `python roteiro/briefing.py NN`, escreve `roteiro/licao-NN.yaml` e valida). O áudio só depois que o aluno aprovar o texto.
+
+Áudio: **sempre guardar o original não cortado** (`app/audio-originais/`, com o índice dos cortes); as peças publicadas saem dele em **Opus** (`.webm`, preferido) e `.m4a` (reserva para navegador sem Opus) e podem ser refeitas com `audio.py recortar` sem gastar cota. O manifest guarda o nome sem extensão; o app escolhe o formato. O áudio da lição 01 ainda é o antigo (.m4a, sem índice): regenerar com `audio.py gerar`.
+
+Repositório: https://github.com/lukasheber/japones-lt (privado). Fora do git: `.env`, áudio gerado, originais, sessões e gravações da voz do aluno.
 
 Rodar o app (fase 1):
 

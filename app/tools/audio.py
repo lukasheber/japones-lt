@@ -3,6 +3,7 @@
     python app/tools/audio.py gerar [roteiro/licao-01.yaml ...]   # padrão: todas as lições
     python app/tools/audio.py conferir                            # transcreve de volta e aponta divergências
     python app/tools/audio.py audicao                             # amostras de várias vozes para escolher
+    python app/tools/audio.py recortar                            # refaz as peças a partir dos originais
 
 Configuração em app/audio-config.json (motor, modelo e voz por língua).
 Cada arquivo é nomeado pelo hash de (motor, modelo, voz, língua, slow, texto):
@@ -267,24 +268,88 @@ def chunks(segs: list[dict], max_lines: int, max_chars: int) -> list[list[dict]]
     return out
 
 
+# Originais: toda resposta do TTS fica inteira, sem corte, fora do que o servidor publica, com um
+# índice de onde cada fala está. As peças publicadas (Opus e, de reserva, m4a) saem dos originais e
+# podem ser refeitas a qualquer momento (`audio.py recortar`) sem gastar cota.
+ORIG = APP / "audio-originais"
+INDEX = ORIG / "indice.json"
+
+
+def stem(seg: dict, cfg: dict) -> str:
+    return Path(file_name(seg, cfg)).stem
+
+
+def formats(cfg: dict) -> list[str]:
+    return cfg.get("formats", ["webm", "m4a"])  # webm = Opus (preferido); m4a = reserva
+
+
+def published(seg: dict, cfg: dict) -> bool:
+    return (OUT / f"{stem(seg, cfg)}.{formats(cfg)[0]}").exists()
+
+
+def encode(src: Path, start: float | None, end: float | None, out_stem: str, cfg: dict) -> None:
+    """Corta [start, end] do original, tira silêncio das pontas e grava em cada formato."""
+    cut = ["-ss", f"{start:.3f}", "-to", f"{end:.3f}"] if start is not None else []
+    trim = ("silenceremove=start_periods=1:start_threshold=-50dB,areverse,"
+            "silenceremove=start_periods=1:start_threshold=-50dB,areverse")
+    codecs = {"webm": ["-c:a", "libopus", "-b:a", "32k", "-ar", "48000"], "m4a": ["-c:a", "aac", "-b:a", "64k"]}
+    for fmt in formats(cfg):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), *cut, "-af", trim, "-ac", "1",
+                        *codecs[fmt], str(OUT / f"{out_stem}.{fmt}")], check=True)
+
+
+def load_index() -> dict:
+    return json.loads(INDEX.read_text(encoding="utf-8")) if INDEX.exists() else {}
+
+
+def save_index(idx: dict) -> None:
+    INDEX.write_text(json.dumps(idx, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def write_manifest(segs: list[dict], cfg: dict) -> dict:
+    """chave da fala → nome sem extensão (o app escolhe .webm se o navegador tocar Opus, senão .m4a)."""
+    manifest = {key(s): stem(s, cfg) for s in segs if published(s, cfg)}
+    (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return manifest
+
+
+def recut() -> None:
+    """Refaz todas as peças publicadas a partir dos originais (mudou formato, corte ou folga)."""
+    cfg = load_config()
+    OUT.mkdir(parents=True, exist_ok=True)
+    n = 0
+    for orig, entry in load_index().items():
+        for f in entry["falas"]:
+            encode(ORIG / orig, f.get("inicio"), f.get("fim"), f["stem"], cfg)
+            n += 1
+    print(f"{n} peças refeitas a partir dos originais")
+
+
 def generate_chunks(paths: list[Path], only_chunks: int | None = None) -> None:
     """Gera o áudio em trechos (uma requisição por trecho), corta cada fala pelo alinhamento."""
+    import datetime
     import tts_lote
     import alinhar
 
     cfg = load_config()
     k = api_key()
     OUT.mkdir(parents=True, exist_ok=True)
-    work = OUT.parent / "audio-trechos"
-    work.mkdir(exist_ok=True)
+    ORIG.mkdir(exist_ok=True)
+    idx = load_index()
     tts_lote.STYLE = {"pt": "", "ja": ""}
     tts_lote.STYLE_SLOW = ""
     tts_lote.SEP = ""
     segs = all_segments(paths)  # ordem da fala, sem repetidas
     # um arquivo por fala distinta (sem estilo, "slow" e normal são o mesmo arquivo)
-    todo = list({file_name(s, cfg): s for s in segs if not (OUT / file_name(s, cfg)).exists()}.values())
+    todo = list({stem(s, cfg): s for s in segs if not published(s, cfg)}.values())
     print(f"{len(segs)} falas, {len(todo)} para gerar", flush=True)
     review = []
+
+    def register(orig: Path, falas: list[dict]) -> None:
+        idx[orig.name] = {"modelo": cfg["model"], "vozes": cfg["voices"],
+                          "data": datetime.datetime.now().isoformat(timespec="seconds"), "falas": falas}
+        save_index(idx)
+
     for round_ in (1, 2):  # a segunda rodada refaz as falas que sumiram na primeira
         if not todo:
             break
@@ -298,14 +363,18 @@ def generate_chunks(paths: list[Path], only_chunks: int | None = None) -> None:
                 # uma fala por requisição, voz única, sem corte
                 for s in group:
                     try:
-                        save_audio(synthesize(s, cfg["voices"][s["lang"]], cfg["model"], k, False), OUT / file_name(s, cfg))
+                        orig = ORIG / f"{stem(s, cfg)}-unico.wav"
+                        if not orig.exists():
+                            orig.write_bytes(synthesize(s, cfg["voices"][s["lang"]], cfg["model"], k, False))
+                        encode(orig, None, None, stem(s, cfg), cfg)
+                        register(orig, [{"key": key(s), "stem": stem(s, cfg), "inicio": None, "fim": None}])
                     except Exception as e:  # noqa: BLE001
                         print(f"  {key(s)[:50]}: ERRO {str(e)[:200]}", flush=True)
                         missing.append(s)
                 print(f"  trecho {gi}/{len(groups)}: {len(group)} falas, uma por requisição", flush=True)
                 continue
             h = hashlib.sha1(json.dumps([key(s) for s in group], ensure_ascii=False).encode()).hexdigest()[:10]
-            wav = work / f"r{round_}-{gi:02d}-{h}.wav"
+            wav = ORIG / f"trecho-{h}.wav"
             try:
                 if not wav.exists():
                     wav.write_bytes(tts_lote.request(cfg["model"], group, cfg["voices"], k))
@@ -316,21 +385,21 @@ def generate_chunks(paths: list[Path], only_chunks: int | None = None) -> None:
                 missing += group
                 continue
             bounds, miss, scores, _ = alinhar.split(wav, [s["text"] for s in group])
+            falas = []
             for i, s in enumerate(group):
                 if i in miss:
                     missing.append(s)
                     continue
                 a, b = bounds[i]
-                piece = work / "peca.wav"
-                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-ss", f"{a:.3f}", "-to", f"{b:.3f}",
-                                str(piece)], check=True)
-                save_audio(piece.read_bytes(), OUT / file_name(s, cfg))
+                encode(wav, a, b, stem(s, cfg), cfg)
+                falas.append({"key": key(s), "stem": stem(s, cfg), "inicio": round(a, 3), "fim": round(b, 3),
+                              "reconhecido": round(scores[i], 2)})
                 if scores[i] < 0.5 and not (s["lang"] == "ja" and len(s["text"]) <= 6):
                     review.append((key(s), scores[i]))
+            register(wav, falas)
             print(f"  trecho {gi}/{len(groups)}: {len(group)} falas, {len(miss)} faltando", flush=True)
         todo = missing
-    manifest = {key(s): file_name(s, cfg) for s in segs if (OUT / file_name(s, cfg)).exists()}
-    (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    manifest = write_manifest(segs, cfg)
     print(f"manifest: {len(manifest)} de {len(segs)} falas")
     if todo:
         print("FALTANDO depois de 2 rodadas:", *[key(s)[:70] for s in todo], sep="\n  ")
@@ -428,7 +497,7 @@ def audition(workers: int) -> None:
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("action", choices=["gerar", "conferir", "audicao"])
+    p.add_argument("action", choices=["gerar", "conferir", "audicao", "recortar"])
     p.add_argument("lessons", nargs="*")
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--check-model", default="gemini-4-hydrogen")
@@ -441,6 +510,8 @@ def main():
             generate_chunks(paths, a.only_chunks)
         else:
             generate(paths, a.workers, a.fill_model)
+    elif a.action == "recortar":
+        recut()
     elif a.action == "conferir":
         check(paths, a.check_model, a.workers)
     else:

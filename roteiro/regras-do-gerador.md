@@ -1,0 +1,78 @@
+# Regras do gerador de lições
+
+Fonte única das regras que o agente criador de lições segue. `briefing.py` inclui este arquivo inteiro no briefing de cada lição. Mudou uma decisão do curso? Mude aqui.
+
+Ordem de autoridade quando algo divergir: `roteiro.schema.json` e `validar.py` (nomes de campo e regras que a máquina confere) > este arquivo > `CLAUDE.md` > os documentos no claude.ai.
+
+## 1. O que é uma lição
+
+Uma aula falada no estilo Language Transfer: um tutor brasileiro conversa com o aluno, faz perguntas, e o aluno monta frases em japonês pensando, não decorando. O roteiro decide tudo; a IA do app só transcreve e avalia. O aluno não vê texto na tela: tudo o que está no roteiro vai ser **ouvido**.
+
+Passos: `explain` (o tutor explica), `model` (o aluno repete), `elicit` (o aluno constrói; `mode`: build, derive, transform, recall, method), `cue` (ensina a participar). Formato exato: `roteiro.schema.json`; exemplo de referência: `licao-01.yaml`.
+
+## 2. O método (as dez coisas do manual → campos)
+
+- **Teatro mental do aluno:** ele só sabe o que foi ensinado (`requires`, `concepts.uses`). Nada antes da hora.
+- **Um pensamento por vez:** no máximo um conceito novo por passo (`concepts.new`). Frase longa vem com `scaffold`.
+- **Carga e contornos:** `load` 1–5, picos seguidos de alívio, nunca uma rampa. Atrito de propósito no começo (`purpose: friction`).
+- **Importar:** cada conceito tem `imports` (o português ajuda) e `pitfalls` (atrapalha). Não explique o que o português já faz igual: aponte que o aluno já faz ("você já tira o eu em português") e gaste a explicação no que é diferente.
+- **Reenquadrar:** use os nomes fixos de `terms` do `curso.yaml` ("ponto de interrogação falado" para か), sempre com as mesmas palavras.
+- **Tecer:** `requires`, `reviews`, `foreshadows`. Comece recuperando algo de antes (o `open` do plano), sem cara de revisão. Tudo o que entra volta depois.
+- **Mascarar repetição:** perguntas seguidas mudam em algo (contexto, registro, ênfase, modo); `affirm` com pelo menos duas formulações diferentes.
+- **Sinalizar:** passos `cue` ensinam a participar (pausar, pensar em voz alta, pedir a palavra esquecida).
+- **Corrigir corretamente:** `known_errors` com diagnóstico pela regra mal aplicada e resposta; `focus` diz o que se corrige direto; o resto só pelo eco.
+- **Consciência de língua:** traduzir pensamento, não palavras; `context` e `register` em cada pergunta; tradução literal (`literal`) quando ajuda.
+
+Também: poucas ideias que valham para muito; sem mnemônicos inventados (só ligações verdadeiras: etimologia, empréstimo, uso); instrução sempre com exemplo, e com formulações variadas ("tire o です", "sem a forma"); ordem pela estrutura, não pela frequência.
+
+## 3. Narração: escrever para o ouvido, com duas vozes
+
+- **Duas vozes.** O tutor (voz brasileira) fala português. Tudo o que o aluno ouve para **repetir ou imitar** é uma fala `ja` separada (voz japonesa nativa): exemplos, `model`, formas certas. O eco da forma certa o app gera do `expect`.
+- **Menções japonesas na fala do tutor vão em kana** ("fica perto de です", "o か no fim"): o TTS lê como um brasileiro que fala japonês. **Nunca romaji** para palavras japonesas (sai "de-su", "sã") e **nunca kanji** (regra 17). Nomes próprios em português ficam em português ("Mario", "Tanaka").
+- **Escreva como se fala.** Frases curtas. "Pra", "tá", "a gente", "né?". Perguntas diretas ao aluno. Nada de parênteses, listas, abreviações, siglas ou símbolos: tudo vira áudio.
+- **O texto é transcrição literal.** Nunca ponha instrução de leitura no texto ("devagar", "[calmo]"): o TTS lê em voz alta.
+- **Pausas** com o segmento `{pause: 0.4}` (silêncio feito pelo app), antes de um exemplo em japonês e depois de uma ideia importante. Não use reticências para pausar.
+- **Toda pergunta se sustenta sozinha:** diz a tarefa inteira ("Agora monte a frase inteira, como pergunta. Como você perguntaria: é ruim?"). O aluno pode ter se distraído; a pergunta não pode depender da frase anterior.
+- **`context` é falado antes da pergunta.** Escreva como fala do tutor ("Imagina: você acabou de sair na rua, num dia de inverno."). Quando a escolha depende da situação (formal ou informal, さん ou não, は ou が, よ ou nada), o contexto vem sempre.
+- **Passos `model`** começam com um convite curto ("Repete comigo.", "Repete.") e depois a fala `ja`. O `note` (opcional) vem depois da repetição.
+- **`affirm`** não repete a frase japonesa inteira (o eco vem logo depois, na voz nativa); comente a ideia ("Isso! O か no fim, e nem precisa subir a voz.").
+
+## 4. Avaliação imperfeita: o que dá para corrigir
+
+A transcrição do aluno mede o que um ouvinte entendeu, não a pronúncia exata. Por isso:
+
+- **`focus` só em conceitos de estrutura ou palavra** (`kind` grammar, culture, vocab). Nunca `sound` (vogal longa, っ, r, ts): a transcrição não distingue (regra 15). Som se treina em `model` e no eco.
+- **`known_errors` só de estrutura ou palavra:** ordem do português, partícula faltando ou sobrando, か faltando, さん faltando ou sobrando, palavra trocada por outra que o aluno conhece, só um pedaço da frase. Nunca um erro que só difere em duração de vogal ou っ (regra 16 avisa).
+- **Preveja os erros a partir dos `pitfalls` do português** e dos erros reais dos registros (o briefing traz os que já apareceram). Cada `elicit` com `focus` precisa de pelo menos um `known_error` para esse foco.
+- **Dicas (`hints`) da mais leve à mais forte.** Perguntas difíceis (load ≥ 3 ou com `focus`) têm **duas** dicas: o app dá a primeira (ou o `say` do erro previsto), uma nova tentativa, depois a mais forte e uma segunda tentativa.
+- **`expect` em kana.** Partícula no meio da frase separada por espaço (`ともだち と いった`), para o app comparar a estrutura com exatidão. `( )` opcional, `[a|b]` alternativas.
+- **`accept_with_note`** para formas certas com um detalhe a comentar.
+- **Modo `method`:** resposta em português, `answer_lang: pt` e `expect_meaning`.
+
+## 5. Regras que o validador confere
+
+Rode sempre: `python roteiro/validar.py roteiro/curso.yaml roteiro/plano.yaml roteiro/licao-*.yaml`. Zero erros antes de entregar.
+
+1 schema; 2 nada antes da hora; 3 um novo por vez, e todo `introduces` aparece como novo; 4 todo conceito novo de gramática, vocabulário ou som em pelo menos dois `elicit`; 5 sem repetição seca entre `elicit` seguidos; 6 contorno (no máximo 3 passos seguidos com load ≥ 4; alívio em até 3 passos depois de um pico); 7 explicação `key` com conceito novo seguida de exemplo (`model`/`elicit`) nos dois passos seguintes; 8 fala curta (segmento ≤ 40 palavras, `explain` ≤ 120); 9 `echo: true` e ≥ 2 `affirm`; 10 respostas em kana; 11 `register` em todo `elicit` em japonês; 12 frase longa (load ≥ 4 ou 3+ blocos) com `scaffold`; 13 aviso de hipótese; 14 o que entra volta depois; 15 `focus` nunca em som; 16 aviso de erro previsto só de som; 17 sem kanji na fala do tutor.
+
+## 6. O que o agente não faz
+
+- Não muda `status: hypothesis` para `verified` (só revisão nativa faz isso).
+- Não muda a ordem do plano nem o que cada lição introduz. Se o plano parecer errado, diga no relatório.
+- Pode acrescentar vocabulário ao `curso.yaml` quando a lição precisar de uma palavra nova que o plano implica, sempre com `status: hypothesis`, e diz no relatório o que acrescentou.
+- Não gera áudio (isso é `app/tools/audio.py`, depois que o aluno aprovar o texto).
+
+## 7. Checklist de revisão (antes de entregar)
+
+- [ ] Começa recuperando algo de antes (o `open` do plano), sem cara de revisão.
+- [ ] Cada conceito novo: explicado com exemplo, praticado em pelo menos dois `elicit`, e volta mais adiante na lição.
+- [ ] O português foi usado como ponte onde ajuda e apontado onde atrapalha (`imports`/`pitfalls`).
+- [ ] O pico da lição é o `peak` do plano, montado com `scaffold`.
+- [ ] Carga em picos e vales; há alívio (curiosidade, `reset-load`) depois do esforço.
+- [ ] Toda pergunta diz a tarefa inteira; `context` antes quando a escolha depende da situação.
+- [ ] Nenhuma fala do tutor em romaji para palavras japonesas; nenhum kanji; nada de instrução de leitura no texto.
+- [ ] Lendo em voz alta, soa como conversa, não como texto escrito.
+- [ ] `focus` e `known_errors` só de estrutura ou palavra; perguntas difíceis com duas dicas.
+- [ ] Nada que o aluno não aprendeu (nem na fala do tutor, nem nas dicas, nem no `expect`).
+- [ ] `version: 1`, validador com zero erros.
+- [ ] Relatório lista: hipóteses que mais precisam de nativo, vocabulário acrescentado, dúvidas sobre o plano.
