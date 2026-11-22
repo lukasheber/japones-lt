@@ -1,0 +1,480 @@
+# Panorama do curso: conceitos das lições 1 a 10.
+# Tudo começa como hypothesis; vira verified depois de conferido com nativo.
+# Base das afirmações: aula-teste de japonês do LT (faixas 1–8), ainda sem revisão nativa.
+course: japones-pt
+version: 1
+base_lang: pt-BR
+target_lang: ja
+voices:
+  pt: pt-BR-Chirp3-HD-XXX        # escolher ouvindo
+  ja: ja-JP-Chirp3-HD-XXX
+
+terms:                           # nomes fixos que o curso usa (reenquadramentos)
+  - id: spoken-question-mark
+    pt: "ponto de interrogação falado"
+    for: "か"
+  - id: spoken-exclamation-mark
+    pt: "ponto de exclamação falado"
+    for: "よ"
+  - id: spoken-quotation-marks
+    pt: "aspas faladas"
+    for: "と depois de uma citação"
+  - id: less-form
+    pt: "informal é menos forma"
+    for: "tirar です e か no registro informal"
+  - id: comes-after
+    pt: "partícula é uma preposição que vem depois"
+    for: "と, を, は, が"
+
+concepts:
+  # ---------- Lição 01
+  - id: desu
+    kind: grammar
+    summary: "です cobre é/sou/está/são no registro formal, e vem no fim"
+    requires: []
+    imports: ["o aluno já sabe que 'sou', 'é', 'são' são formas de um verbo só; em japonês é uma palavra só"]
+    pitfalls: ["pôr です antes do complemento, na ordem do português (です リー)"]
+    status: hypothesis
+  - id: omit-subject
+    kind: grammar
+    summary: "o japonês não diz o que o contexto já diz: eu, ele, isso, eles"
+    requires: [desu]
+    imports: ["o português já diz 'Sou o Lee' sem 'eu' e 'É o Mario' sem 'ele'"]
+    pitfalls: ["achar que precisa de uma palavra para 'eles' quando muda a pessoa"]
+    status: hypothesis
+  - id: san
+    kind: culture
+    summary: "さん depois do nome de alguém de fora do seu grupo; nunca para si mesmo"
+    requires: [desu]
+    pitfalls: ["usar さん sempre, como 'senhor' em qualquer situação", "usar さん para si mesmo"]
+    status: hypothesis
+  - id: ii
+    kind: vocab
+    summary: "いい: bom (qualidade, saúde); não é 'gostoso' (isso é おいしい)"
+    requires: []
+    pitfalls: ["usar いい para comida gostosa"]
+    status: hypothesis
+  - id: long-vowel
+    kind: sound
+    summary: "vogal longa dura duas batidas e muda o sentido (ビール cerveja, ビル prédio)"
+    requires: [ii]
+    pitfalls: ["o português não distingue duração de vogal: いい sai como い"]
+    status: hypothesis
+  - id: ii-refusal
+    kind: culture
+    summary: "いいです (e いい, no informal) também recusa: 'estou bem, obrigado'"
+    requires: [ii, desu]
+    imports: ["o português também recusa com 'tô bem' e 'tá bom'"]
+    status: hypothesis
+  - id: warui
+    kind: vocab
+    summary: "わるい: ruim de qualidade ou de caráter; ruim de sabor é まずい"
+    requires: []
+    pitfalls: ["usar わるい para comida de gosto ruim"]
+    status: hypothesis
+  - id: r-tap
+    kind: sound
+    summary: "o r japonês é o r de 'caro', nunca o de 'rato'"
+    requires: []
+    imports: ["o r entre vogais do português ('arara', 'caro') já é esse som"]
+    pitfalls: ["ler ら/る como o r forte do começo de palavra"]
+    status: hypothesis
+  - id: ka
+    kind: grammar
+    summary: "か no fim faz a pergunta no registro formal; a voz não precisa subir"
+    requires: [desu]
+    imports: ["o português pergunta só com a voz; o informal japonês faz igual (lição 02)"]
+    pitfalls: ["fazer a pergunta formal só com a entonação, como em português"]
+    status: hypothesis
+  - id: samui
+    kind: vocab
+    summary: "さむい: frio do tempo ou do corpo; frio ao toque é つめたい"
+    requires: []
+    pitfalls: ["usar さむい para comida ou objeto frio"]
+    status: hypothesis
+
+  # ---------- Lição 02
+  - id: informal
+    kind: grammar
+    summary: "registro informal: menos forma; sem です, e a pergunta é só com a voz"
+    requires: [desu, ka]
+    imports: ["pergunta só com a voz, como no português"]
+    pitfalls: ["manter です ou か por hábito em frase informal"]
+    status: hypothesis
+  - id: ka-informal-nuance
+    kind: grammar
+    summary: "か numa frase informal não pergunta neutro: soa afiado ou surpreso ('ah, é frio pra você, é?')"
+    requires: [informal]
+    pitfalls: ["usar か no informal achando que só faz pergunta"]
+    status: hypothesis
+  - id: tabemono
+    kind: vocab
+    summary: "たべもの: comida; たべ (comer) + もの (coisa)"
+    requires: []
+    status: hypothesis
+  - id: adj-before-noun
+    kind: grammar
+    summary: "o adjetivo vem antes do nome: いい たべもの"
+    requires: [ii, tabemono]
+    pitfalls: ["seguir o português: comida boa → たべもの いい"]
+    status: hypothesis
+  - id: yo
+    kind: grammar
+    summary: "よ no fim dá ênfase, aviso, surpresa ou contradição; vale no formal e no informal"
+    requires: [desu]
+    imports: ["o português faz isso com a voz ou com 'viu', 'ué', 'olha'"]
+    pitfalls: ["achar que よ é pergunta porque vem no fim, como か"]
+    status: hypothesis
+  - id: mazui
+    kind: vocab
+    summary: "まずい: ruim de sabor"
+    requires: [warui]
+    pitfalls: ["usar わるい para comida de gosto ruim"]
+    status: hypothesis
+  - id: tsumetai
+    kind: vocab
+    summary: "つめたい: frio ao toque (comida, objeto) e frio de caráter"
+    requires: [samui]
+    imports: ["'frio' em português também serve para pessoa: aqui o japonês escolhe つめたい"]
+    pitfalls: ["usar さむい para comida fria"]
+    status: hypothesis
+  - id: ts-sound
+    kind: sound
+    summary: "o som つ: t e s juntos, como em 'tsunami'"
+    requires: []
+    pitfalls: ["ler つ como 'tu' ou 'su'"]
+    status: hypothesis
+  - id: byuffe
+    kind: vocab
+    summary: "ビュッフェ: bufê; tem uma pausa antes do fe"
+    requires: []
+    status: hypothesis
+
+  # ---------- Lição 03
+  - id: itta-said
+    kind: vocab
+    summary: "いった: disse (informal); vale para qualquer pessoa"
+    requires: [informal]
+    status: hypothesis
+  - id: sokuon
+    kind: sound
+    summary: "consoante dupla (っ) é uma pausa de uma batida: いった, ビュッフェ"
+    requires: []
+    pitfalls: ["o português não tem essa pausa: いった sai como いた"]
+    status: hypothesis
+  - id: to-quote
+    kind: grammar
+    summary: "と depois de uma citação, antes de いった: 'está frio, aspas, disse'"
+    requires: [itta-said]
+    pitfalls: ["seguir o português: いった antes da citação"]
+    status: hypothesis
+  - id: quote-register
+    kind: grammar
+    summary: "a citação mantém o registro de quem falou: さむいです と いった numa conversa informal"
+    requires: [to-quote, informal]
+    pitfalls: ["tirar o です da citação porque a conversa é informal"]
+    status: hypothesis
+  - id: tomodachi
+    kind: vocab
+    summary: "ともだち: amigo, amiga, amigos"
+    requires: []
+    status: hypothesis
+  - id: omit-possessive
+    kind: grammar
+    summary: "meu, seu, dele também ficam de fora quando o contexto diz"
+    requires: [tomodachi, omit-subject]
+    pitfalls: ["procurar uma palavra para 'meu' em ともだち"]
+    status: hypothesis
+
+  # ---------- Lição 04
+  - id: particles
+    kind: grammar
+    summary: "partículas vêm depois da palavra que elas afetam e fazem vários trabalhos"
+    requires: [to-quote]
+    imports: ["o aluno já conhece か, よ e と como 'pontuação falada'"]
+    pitfalls: ["achar que cada partícula tem um só sentido"]
+    status: hypothesis
+  - id: to-with
+    kind: grammar
+    summary: "と depois de um nome: com (ともだちと = com o amigo)"
+    requires: [particles, tomodachi]
+    pitfalls: ["pôr と antes do nome, como 'com' em português"]
+    status: hypothesis
+  - id: to-and
+    kind: grammar
+    summary: "と entre dois nomes: e (ともだちと たべもの)"
+    requires: [to-with]
+    status: hypothesis
+  - id: itta-went
+    kind: vocab
+    summary: "いった também é 'foi' (informal); só o contexto separa de 'disse'"
+    requires: [itta-said]
+    status: hypothesis
+  - id: verb-final
+    kind: grammar
+    summary: "o verbo vem no fim da frase"
+    requires: []
+    pitfalls: ["ordem do português: verbo no meio"]
+    status: hypothesis
+  - id: dare
+    kind: vocab
+    summary: "だれ: quem"
+    requires: []
+    status: hypothesis
+  - id: dareka
+    kind: grammar
+    summary: "palavra interrogativa + か = 'algum/alguém': だれ → だれか"
+    requires: [dare, ka]
+    imports: ["'alguém' é a resposta que não responde a 'quem?'"]
+    status: hypothesis
+  - id: doko
+    kind: vocab
+    summary: "どこ: onde"
+    requires: []
+    status: hypothesis
+  - id: dokoka
+    kind: vocab
+    summary: "どこか: algum lugar"
+    requires: [doko, dareka]
+    status: hypothesis
+  - id: nani
+    kind: vocab
+    summary: "なに: o quê"
+    requires: []
+    status: hypothesis
+  - id: nanika
+    kind: vocab
+    summary: "なにか: alguma coisa"
+    requires: [nani, dareka]
+    status: hypothesis
+
+  # ---------- Lição 05
+  - id: masu-form
+    kind: grammar
+    summary: "todo verbo tem uma forma formal terminada em ます (o u quase some)"
+    requires: [verb-final]
+    status: hypothesis
+  - id: taberu
+    kind: vocab
+    summary: "comer: たべます (formal), たべる (informal)"
+    requires: [tabemono]
+    status: hypothesis
+  - id: u-form
+    kind: grammar
+    summary: "a forma informal do verbo termina em -u: たべる, のむ"
+    requires: [masu-form, informal]
+    pitfalls: ["usar ます com か numa conversa informal"]
+    status: hypothesis
+  - id: no-future
+    kind: grammar
+    summary: "não há futuro: o presente e o contexto bastam (たべます = come / vai comer)"
+    requires: [masu-form]
+    imports: ["o português também usa o presente para o futuro: 'amanhã eu janto com ela'"]
+    status: hypothesis
+  - id: plural-context
+    kind: grammar
+    summary: "o plural também fica no contexto: のみもの = bebida ou bebidas"
+    requires: [omit-subject]
+    status: hypothesis
+  - id: nomimono
+    kind: vocab
+    summary: "のみもの: bebida; のみ (beber) + もの (coisa)"
+    requires: []
+    status: hypothesis
+  - id: mono-derivation
+    kind: grammar
+    summary: "たべもの/たべます e のみもの/のみます: da coisa ao verbo, trocando もの por ます"
+    requires: [tabemono, taberu, nomimono]
+    status: hypothesis
+  - id: nomu
+    kind: vocab
+    summary: "beber: のみます (formal), のむ (informal); pode sugerir bebida alcoólica"
+    requires: [nomimono]
+    status: hypothesis
+  - id: implied-want
+    kind: grammar
+    summary: "'bebe alguma coisa?' pode significar 'quer beber alguma coisa?': なにか のむ？"
+    requires: [nanika, u-form]
+    imports: ["o português também oferece assim: 'bebe alguma coisa?'"]
+    status: hypothesis
+
+  # ---------- Lição 06
+  - id: ramen
+    kind: vocab
+    summary: "ラーメン: lámen; o r de 'caro' e o a longo"
+    requires: [r-tap]
+    pitfalls: ["pronunciar como em português, com r forte e a curto"]
+    status: hypothesis
+  - id: object-order
+    kind: grammar
+    summary: "o objeto vem antes do verbo: ラーメン たべます"
+    requires: [verb-final]
+    pitfalls: ["ordem do português: verbo antes do objeto"]
+    status: hypothesis
+  - id: o-particle
+    kind: grammar
+    summary: "を marca o que se come, bebe etc.; na fala costuma cair, mais ainda no informal"
+    requires: [object-order, particles]
+    status: hypothesis
+  - id: formality-spectrum
+    kind: grammar
+    summary: "formalidade é um espectro: ラーメンを たべますか → ラーメン たべますか → ラーメン たべる？"
+    requires: [informal, o-particle]
+    status: hypothesis
+  - id: biiru
+    kind: vocab
+    summary: "ビール: cerveja; i longo"
+    requires: [long-vowel]
+    status: hypothesis
+  - id: loanword-epenthesis
+    kind: sound
+    summary: "empréstimos ganham vogais entre consoantes: ビール, サンドイッチ"
+    requires: [biiru]
+    imports: ["quem diz 'pineu' para 'pneu' já faz isso"]
+    status: hypothesis
+  - id: kare
+    kind: vocab
+    summary: "かれ: ele; usado só quando o contexto não basta"
+    requires: []
+    status: hypothesis
+  - id: wa-clarify
+    kind: grammar
+    summary: "は marca quem faz a ação quando só se quer esclarecer; no informal costuma cair"
+    requires: [particles, kare]
+    pitfalls: ["incluir かれは sem necessidade: repetir o óbvio soa estranho em japonês"]
+    status: hypothesis
+
+  # ---------- Lição 07
+  - id: ga-emphasis
+    kind: grammar
+    summary: "が marca quem faz a ação quando isso importa: ênfase, contraste, surpresa (reenquadramento: は + よ)"
+    requires: [wa-clarify, yo]
+    imports: ["o português faz isso com 'é que' e 'foi ele que'"]
+    pitfalls: ["usar は quando há ênfase ou contraste"]
+    status: hypothesis
+  - id: kareshi
+    kind: vocab
+    summary: "かれし: namorado"
+    requires: [kare, san]
+    status: hypothesis
+  - id: sandoicchi
+    kind: vocab
+    summary: "サンドイッチ: sanduíche; vogais de apoio e uma pausa (っ)"
+    requires: [loanword-epenthesis, sokuon]
+    status: hypothesis
+  - id: ga-informal-kept
+    kind: grammar
+    summary: "no informal, は cai mas が fica: tirar が tira a ênfase"
+    requires: [ga-emphasis, informal]
+    status: hypothesis
+  - id: dare-ga
+    kind: grammar
+    summary: "palavra interrogativa como sujeito leva sempre が, nunca は: だれが"
+    requires: [ga-emphasis, dare]
+    imports: ["o português já pergunta 'quem é que vai?'"]
+    pitfalls: ["だれは"]
+    status: hypothesis
+  - id: answer-ga
+    kind: grammar
+    summary: "a resposta direta a uma pergunta leva が: かれが のむ"
+    requires: [dare-ga]
+    status: hypothesis
+
+  # ---------- Lição 08
+  - id: ga-but
+    kind: grammar
+    summary: "が entre duas frases: mas (reenquadramento: o mesmo contraste do が de ênfase)"
+    requires: [ga-emphasis]
+    imports: ["'mas' fica no mesmo lugar do português: entre as frases"]
+    status: hypothesis
+  - id: remonedo
+    kind: vocab
+    summary: "レモネード: limonada; r de 'caro' e o longo"
+    requires: [r-tap, long-vowel]
+    status: hypothesis
+  - id: sake
+    kind: vocab
+    summary: "さけ: saquê e, pelo contexto, bebida alcoólica em geral"
+    requires: []
+    status: hypothesis
+  - id: word-order-fronting
+    kind: grammar
+    summary: "as partículas deixam a ordem flexível: o que vai para a frente ganha destaque"
+    requires: [particles]
+    imports: ["o português também puxa para a frente o que quer destacar"]
+    status: hypothesis
+  - id: think-in-parts
+    kind: method
+    summary: "montar uma ideia de cada vez, devagar; a frase inteira de uma vez vira salada"
+    requires: []
+    status: verified
+
+  # ---------- Lição 09
+  - id: konnichiwa
+    kind: culture
+    summary: "こんにちは: 'este dia' (今日) + は; こんばんは: 'esta noite' (今晩) + は; não é 'bom dia'. O こん é 今 ('este, atual'), não uma forma curta de この"
+    requires: [wa-clarify]
+    status: hypothesis
+  - id: kono
+    kind: vocab
+    summary: "この: este, esta; vem antes do nome"
+    requires: []
+    imports: ["'este' também vem antes do nome em português"]
+    status: hypothesis
+  - id: biru
+    kind: vocab
+    summary: "ビル: prédio; só a duração do i separa de ビール (cerveja)"
+    requires: [biiru]
+    status: hypothesis
+
+  # ---------- Lição 10
+  - id: oishii
+    kind: vocab
+    summary: "おいしい: gostoso; いい com comida é 'bom' de qualidade ou saúde"
+    requires: [ii]
+    pitfalls: ["o português diz 'é bom' para comida gostosa"]
+    status: hypothesis
+  - id: mizu
+    kind: vocab
+    summary: "みず: água"
+    requires: []
+    status: hypothesis
+  - id: daijoubu
+    kind: vocab
+    summary: "だいじょうぶ: tudo bem, ok ('esta água está ok?' = dá para beber?)"
+    requires: []
+    status: hypothesis
+  - id: o-fronting
+    kind: grammar
+    summary: "objeto na frente para destaque, com を de volta: このおいしいレモネードを だれが のむ"
+    requires: [o-particle, word-order-fronting]
+    status: hypothesis
+
+vocab:
+  - {id: ii, ja: "いい", romaji: ii, pt: "bom (qualidade)", contrast: "gostoso é おいしい", serves: [long-vowel]}
+  - {id: warui, ja: "わるい", romaji: warui, pt: "ruim (qualidade, caráter)", contrast: "ruim de sabor é まずい", connections: ["o vilão Wario: warui + Mario"], serves: [r-tap], status: hypothesis}
+  - {id: samui, ja: "さむい", romaji: samui, pt: "frio (tempo, corpo)", contrast: "frio ao toque é つめたい", connections: ["mesmas vogais de わるい"]}
+  - {id: tabemono, ja: "たべもの", romaji: tabemono, pt: "comida", connections: ["たべ (comer) + もの (coisa)"], serves: [mono-derivation]}
+  - {id: mazui, ja: "まずい", romaji: mazui, pt: "ruim de sabor", connections: ["mesmas vogais de わるい e さむい"]}
+  - {id: tsumetai, ja: "つめたい", romaji: tsumetai, pt: "frio ao toque; frio de caráter", serves: [ts-sound]}
+  - {id: byuffe, ja: "ビュッフェ", romaji: byuffe, pt: "bufê", serves: [sokuon]}
+  - {id: itta, ja: "いった", romaji: itta, pt: "disse; foi (informal)", serves: [sokuon]}
+  - {id: tomodachi, ja: "ともだち", romaji: tomodachi, pt: "amigo(s)"}
+  - {id: dare, ja: "だれ", romaji: dare, pt: "quem", serves: [r-tap]}
+  - {id: doko, ja: "どこ", romaji: doko, pt: "onde"}
+  - {id: nani, ja: "なに", romaji: nani, pt: "o quê"}
+  - {id: taberu, ja: "たべます / たべる", romaji: tabemasu / taberu, pt: "comer", serves: [masu-form, u-form]}
+  - {id: nomimono, ja: "のみもの", romaji: nomimono, pt: "bebida", serves: [mono-derivation]}
+  - {id: nomu, ja: "のみます / のむ", romaji: nomimasu / nomu, pt: "beber", serves: [masu-form, u-form]}
+  - {id: ramen, ja: "ラーメン", romaji: raamen, pt: "lámen", serves: [r-tap, long-vowel]}
+  - {id: biiru, ja: "ビール", romaji: biiru, pt: "cerveja", serves: [long-vowel, loanword-epenthesis]}
+  - {id: kare, ja: "かれ", romaji: kare, pt: "ele"}
+  - {id: kareshi, ja: "かれし", romaji: kareshi, pt: "namorado", connections: ["かれ (ele) + し"], status: hypothesis}
+  - {id: sandoicchi, ja: "サンドイッチ", romaji: sandoicchi, pt: "sanduíche", serves: [loanword-epenthesis, sokuon]}
+  - {id: remonedo, ja: "レモネード", romaji: remoneedo, pt: "limonada", serves: [r-tap, long-vowel]}
+  - {id: sake, ja: "さけ", romaji: sake, pt: "saquê; bebida alcoólica"}
+  - {id: kono, ja: "この", romaji: kono, pt: "este, esta", contrast: "o こん de こんにちは também quer dizer 'este', mas é outra palavra (今)"}
+  - {id: biru, ja: "ビル", romaji: biru, pt: "prédio", contrast: "ビール é cerveja", serves: [long-vowel]}
+  - {id: oishii, ja: "おいしい", romaji: oishii, pt: "gostoso", serves: [long-vowel]}
+  - {id: mizu, ja: "みず", romaji: mizu, pt: "água"}
+  - {id: daijoubu, ja: "だいじょうぶ", romaji: daijoubu, pt: "tudo bem, ok", serves: [long-vowel]}

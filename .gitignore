@@ -1,0 +1,23 @@
+# segredos
+.env
+.claude/settings.local.json
+app/.certs/
+teste-transcricao/gravador/cert.pem
+teste-transcricao/gravador/chave.pem
+
+# dependências e build
+app/node_modules/
+app/public/app.js
+app/public/app.js.map
+__pycache__/
+
+# áudio gerado (reproduzível, grande): fica só no disco
+app/public/audio/
+app/public/audio-trechos/
+app/public/audio-piloto/
+app/audio-originais/
+teste-transcricao/nativo/
+
+# gravações da voz do aluno (pessoal)
+app/sessoes/
+teste-transcricao/audios/

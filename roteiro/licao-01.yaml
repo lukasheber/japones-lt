@@ -1,0 +1,471 @@
+# Lição 01 — exemplo de referência para o gerador.
+# Base: faixa 1 da aula-teste de japonês (em inglês), refeita para quem fala português.
+# Afirmações sobre japonês estão como hypothesis no curso.yaml até revisão nativa.
+#
+# Versão 3 (22/11/2026): reescrita para narração, depois do primeiro uso no iPhone.
+# - Duas vozes: o tutor fala português; o que o aluno repete vem numa fala `ja` (voz nativa).
+#   Menções no meio da explicação vão em kana (です, さん, か): o TTS lê como um brasileiro
+#   que fala japonês. Romaji sairia lido à portuguesa ("de-su").
+# - Escrita para o ouvido: frases curtas, "pra", "tá", "a gente", perguntas ao aluno.
+# - Toda pergunta diz a tarefa inteira (o s22 da v2 dependia da frase anterior).
+# - `pause`: silêncio feito pelo app, antes de um exemplo ou depois de uma ideia importante.
+lesson: "01"
+version: 5
+title: "です, か e o que o japonês deixa de fora"
+requires: []
+introduces: [desu, omit-subject, san, ii, long-vowel, ii-refusal, warui, r-tap, ka, samui]
+reviews: []
+foreshadows: [informal]
+
+steps:
+  - id: s01
+    type: explain
+    info: key
+    purpose: [consciousness]
+    load: 1
+    say:
+      - pt: "Oi! Antes de tudo, uma ideia que vale pro curso inteiro."
+      - pt: "Falar outra língua não é trocar uma palavra por outra. É pegar o que você quer dizer, e dizer do jeito que aquela língua organiza as ideias."
+      - pause: 0.6
+      - pt: "E o japonês organiza bem diferente. É isso que a gente vai observar, juntos."
+
+  - id: s02
+    type: cue
+    purpose: [cue]
+    load: 1
+    say:
+      - pt: "Funciona assim: eu faço uma pergunta, você para, pensa com calma, e responde em voz alta."
+      - pt: "Pode pensar em voz alta também, tá? E não precisa decorar nada. Tudo volta quando for útil."
+
+  - id: s03
+    type: explain
+    info: key
+    purpose: [introduce, import]
+    load: 2
+    concepts: {new: [desu]}
+    say:
+      - pt: "Em português, sou, é, está, são... são formas de um verbo só, né?"
+      - pt: "Em japonês, tudo isso cabe numa palavra só. Ouça."
+      - pause: 0.4
+      - ja: "です"
+        slow: true
+
+  - id: s04
+    type: model
+    purpose: [introduce]
+    load: 1
+    concepts: {uses: [desu]}
+    say:
+      - pt: "Repete comigo."
+      - ja: "です"
+    expect: ["です"]
+    note:
+      - pt: "Repara que o u do fim quase some. Fica perto de です."
+
+  - id: s05
+    type: explain
+    info: key
+    purpose: [introduce, import]
+    load: 2
+    concepts: {new: [omit-subject], uses: [desu]}
+    say:
+      - pt: "E o です vai sempre no fim da frase."
+      - pt: "Pra dizer sou o Lee, o japonês diz, ao pé da letra, Lee sou."
+      - pt: "Sem o eu. Igualzinho ao português, que também diz sou o Lee, sem o eu. Ouça."
+      - pause: 0.4
+      - ja: "リーです"
+
+  - id: s06
+    type: elicit
+    mode: build
+    purpose: [import]
+    load: 2
+    concepts: {uses: [desu, omit-subject]}
+    register: formal
+    focus: [desu]
+    prompt:
+      - pt: "Sua vez. Como você diria: sou a Ana?"
+    expect: ["アナです"]
+    known_errors:
+      - heard: ["です アナ", "ですアナ"]
+        diagnosis: "ordem do português: です antes do nome"
+        respond: hint
+        say:
+          - pt: "Quase! Em japonês é Ana sou. O です fica no fim."
+    hints:
+      - pt: "Primeiro o nome. Depois, です."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! O nome, e depois です."
+        - pt: "Boa. E sem o eu, do jeitinho do português."
+
+  - id: s07
+    type: elicit
+    mode: build
+    purpose: [import, consciousness]
+    load: 2
+    concepts: {uses: [desu, omit-subject]}
+    register: formal
+    context: "Agora imagina: o telefone toca, e você reconhece a voz do Mario, seu amigo."
+    prompt:
+      - pt: "Como você diria: é o Mario?"
+    expect: ["マリオです"]
+    hints:
+      - pt: "O nome, Mario. Depois, です."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso. Sem ele, sem isso. O português também tira."
+        - pt: "Boa. E essa mesma frase serve pra é o Mario e pra ele é o Mario."
+
+  - id: s08
+    type: explain
+    info: support
+    purpose: [introduce]
+    load: 2
+    concepts: {new: [san], uses: [desu]}
+    say:
+      - pt: "Agora, se o Mario for de fora do seu grupo, tipo um colega do seu chefe, você fala dele com um pouco mais de respeito."
+      - pt: "Pra isso, o japonês põe さん depois do nome. Mais ou menos como senhor Mario. Ouça."
+      - pause: 0.4
+      - ja: "マリオさん"
+
+  - id: s09
+    type: elicit
+    mode: transform
+    purpose: [friction]
+    load: 3
+    concepts: {uses: [desu, san, omit-subject]}
+    register: formal
+    focus: [san]
+    context: "Outra situação. O Mario é colega do seu chefe, e acabou de chegar na reunião."
+    prompt:
+      - pt: "Como você diria agora: é o Mario?"
+    expect: ["マリオさんです"]
+    known_errors:
+      - heard: ["マリオです"]
+        diagnosis: "não usou さん; o contexto é de alguém de fora do seu grupo"
+        respond: hint
+        say:
+          - pt: "Hum, pensa em quem é o Mario agora. Ele é do grupo de outra pessoa. Como você fala dele?"
+    hints:
+      - pt: "Lembra do さん, logo depois do nome."
+      - pt: "マリオさん, e o です no fim."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! Com o さん, com um pouco mais de respeito."
+        - pt: "Boa. A situação mudou, e a frase mudou junto."
+
+  - id: s10
+    type: elicit
+    mode: build
+    purpose: [mask-repetition]
+    load: 2
+    concepts: {uses: [desu, san, omit-subject]}
+    register: formal
+    context: "Você está apresentando um cliente, o senhor Tanaka, pra um colega de trabalho."
+    prompt:
+      - pt: "Como você diria: é o senhor Tanaka?"
+    expect: ["たなかさんです"]
+    known_errors:
+      - heard: ["たなかです"]
+        diagnosis: "não usou さん para alguém de fora do grupo (visto no uso de 22/11/2026)"
+        respond: hint
+        say:
+          - pt: "Quase! O senhor Tanaka é cliente, de fora do seu grupo. Como você fala dele?"
+    hints:
+      - pt: "Tanaka, o さん, e o です no fim."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso!"
+        - pt: "Boa. O senhor vai depois do nome, no さん."
+
+  - id: s11
+    type: explain
+    info: support
+    purpose: [preventive-correction, consciousness]
+    load: 1
+    concepts: {uses: [san]}
+    say:
+      - pt: "Só um cuidado: isso não quer dizer pôr さん em todo mundo."
+      - pt: "Em você mesmo, nunca. E quando você fala com alguém de fora, também não põe さん no seu próprio grupo: na sua família, nos colegas da sua empresa."
+      - pt: "É uma questão de modéstia: você não exalta os seus na frente dos outros."
+
+  - id: s12
+    type: explain
+    info: key
+    purpose: [introduce]
+    load: 2
+    concepts: {new: [ii]}
+    say:
+      - pt: "Agora, uma palavra nova. Bom, em japonês, é assim. Ouça."
+      - pause: 0.4
+      - ja: "いい"
+        slow: true
+
+  - id: s13
+    type: model
+    purpose: [introduce]
+    load: 2
+    concepts: {new: [long-vowel], uses: [ii]}
+    say:
+      - pt: "Repete."
+      - ja: "いい"
+    expect: ["いい"]
+    note:
+      - pt: "Repara: é um i que dura duas batidas. Em português, esticar a vogal não muda nada. Em japonês, muda a palavra."
+
+  - id: s14
+    type: elicit
+    mode: build
+    purpose: [weave]
+    load: 2
+    concepts: {uses: [ii, long-vowel, desu, omit-subject]}
+    register: formal
+    # Sem focus em long-vowel: a transcrição não distingue い de いい (teste de 22/11/2026).
+    # A vogal longa se treina no s13 (model, com áudio do aluno ao lado do nativo) e no eco.
+    prompt:
+      - pt: "Como você diria: é bom?"
+    expect: ["いいです"]
+    hints:
+      - pt: "Bom, e depois です."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso. Ao pé da letra, bom é."
+        - pt: "Boa, com o i bem comprido."
+
+  - id: s15
+    type: elicit
+    mode: transform
+    purpose: [consciousness]
+    load: 2
+    concepts: {uses: [ii, long-vowel, desu, omit-subject]}
+    register: formal
+    prompt:
+      - pt: "E como você diria: eles são bons?"
+    expect: ["いいです"]
+    feedback:
+      echo: true
+      affirm:
+        - pt: "A mesma frase! O japonês não diz eles. Quem diz é o contexto."
+        - pt: "Igualzinho. Serve pra é bom e pra eles são bons."
+
+  - id: s16
+    type: explain
+    info: interest
+    purpose: [reset-load]
+    load: 1
+    concepts: {new: [ii-refusal], uses: [ii, desu]}
+    say:
+      - pt: "Uma curiosidade: essa mesma frase também serve pra recusar, tipo o nosso tô bem, obrigado."
+      - pt: "Se te oferecem mais saquê, e você já bebeu o suficiente, dá pra dizer assim."
+      - pause: 0.4
+      - ja: "いいです"
+
+  - id: s17
+    type: explain
+    info: key
+    purpose: [introduce]
+    load: 2
+    concepts: {new: [warui]}
+    say:
+      - pt: "Agora, o contrário. Ruim, de qualidade ou de caráter, é assim. Ouça."
+      - pause: 0.4
+      - ja: "わるい"
+        slow: true
+
+  - id: s18
+    type: model
+    purpose: [import]
+    load: 2
+    concepts: {new: [r-tap], uses: [warui]}
+    say:
+      - pt: "Repete."
+      - ja: "わるい"
+    expect: ["わるい"]
+    note:
+      - pt: "Esse r é o mesmo de caro, de arara. Você já faz esse som. Nunca o r de rato."
+
+  - id: s19
+    type: explain
+    info: interest
+    purpose: [reset-load]
+    load: 1
+    concepts: {uses: [warui]}
+    say:
+      - pt: "Sabe o Wario, aquele vilão do Mario? O nome vem daí: わるい, mais Mario. O Mario ruim."
+
+  - id: s20
+    type: elicit
+    mode: build
+    load: 2
+    concepts: {uses: [warui, r-tap, desu, omit-subject]}
+    register: formal
+    focus: [desu]
+    prompt:
+      - pt: "Como você diria: é ruim?"
+    expect: ["わるいです"]
+    known_errors:
+      - heard: ["わるい"]
+        diagnosis: "sem です; no formal a frase termina com です (visto no uso de 22/11/2026)"
+        respond: hint
+        say:
+          - pt: "Quase! No formal, falta o です no fim."
+    hints:
+      - pt: "Ruim, e depois です."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso!"
+        - pt: "Boa, com o r de caro."
+
+  - id: s21
+    type: explain
+    info: key
+    purpose: [reframe, import]
+    load: 2
+    concepts: {new: [ka], uses: [desu]}
+    say:
+      - pt: "Agora, perguntas. Em português, a gente pergunta só mudando a voz. É ruim?"
+      - pt: "O japonês formal faz diferente. Ele põe uma espécie de ponto de interrogação falado, no fim da frase. Ouça."
+      - pause: 0.4
+      - ja: "か"
+
+  - id: s22
+    type: elicit
+    mode: transform
+    load: 3
+    concepts: {uses: [ka, warui, r-tap, desu, omit-subject]}
+    register: formal
+    focus: [ka]
+    prompt:
+      - pt: "Agora monte a frase inteira, como pergunta. Como você perguntaria: é ruim?"
+    expect: ["わるいですか"]
+    known_errors:
+      - heard: ["わるいです"]
+        diagnosis: "perguntou só com a voz, como em português"
+        respond: hint
+        say:
+          - pt: "Quase! No japonês formal, a pergunta precisa daquele ponto de interrogação falado, no fim."
+      - heard: ["か"]
+        diagnosis: "disse só o ponto de interrogação falado, sem a frase (visto no primeiro uso, 22/11/2026)"
+        respond: hint
+        say:
+          - pt: "Isso é só o ponto de interrogação. Agora diga a frase toda, é ruim, com ele no fim."
+    hints:
+      - pt: "É ruim, e o か no fim."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! O か no fim, e nem precisa subir a voz."
+        - pt: "Boa. Virou pergunta."
+
+  - id: s23
+    type: elicit
+    mode: recall
+    load: 1
+    concepts: {uses: [ii, long-vowel]}
+    register: formal
+    prompt:
+      - pt: "Rapidinho: como era bom?"
+    expect: ["いい"]
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso, com duas batidas."
+        - pt: "Boa."
+
+  - id: s24
+    type: elicit
+    mode: transform
+    load: 2
+    concepts: {uses: [ii, ka, desu, omit-subject]}
+    register: formal
+    prompt:
+      - pt: "Agora pergunte, em japonês: eles são bons?"
+    expect: ["いいですか"]
+    hints:
+      - pt: "É bom, e o か no fim."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso. Sem eles, e com o か no fim."
+        - pt: "Boa. O ponto de interrogação falado, no fim."
+
+  - id: s25
+    type: explain
+    info: key
+    purpose: [introduce, weave]
+    load: 2
+    concepts: {new: [samui]}
+    say:
+      - pt: "Mais uma palavra. Frio, do tempo ou do corpo, é assim. Ouça."
+      - pause: 0.4
+      - ja: "さむい"
+        slow: true
+      - pause: 0.4
+      - pt: "Repara: as mesmas vogais de わるい. Só mudam as consoantes."
+
+  - id: s26
+    type: elicit
+    mode: build
+    purpose: [consciousness]
+    load: 3
+    concepts: {uses: [samui, desu, omit-subject]}
+    register: formal
+    context: "Imagina: você acabou de sair na rua, num dia de inverno."
+    prompt:
+      - pt: "Como você diria: estou com frio?"
+    literal: "frio é"
+    expect: ["さむいです"]
+    hints:
+      - pt: "Em japonês, estou com frio é só frio é."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso: frio é. Sem o eu, e sem o estar com."
+        - pt: "Boa!"
+
+  - id: s27
+    type: elicit
+    mode: transform
+    load: 3
+    concepts: {uses: [samui, ka, desu, omit-subject]}
+    register: formal
+    context: "Agora você quer saber de um colega como está o tempo lá fora."
+    prompt:
+      - pt: "Como você perguntaria: está frio?"
+    expect: ["さむいですか"]
+    known_errors:
+      - heard: ["さむいです"]
+        diagnosis: "afirmou em vez de perguntar; faltou か (visto no uso de 22/11/2026)"
+        respond: hint
+        say:
+          - pt: "Quase! Isso é estou com frio. Pra perguntar, falta o ponto de interrogação falado, no fim."
+    hints:
+      - pt: "Frio é, e o か no fim."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso!"
+        - pt: "Boa. A mesma frase pra estou com frio e pra está frio, e o か pra perguntar."
+
+  - id: s28
+    type: explain
+    info: support
+    purpose: [weave]
+    load: 1
+    say:
+      - pt: "Tudo o que a gente fez hoje é japonês formal, o jeito de falar com quem você ainda não tem intimidade."
+      - pt: "Na próxima, a gente tira a forma. E você vai ver que o japonês informal pergunta igualzinho ao português."
+
+  - id: s29
+    type: cue
+    purpose: [cue]
+    load: 1
+    say:
+      - pt: "Por hoje é isso. Não precisa revisar nada: cada peça volta quando for útil."

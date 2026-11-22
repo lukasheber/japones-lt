@@ -1,0 +1,19 @@
+{
+  "name": "japones-lt-app",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/web/main.ts --bundle --format=esm --target=safari15 --sourcemap --outfile=public/app.js",
+    "watch": "npm run build -- --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.1",
+    "yaml": "^2.9.1"
+  }
+}

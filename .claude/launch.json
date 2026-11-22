@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "app",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["app/server.py"],
+      "port": 8445,
+      "url": "http://localhost:8445"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "engine": "interactions",
+  "model": "gemini-3.8-flash-lite-tts",
+  "voices": {
+    "pt": "Charon",
+    "ja": "Kore"
+  },
+  "style": false,
+  "fallback_models": [
+    "gemini-3.8-flash-tts",
+    "gemini-2.5-flash-preview-tts"
+  ],
+  "chunk_lines": 12,
+  "chunk_chars": 900
+}

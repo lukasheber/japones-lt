@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Japonês LT</title>
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #fff; --ink: #1d1d1f; --muted: #6b6b70; --line: #e3e1dc;
+    --accent: #c0392b; --ok: #2e7d4f; --soft: #f0eee9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141416; --card: #1f1f22; --ink: #f2f2f2; --muted: #9a9aa0; --line: #333338;
+            --accent: #ff5a4a; --ok: #4cc27f; --soft: #2a2a2e; }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); min-height: 100dvh;
+         font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         -webkit-tap-highlight-color: transparent; }
+  main { max-width: 560px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom)); }
+  h1 { font-size: 20px; margin: 4px 0 16px; }
+  button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line);
+           border-radius: 12px; padding: 12px 14px; cursor: pointer; }
+  .lesson-btn { display: block; width: 100%; text-align: left; margin-bottom: 8px; }
+  .lesson-btn small { display: block; color: var(--muted); }
+  fieldset { border: 1px solid var(--line); border-radius: 12px; margin-top: 18px; padding: 10px 14px; }
+  legend { color: var(--muted); font-size: 13px; }
+  label { display: flex; align-items: center; gap: 8px; padding: 6px 0; }
+  input[type=range] { flex: 1; }
+
+  #lesson { display: flex; flex-direction: column; min-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  .top { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 13px; }
+  #title { font-weight: 600; color: var(--ink); }
+  .stage { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 18px 0; }
+  #state { font-size: 44px; text-align: center; min-height: 1.4em; }
+  #state small { display: block; font-size: 17px; color: var(--muted); }
+  #heard { font-size: 14px; color: var(--muted); text-align: center; min-height: 1.4em; }
+  .meter { height: 6px; background: var(--soft); border-radius: 3px; overflow: hidden; }
+  #level { height: 100%; background: var(--muted); transform-origin: left; transform: scaleX(0); transition: transform .05s; }
+  #level.speaking { background: var(--ok); }
+  #btn-done { width: 100%; padding: 22px; font-size: 20px; font-weight: 600; border-radius: 16px;
+              background: var(--ink); color: var(--bg); border-color: var(--ink); opacity: .35; }
+  body[data-state=listening] #btn-done { opacity: 1; }
+  .cmds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .cmds button { padding: 12px 6px; font-size: 15px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  #btn-stop { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <section id="home">
+    <h1>Japonês · método Language Transfer</h1>
+    <div id="lessons">Carregando…</div>
+    <fieldset>
+      <legend>Ajustes</legend>
+      <label><input type="checkbox" id="opt-heard"> Modo teste: mostrar o que a IA ouviu</label>
+      <label>Silêncio para encerrar <input type="range" id="opt-silence" min="1" max="6" step="0.5"> <span id="silence-val"></span></label>
+    </fieldset>
+  </section>
+
+  <section id="lesson" hidden>
+    <div class="top"><span id="title"></span><span id="progress"></span></div>
+    <div class="stage">
+      <div id="state"></div>
+      <div id="heard"></div>
+      <div class="meter"><div id="level"></div></div>
+    </div>
+    <button id="btn-done">Terminei</button>
+    <div class="cmds">
+      <button id="btn-repeat">Repete</button>
+      <button id="btn-dontknow">Não sei</button>
+      <button id="btn-hint">Dica</button>
+    </div>
+    <div class="row2">
+      <button id="btn-skip">Pular</button>
+      <button id="btn-stop">Parar</button>
+    </div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

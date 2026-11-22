@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gravador de amostras</title>
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #fff; --ink: #1d1d1f; --muted: #6b6b70; --line: #e3e1dc;
+    --accent: #c0392b; --ok: #2e7d4f; --soft: #f0eee9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141416; --card: #1f1f22; --ink: #f2f2f2; --muted: #9a9aa0; --line: #333338;
+            --accent: #ff5a4a; --ok: #4cc27f; --soft: #2a2a2e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         -webkit-tap-highlight-color: transparent; }
+  header { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line);
+           padding: calc(10px + env(safe-area-inset-top)) 16px 10px; display: flex; align-items: center; gap: 12px; }
+  header h1 { font-size: 17px; margin: 0; flex: 1; }
+  .progress { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+  button { font: inherit; color: inherit; border: 1px solid var(--line); background: var(--card);
+           border-radius: 10px; padding: 10px 14px; cursor: pointer; }
+  button.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  button:disabled { opacity: .4; }
+  main { max-width: 640px; margin: 0 auto; padding: 12px 16px calc(24px + env(safe-area-inset-bottom)); }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 22px 4px 8px; }
+  .lista { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .item { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .item:last-child { border-bottom: 0; }
+  .item .id { font-weight: 600; width: 38px; flex: none; font-variant-numeric: tabular-nums; }
+  .item .txt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item .st { flex: none; width: 22px; text-align: center; color: var(--ok); font-weight: 700; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 8px; }
+  .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; margin-top: 14px; }
+  .pergunta { font-size: 16px; margin-top: 2px; }
+  .fale { font-size: 24px; line-height: 1.3; font-weight: 600; margin-top: 2px; }
+  .sai { margin-top: 2px; font-size: 15px; }
+  .rec-area { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 22px 0 8px; }
+  .rec { width: 104px; height: 104px; border-radius: 50%; border: 6px solid var(--line); background: var(--card);
+         display: grid; place-items: center; padding: 0; }
+  .rec::after { content: ""; width: 56px; height: 56px; border-radius: 50%; background: var(--accent); transition: all .15s; }
+  .rec.on::after { width: 38px; height: 38px; border-radius: 8px; }
+  .rec.on { border-color: var(--accent); animation: pulse 1.2s infinite; }
+  @keyframes pulse { 50% { border-color: transparent; } }
+  .timer { font-variant-numeric: tabular-nums; color: var(--muted); min-height: 1.4em; text-align: center; }
+  audio { width: 100%; margin-top: 6px; }
+  .nav { display: flex; gap: 8px; margin-top: 14px; }
+  .nav button { flex: 1; }
+  .ok { color: var(--ok); }
+  .err { color: var(--accent); }
+  form label { display: block; margin-top: 12px; font-size: 14px; color: var(--muted); }
+  form input, form textarea { width: 100%; font: inherit; color: var(--ink); background: var(--soft);
+       border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin-top: 4px; }
+  form textarea { min-height: 70px; resize: vertical; }
+  .hidden { display: none !important; }
+  .row { display: flex; gap: 8px; margin-top: 16px; }
+  .row > * { flex: 1; }
+</style>
+</head>
+<body>
+<header>
+  <button id="voltar" class="hidden" aria-label="Voltar para a lista">←</button>
+  <h1 id="titulo">Amostras</h1>
+  <span class="progress" id="progresso"></span>
+  <button id="nova" aria-label="Nova frase">+ Nova</button>
+</header>
+
+<main>
+  <section id="tela-lista"></section>
+
+  <section id="tela-gravar" class="hidden">
+    <div class="card">
+      <div class="meta"><span id="g-grupo"></span><span id="g-pos"></span></div>
+      <div id="g-pergunta-box"><div class="label">O app pergunta</div><div class="pergunta" id="g-pergunta"></div></div>
+      <div class="label">Fale</div>
+      <div class="fale" id="g-fale"></div>
+      <div id="g-sai-box"><div class="label">Deve sair na transcrição</div><div class="sai" id="g-sai"></div></div>
+      <div id="g-nota-box"><div class="label">Nota</div><div class="sai" id="g-nota"></div></div>
+
+      <div class="rec-area">
+        <button class="rec" id="rec" aria-label="Gravar"></button>
+        <div class="timer" id="timer">Toque para gravar</div>
+      </div>
+      <audio id="player" controls class="hidden"></audio>
+    </div>
+    <div class="nav">
+      <button id="ant">← Anterior</button>
+      <button id="prox" class="primary">Próxima →</button>
+    </div>
+    <div class="nav">
+      <button id="prox-falta">Próxima sem gravação</button>
+      <button id="apagar" class="hidden">Apagar frase</button>
+    </div>
+  </section>
+
+  <section id="tela-nova" class="hidden">
+    <form id="form-nova" class="card">
+      <label>O que falar (romaji, português, como quiser) *
+        <textarea name="fale" required placeholder="Ex.: Hum… wa-ru-i dess ka"></textarea></label>
+      <label>Situação / pergunta do app
+        <input name="pergunta" placeholder="Ex.: E &quot;é ruim?&quot;"></label>
+      <label>Deve sair na transcrição
+        <input name="deve_sair" placeholder="Ex.: わるいですか"></label>
+      <label>Nota (o que está testando)
+        <input name="nota" placeholder="Ex.: vogal curta"></label>
+      <label>Id (vazio = automático: x01, x02…)
+        <input name="id" autocapitalize="off" autocomplete="off" pattern="[a-z0-9][a-z0-9\-]*"></label>
+      <div class="row">
+        <button type="button" id="cancelar-nova">Cancelar</button>
+        <button type="submit" class="primary">Criar e gravar</button>
+      </div>
+      <p id="nova-erro" class="err"></p>
+    </form>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let amostras = [];
+let atual = -1;
+let stream = null, recorder = null, partes = [], inicio = 0, relogio = null;
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+async function carregar() {
+  const r = await fetch("/api/amostras");
+  amostras = await r.json();
+  const feitas = amostras.filter((a) => a.arquivo).length;
+  $("progresso").textContent = `${feitas}/${amostras.length}`;
+}
+
+function mostrar(tela) {
+  for (const t of ["lista", "gravar", "nova"]) $("tela-" + t).classList.toggle("hidden", t !== tela);
+  $("voltar").classList.toggle("hidden", tela === "lista");
+  $("nova").classList.toggle("hidden", tela !== "lista");
+  $("titulo").textContent = { lista: "Amostras", gravar: "Gravar", nova: "Nova frase" }[tela];
+  window.scrollTo(0, 0);
+}
+
+function desenharLista() {
+  const grupos = new Map();
+  amostras.forEach((a, i) => {
+    if (!grupos.has(a.grupo)) grupos.set(a.grupo, []);
+    grupos.get(a.grupo).push([a, i]);
+  });
+  let html = "";
+  for (const [g, itens] of grupos) {
+    html += `<h2>${esc(g)}</h2><div class="lista">`;
+    for (const [a, i] of itens) {
+      html += `<div class="item" data-i="${i}"><span class="id">${esc(a.id)}</span>
+        <span class="txt">${esc(a.fale)}</span><span class="st">${a.arquivo ? "✓" : ""}</span></div>`;
+    }
+    html += "</div>";
+  }
+  if (!amostras.length) html = "<p>Nenhuma amostra. Toque em “+ Nova”.</p>";
+  $("tela-lista").innerHTML = html;
+  $("tela-lista").querySelectorAll(".item").forEach((el) =>
+    el.addEventListener("click", () => abrir(Number(el.dataset.i))));
+}
+
+function abrir(i) {
+  if (recorder && recorder.state === "recording") return;
+  atual = i;
+  const a = amostras[i];
+  $("g-grupo").textContent = `${a.id} · ${a.grupo}`;
+  $("g-pos").textContent = `${i + 1} de ${amostras.length}`;
+  const campo = (box, el, v) => { $(box).classList.toggle("hidden", !v); $(el).textContent = v || ""; };
+  campo("g-pergunta-box", "g-pergunta", a.pergunta);
+  $("g-fale").textContent = a.fale;
+  campo("g-sai-box", "g-sai", a.deve_sair);
+  campo("g-nota-box", "g-nota", a.nota);
+  $("apagar").classList.toggle("hidden", !a.extra);
+  $("ant").disabled = i === 0;
+  $("prox").disabled = i === amostras.length - 1;
+  const player = $("player");
+  if (a.arquivo) {
+    player.src = `/audios/${encodeURIComponent(a.arquivo)}?t=${Date.now()}`;
+    player.classList.remove("hidden");
+    $("timer").innerHTML = `<span class="ok">✓ ${esc(a.arquivo)}</span> · toque para regravar`;
+  } else {
+    player.removeAttribute("src");
+    player.classList.add("hidden");
+    $("timer").textContent = "Toque para gravar";
+  }
+  mostrar("gravar");
+}
+
+function formato() {
+  for (const t of ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus"]) {
+    if (window.MediaRecorder && MediaRecorder.isTypeSupported(t)) return t;
+  }
+  return "";
+}
+
+// Um stream novo a cada gravação: no Safari do iPhone, depois que o <audio> carrega
+// a gravação anterior, a sessão de áudio muda para reprodução e a faixa do microfone
+// fica muda (continua "live", mas só grava silêncio ou nada).
+async function abrirMicrofone() {
+  fecharMicrofone();
+  if (!navigator.mediaDevices?.getUserMedia) {
+    throw new Error("Microfone indisponível. Abra pelo endereço https:// (não http://).");
+  }
+  stream = await navigator.mediaDevices.getUserMedia({
+    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+  });
+  return stream;
+}
+
+function fecharMicrofone() {
+  if (stream) stream.getTracks().forEach((t) => t.stop());
+  stream = null;
+}
+
+async function alternarGravacao() {
+  if (recorder && recorder.state === "recording") { recorder.stop(); return; }
+  const player = $("player");
+  player.pause();
+  player.removeAttribute("src");
+  player.load();
+  try {
+    await abrirMicrofone();
+  } catch (e) {
+    $("timer").innerHTML = `<span class="err">${esc(e.message || e)}</span>`;
+    return;
+  }
+  const tipo = formato();
+  recorder = new MediaRecorder(stream, tipo ? { mimeType: tipo } : undefined);
+  partes = [];
+  recorder.ondataavailable = (e) => { if (e.data.size) partes.push(e.data); };
+  recorder.onstop = enviar;
+  recorder.start();
+  inicio = Date.now();
+  $("rec").classList.add("on");
+  $("player").classList.add("hidden");
+  for (const b of ["ant", "prox", "prox-falta", "voltar"]) $(b).disabled = true;
+  relogio = setInterval(() => {
+    const s = (Date.now() - inicio) / 1000;
+    $("timer").textContent = `Gravando… ${s.toFixed(1)} s · toque para parar`;
+  }, 100);
+}
+
+async function enviar() {
+  clearInterval(relogio);
+  fecharMicrofone();
+  $("rec").classList.remove("on");
+  for (const b of ["prox-falta", "voltar"]) $(b).disabled = false;
+  const a = amostras[atual];
+  const tipo = (recorder.mimeType || partes[0]?.type || "audio/webm").split(";")[0];
+  const blob = new Blob(partes, { type: tipo });
+  if (!blob.size) {
+    $("timer").innerHTML = `<span class="err">A gravação veio vazia. Toque para tentar de novo.</span>`;
+    $("ant").disabled = atual === 0;
+    $("prox").disabled = atual === amostras.length - 1;
+    return;
+  }
+  $("timer").textContent = "Salvando…";
+  try {
+    const r = await fetch(`/api/gravar?id=${encodeURIComponent(a.id)}`, {
+      method: "POST", headers: { "Content-Type": tipo }, body: blob,
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.erro || r.status);
+    a.arquivo = d.arquivo;
+    await carregar();
+    desenharLista();
+    const i = atual;
+    abrir(i);
+    $("timer").innerHTML = `<span class="ok">✓ Salvo ${esc(d.arquivo)}</span> (${(blob.size / 1024).toFixed(0)} KB)`;
+  } catch (e) {
+    $("timer").innerHTML = `<span class="err">Erro ao salvar: ${esc(e.message || e)}</span>`;
+    $("ant").disabled = atual === 0;
+    $("prox").disabled = atual === amostras.length - 1;
+  }
+}
+
+$("rec").addEventListener("click", alternarGravacao);
+$("ant").addEventListener("click", () => abrir(atual - 1));
+$("prox").addEventListener("click", () => abrir(atual + 1));
+$("prox-falta").addEventListener("click", () => {
+  const n = amostras.length;
+  for (let k = 1; k <= n; k++) {
+    const j = (atual + k) % n;
+    if (!amostras[j].arquivo) return abrir(j);
+  }
+  $("timer").innerHTML = `<span class="ok">Todas gravadas!</span>`;
+});
+$("voltar").addEventListener("click", () => { desenharLista(); mostrar("lista"); });
+$("nova").addEventListener("click", () => { $("form-nova").reset(); $("nova-erro").textContent = ""; mostrar("nova"); });
+$("cancelar-nova").addEventListener("click", () => mostrar("lista"));
+$("apagar").addEventListener("click", async () => {
+  const a = amostras[atual];
+  if (!confirm(`Apagar a frase ${a.id} e o áudio dela?`)) return;
+  await fetch(`/api/apagar?id=${encodeURIComponent(a.id)}`, { method: "POST" });
+  await carregar(); desenharLista(); mostrar("lista");
+});
+$("form-nova").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const dados = Object.fromEntries(new FormData(e.target));
+  const r = await fetch("/api/amostras", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dados),
+  });
+  const d = await r.json();
+  if (!r.ok) { $("nova-erro").textContent = d.erro; return; }
+  await carregar(); desenharLista();
+  abrir(amostras.findIndex((a) => a.id === d.id));
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && !(recorder && recorder.state === "recording")) fecharMicrofone();
+});
+
+carregar().then(desenharLista).catch((e) => {
+  $("tela-lista").innerHTML = `<p class="err">Não consegui falar com o servidor: ${esc(e.message)}</p>`;
+});
+</script>
+</body>
+</html>
