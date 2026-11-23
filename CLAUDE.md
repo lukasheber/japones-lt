@@ -8,6 +8,7 @@ Este arquivo resume tudo o que foi decidido nas conversas de 21 e 22/11/2026. Os
 
 ```
 roteiro/
+  curriculo.yaml        mapa do curso inteiro: objetivo, 10 blocos (~96 lições), estruturas por bloco, fios (rascunho)
   curso.yaml            panorama: conceitos, dependências, transferências do português, vocabulário
   plano.yaml            lições 01–10: o que cada uma introduz, revisita e antecipa
   licao-01.yaml         lição de referência para o gerador (passa no validador)
@@ -165,7 +166,7 @@ Chamada 2 (só texto): recebe `prompt`, `context`, `register`, `emphasis`, `focu
 
 ## Escopo e roadmap (decidido em 22/11/2026)
 
-**Escopo:** cobrir A1 e A2, talvez B1. Isso é muita lição (centenas, provavelmente); o número sai do planejamento por blocos, não é decidido agora. Consequência: gerar lições tem de ser um processo (gerador + validador + uso + revisão), não trabalho manual; e o `curso.yaml`/`plano.yaml` crescem em blocos de 10 lições.
+**Escopo (redefinido em 22/11/2026):** um curso autocontido que ensina **como o japonês funciona**, independente do objetivo do aluno: do zero até a base para seguir sozinho. O aluno sai entendendo como os blocos de palavras se juntam e como o japonês se expressa, e consegue montar frases com naturalidade. Não é um curso de nível QECR (A1–B1): vocabulário amplo vem depois, de outros materiais e de prática. Tamanho de referência dos cursos oficiais do Language Transfer: 40 a 110 lições de 5 a 10 minutos de áudio. O mapa do curso inteiro fica em `roteiro/curriculo.yaml` (blocos de ~10 lições, cada um com um objetivo em termos de estrutura); o plano detalhado (`plano.yaml`) é feito bloco a bloco. Gerar lições é um processo (gerador + validador + uso + revisão), não trabalho manual.
 
 **Ferramentas antes de lições:** primeiro a lição 01 jogável no celular, depois gerar mais. O formato ainda muda quando encontra a prática (o teste da transcrição já mudou a s14 da lição 01).
 

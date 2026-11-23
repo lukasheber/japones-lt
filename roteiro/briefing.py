@@ -100,6 +100,27 @@ def build(n: str) -> str:
     out = [f"# Briefing — lição {n}: {entry['title']}", "",
            f"Escreva `roteiro/licao-{n}.yaml` (version: 1) no formato de `roteiro/licao-01.yaml` e do `roteiro/roteiro.schema.json`.", ""]
 
+    cur_file = HERE / "curriculo.yaml"
+    if cur_file.exists():
+        cur = yaml.safe_load(cur_file.read_text(encoding="utf-8"))
+
+        def in_block(b):
+            a, z = (int(x) for x in re.split(r"[–-]", b["lessons"]))
+            return a <= int(n) <= z
+
+        blocks = cur["blocks"]
+        bi = next((i for i, b in enumerate(blocks) if in_block(b)), None)
+        if bi is not None:
+            b = blocks[bi]
+            out += ["## Onde esta lição está no curso (curriculo.yaml)", "",
+                    f"Objetivo do curso: {cur['goal'].strip()}", "",
+                    f"Bloco {b['id']} (lições {b['lessons']}), \"{b['title']}\": {b['goal'].strip()}",
+                    f"Pico do bloco: {b.get('peak', '—')}"]
+            if bi + 1 < len(blocks):
+                nb = blocks[bi + 1]
+                out.append(f"Depois vem o bloco {nb['id']}, \"{nb['title']}\": prepare o terreno sem antecipar o que não está no plano.")
+            out.append("")
+
     out += ["## Entrada do plano", "",
             f"- introduz (nesta ordem): {', '.join(entry['introduces'])}",
             f"- revisita: {', '.join(entry['reviews']) or '—'}",

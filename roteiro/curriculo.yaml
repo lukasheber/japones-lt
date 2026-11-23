@@ -1,0 +1,240 @@
+# Mapa do curso inteiro: aonde se quer chegar.
+# Rascunho de 22/11/2026, para revisão do aluno. Tudo aqui é hipótese até revisão nativa.
+#
+# Escopo: ensinar como o japonês funciona, do zero até a base para seguir sozinho. O aluno sai
+# entendendo como os blocos de palavras se juntam e consegue se expressar com naturalidade.
+# Não é um curso de nível (QECR): vocabulário amplo vem depois, de outros materiais.
+#
+# Como usar: o plano detalhado (plano.yaml) é feito bloco a bloco, a partir do objetivo e das
+# estruturas do bloco aqui. Ids que já existem no curso.yaml estão em `concepts`; os demais são
+# propostas (`propose`), que viram conceitos no curso.yaml quando o bloco for planejado.
+# A ordem dentro de cada bloco é a ordem de dependência; pode mudar no planejamento.
+curriculum: japones-pt
+version: 1
+status: rascunho
+
+goal: >
+  Ao fim do curso, o aluno monta e entende frases japonesas do dia a dia, sabendo por que cada
+  peça está onde está: o que o contexto deixa de fora, as partículas, o verbo no fim, o que vem
+  antes do nome, como o verbo muda de forma e de papel, e como a frase muda com quem se fala.
+
+size:
+  lessons: 96            # referência: cursos oficiais do LT têm 40–110 lições
+  minutes_per_lesson: "5–10 de áudio"
+  vocabulary: "300–400 palavras, escolhidas por servirem às estruturas e por renderem muitas frases"
+
+principles:
+  - "A ordem segue a estrutura (o que depende de quê), não a frequência nem temas de situação."
+  - "Poucas ideias que valham para muito: um sistema em vez de uma lista (ex.: こ/そ/あ/ど, os grupos de verbos)."
+  - "Formal e informal desde o começo: a mesma ideia nos dois registros."
+  - "O português como ponte onde ajuda e como alerta onde atrapalha."
+  - "Cada bloco termina com uma frase longa que junta tudo (o pico do bloco)."
+
+threads:                 # fios que atravessam o curso inteiro, não um bloco só
+  - id: pronuncia
+    summary: "Ritmo por moras, vogal longa, っ, o r de 'caro', つ, vogal que quase some (です); depois, consciência do acento de altura, sem exigir."
+  - id: emprestimos
+    summary: "Palavras emprestadas (ビール, サンドイッチ, パン) como ponte de vocabulário: as regras de adaptação ajudam a deduzir centenas de palavras."
+  - id: registro
+    summary: "Toda estrutura aparece nos dois registros; o espectro de formalidade cresce até o keigo básico no bloco 9."
+  - id: metodo
+    summary: "Aprender a aprender: pensar em partes, pedir a palavra esquecida, deduzir, e no fim como continuar sozinho."
+
+blocks:
+  - id: b01
+    lessons: "01–10"
+    title: "As peças da frase"
+    status: planejado    # plano.yaml
+    goal: >
+      Monta frases curtas com です, pergunta com か e no informal só com a voz, deixa de fora o que
+      o contexto já diz, põe o adjetivo antes do nome, entende que partículas vêm depois da palavra
+      (と, を, は, が) e que o verbo vem no fim, nas formas ます e de dicionário.
+    concepts: [desu, omit-subject, ka, informal, yo, adj-before-noun, to-quote, particles, verb-final,
+               masu-form, u-form, object-order, o-particle, wa-clarify, ga-emphasis, ga-but, kono]
+    peak: "Esta limonada gostosa, quem vai beber? (この おいしい レモネードを だれが のむ; pico da lição 10)"
+
+  - id: b02
+    lessons: "11–20"
+    title: "Tempo, negação e o que existe onde"
+    status: esboço
+    goal: >
+      Diz o que aconteceu e o que não acontece (ました, ません, ない, た), usa だ no informal,
+      conjuga adjetivos (さむくない, さむかった) e entende os de な, liga nomes com の, diz
+      'também' com も, onde algo existe (ある/いる + に), onde se faz algo (で) e para onde se vai
+      (に/へ), e aponta com o sistema こ/そ/あ/ど.
+    propose:
+      - {id: masu-past-neg, summary: "ました, ません, ませんでした: o ます muda no fim, o resto não"}
+      - {id: da-informal, summary: "だ: o です do informal (e quando ele cai)"}
+      - {id: plain-neg-past, summary: "ない e た no informal, começando pelos verbos de る"}
+      - {id: i-adj-forms, summary: "adjetivo de い conjuga sozinho: くない, かった, くなかった"}
+      - {id: na-adj, summary: "adjetivos de な: な antes do nome, です/だ no fim"}
+      - {id: no-linking, summary: "の liga nome a nome: わたしの, にほんごの"}
+      - {id: mo, summary: "も: também, no lugar de は/が/を"}
+      - {id: aru-iru, summary: "ある (coisas) e いる (seres vivos): o que existe, e に para onde"}
+      - {id: de-place, summary: "で: onde a ação acontece; com o que se faz"}
+      - {id: ni-he-direction, summary: "に/へ: para onde se vai; に para o momento"}
+      - {id: kosoado, summary: "こ/そ/あ/ど como um sistema: これ, ここ, この... (perto de mim, de você, longe, qual)"}
+    from_pt:
+      - "ajuda: o português também nega com uma palavra só e muda o fim do verbo para o passado"
+      - "atrapalha: 'estar' e 'ter' viram ある/いる, que dependem de ser vivo ou não"
+      - "atrapalha: 'em' vira に ou で conforme é existir ou fazer"
+    peak: "Ontem não tinha ninguém naquele restaurante; a comida estava boa, mas fria."
+
+  - id: b03
+    lessons: "21–30"
+    title: "Os verbos como sistema e a forma て"
+    status: esboço
+    goal: >
+      Reconhece os três grupos de verbos e deriva qualquer forma a partir deles; monta a forma て
+      e com ela pede (てください, ないでください), encadeia ações, diz o que está acontecendo ou o
+      estado em que algo ficou (ている), pede e dá permissão (てもいい) e proíbe (てはいけない).
+    propose:
+      - {id: verb-groups, summary: "três grupos (る, う, irregulares する/くる): uma regra que gera todas as formas"}
+      - {id: te-form, summary: "forma て e suas mudanças de som (って, んで, いて, して)"}
+      - {id: te-kudasai, summary: "てください / ないでください: pedir e pedir que não"}
+      - {id: te-sequence, summary: "て para encadear: fiz isso, e depois aquilo"}
+      - {id: te-iru, summary: "ている: está fazendo; e o estado que ficou (しっている, けっこんしている)"}
+      - {id: te-mo-ii, summary: "てもいい / てはいけない: pode, não pode"}
+      - {id: te-kara, summary: "てから: depois de fazer"}
+    from_pt:
+      - "ajuda: o gerúndio português ('estou comendo') como ponte para ている, com o alerta do estado resultante"
+      - "atrapalha: 'conhecer' e 'saber' viram しっている, um estado"
+    peak: "Depois de comer, pode me esperar ali? Não vá embora, tá, estou procurando meu celular."
+
+  - id: b04
+    lessons: "31–40"
+    title: "Querer, convidar, contar e explicar"
+    status: esboço
+    goal: >
+      Diz o que quer fazer e o que quer ter, convida e se oferece, conta coisas com os contadores,
+      dá o motivo antes da consequência (から/ので), suaviza com けど, busca concordância com ね,
+      e explica com のです/んです, o jeito japonês de dar contexto.
+    propose:
+      - {id: tai, summary: "たい: querer fazer (o verbo vira adjetivo de い)"}
+      - {id: hoshii, summary: "ほしい: querer ter algo, com が"}
+      - {id: mashou, summary: "ましょう / ましょうか: vamos?, quer que eu...?; o volitivo informal よう/おう"}
+      - {id: counters, summary: "números e contadores: o contador vem depois do número, como uma partícula (ふたつ, にほん, さんにん)"}
+      - {id: kara-node, summary: "から/ので: o motivo vem antes, ao contrário do 'porque' português"}
+      - {id: kedo, summary: "けど: mas, e o 'mas' que suaviza e deixa a frase no ar"}
+      - {id: ne, summary: "ね: busca concordância; contraste com よ"}
+      - {id: n-desu, summary: "んです / のだ: explicar, dar contexto, perguntar pelo motivo"}
+      - {id: tsumori, summary: "つもり: intenção"}
+    from_pt:
+      - "atrapalha: o português põe o motivo depois ('não fui porque choveu'); o japonês, antes"
+      - "ajuda: o 'né?' brasileiro é quase o ね"
+    peak: "Quero duas cervejas, mas como amanhã eu trabalho, vou tomar só uma, tá?"
+
+  - id: b05
+    lessons: "41–50"
+    title: "Frases dentro de frases"
+    status: esboço
+    goal: >
+      Põe uma frase inteira antes do nome para descrevê-lo (o lámen que comi ontem), transforma
+      frases em coisas (の, こと), diz do que gosta e o que sabe fazer, o que já fez, o que acha e
+      o que alguém disse, e embute perguntas numa frase.
+    propose:
+      - {id: relative-clause, summary: "a frase vem antes do nome, sem 'que': きのう たべた ラーメン"}
+      - {id: nominalize, summary: "の e こと transformam uma frase em coisa: たべるのが すき"}
+      - {id: suki-jouzu, summary: "すき, きらい, じょうず, わかる: o que se gosta ou sabe vem com が"}
+      - {id: koto-ga-dekiru, summary: "ことができる: conseguir fazer"}
+      - {id: ta-koto-ga-aru, summary: "たことがある: já ter feito alguma vez"}
+      - {id: to-omou, summary: "と思う: acho que; as aspas faladas de novo"}
+      - {id: embedded-question, summary: "pergunta dentro da frase: どこか わからない"}
+      - {id: tte, summary: "って: as aspas faladas do informal"}
+    from_pt:
+      - "atrapalha muito: o português descreve o nome depois, com 'que'; o japonês, antes e sem 'que'"
+      - "ajuda: 'acho que' já é uma citação em português"
+    peak: "Você sabe onde fica aquele restaurante que a gente comeu um lámen gostoso no ano passado?"
+
+  - id: b06
+    lessons: "51–60"
+    title: "Condições, comparações e o quanto se tem certeza"
+    status: esboço
+    goal: >
+      Diz 'se' e 'quando' nos jeitos japoneses (たら, ば, と, なら) e quando usar cada um, compara
+      (より, ほう, いちばん), diz que algo é demais ou fácil de fazer, e mostra o quanto tem certeza
+      (でしょう, かもしれない) ou de onde veio a informação (そう, みたい, らしい).
+    propose:
+      - {id: tara, summary: "たら: se/quando, o mais versátil"}
+      - {id: ba, summary: "ば: se (condição)"}
+      - {id: to-conditional, summary: "と: sempre que, consequência natural"}
+      - {id: nara, summary: "なら: se é assim, então"}
+      - {id: comparison, summary: "より, ほう, いちばん, おなじ"}
+      - {id: sugiru-yasui, summary: "すぎる (demais), やすい/にくい (fácil/difícil de)"}
+      - {id: certainty, summary: "でしょう, かもしれない: provável, talvez"}
+      - {id: evidentials, summary: "そう (parece; dizem que), みたい, らしい"}
+    from_pt:
+      - "atrapalha: o português tem um 'se' só; o japonês escolhe pela relação entre as partes"
+    peak: "Se chover amanhã, talvez seja melhor ir de trem, que é mais rápido que ônibus, parece."
+
+  - id: b07
+    lessons: "61–70"
+    title: "Dar, receber e ponto de vista"
+    status: esboço
+    goal: >
+      Diz quem dá e quem recebe pelo ponto de vista do seu grupo (あげる, くれる, もらう), faz e
+      pede favores (てあげる, てくれる, てもらう), diz para quê (ために, ように) e dá nuances à ação
+      (てみる, てしまう, ておく).
+    propose:
+      - {id: giving-receiving, summary: "あげる / くれる / もらう: a direção depende do seu grupo (liga com さん)"}
+      - {id: favors, summary: "てあげる / てくれる / てもらう: ações como presentes"}
+      - {id: tame-you-ni, summary: "ために / ように: para, a fim de"}
+      - {id: te-miru, summary: "てみる: experimentar fazer"}
+      - {id: te-shimau, summary: "てしまう: acabar fazendo (completou, ou que pena)"}
+      - {id: te-oku, summary: "ておく: deixar feito antes"}
+    from_pt:
+      - "atrapalha: o português diz 'ele me deu' e 'eu dei pra ele' com o mesmo verbo"
+    peak: "Meu amigo me ensinou a cozinhar, então vou experimentar fazer um jantar pra minha mãe."
+
+  - id: b08
+    lessons: "71–80"
+    title: "O verbo muda de papel"
+    status: esboço
+    goal: >
+      Diz o que consegue fazer (forma potencial), o que foi feito com ele (passiva, inclusive a de
+      incômodo), o que faz alguém fazer ou deixa fazer (causativa), escolhe entre os pares de
+      verbos 'eu abro' e 'abre', e limita com だけ e しか...ない.
+    propose:
+      - {id: potential, summary: "forma potencial: られる / える"}
+      - {id: passive, summary: "passiva, e a passiva de quem sofre a ação (あめに ふられた)"}
+      - {id: causative, summary: "causativa: させる; させてください (me deixe fazer)"}
+      - {id: transitivity-pairs, summary: "pares あける/あく: quem faz contra o que acontece"}
+      - {id: dake-shika, summary: "だけ e しか...ない: só"}
+    from_pt:
+      - "ajuda: 'abrir' e 'abrir-se' do português como ponte para os pares"
+      - "atrapalha: a passiva de incômodo não existe em português"
+    peak: "Choveu em mim no caminho e a porta não abria; só consegui entrar porque meu irmão me deixou usar a chave dele."
+
+  - id: b09
+    lessons: "81–90"
+    title: "Com quem você fala muda a frase"
+    status: esboço
+    goal: >
+      Ajusta a frase ao interlocutor: o espectro do informal ao keigo básico (formas de respeito e
+      de humildade mais comuns, ございます), e entende o japonês falado de verdade: contrações,
+      finais de frase, あいづち.
+    propose:
+      - {id: honorific, summary: "respeito: いらっしゃる, めしあがる, お～になる"}
+      - {id: humble, summary: "humildade: まいる, いたす, お～する"}
+      - {id: gozaimasu, summary: "ございます e o registro de atendimento"}
+      - {id: spoken-contractions, summary: "contrações faladas: ちゃう, なきゃ, てる"}
+      - {id: final-particles, summary: "finais de frase além de よ e ね: かな, よね, の"}
+      - {id: aizuchi, summary: "あいづち: como mostrar que está ouvindo"}
+    concepts: [formality-spectrum]
+    from_pt:
+      - "ajuda: o português também troca 'você' por 'o senhor' e muda o tom com estranhos"
+    peak: "Uma conversa no balcão de um hotel e a mesma conversa com um amigo."
+
+  - id: b10
+    lessons: "91–96"
+    title: "Seguir sozinho"
+    status: esboço
+    goal: >
+      Junta o sistema inteiro em frases longas, deduz palavras novas (empréstimos, compostos,
+      もの/こと), e sabe como continuar: ouvir nativos, usar dicionário, por onde começar a
+      escrita (kana e kanji ficam fora deste curso de áudio).
+    propose:
+      - {id: synthesis, summary: "frases longas que juntam os blocos"}
+      - {id: word-building, summary: "deduzir palavras: compostos, empréstimos, もの/こと"}
+      - {id: next-steps, summary: "como continuar sozinho"}
+    peak: "Uma história curta contada pelo aluno, com o tutor só dando o tema."
