@@ -229,15 +229,56 @@ def check_plan(plan, course, rep):
         rep.warn("plano", "P5", f"conceitos do curso que nenhuma lição introduz: {', '.join(orphan)}")
 
 
+def check_curriculum(cur, plan, course, rep):
+    """O mapa do curso bate com o plano e com o curso.yaml?"""
+    concepts = {c["id"] for c in course["concepts"]}
+    intro = {c: int(l["lesson"]) for l in plan["lessons"] for c in l["introduces"]}
+    planned_lessons = {int(l["lesson"]) for l in plan["lessons"]}
+    expected_start, seen_props = 1, {}
+    for b in cur["blocks"]:
+        a, z = (int(x) for x in re.split(r"[–-]", b["lessons"]))
+        where = f"currículo {b['id']}"
+        if a != expected_start:                                        # C1 blocos contínuos
+            rep.err(where, "C1", f"começa na lição {a:02d}, esperado {expected_start:02d} (buraco ou sobreposição)")
+        expected_start = z + 1
+        in_plan = set(range(a, z + 1)) & planned_lessons
+        if b["status"] == "planejado" and in_plan != set(range(a, z + 1)):  # C2 planejado = está no plano
+            rep.err(where, "C2", f"marcado como planejado, mas o plano não tem as lições {sorted(set(range(a, z + 1)) - in_plan)}")
+        if b["status"] != "planejado" and in_plan:
+            rep.warn(where, "C2", f"o plano já tem as lições {sorted(in_plan)}: mude o status para planejado")
+        for c in b.get("highlights", []) + b.get("concepts", []):      # C3 conceitos no lugar certo
+            if c not in concepts:
+                rep.err(where, "C3", f"'{c}' não existe no curso.yaml")
+            elif c in intro and not a <= intro[c] <= z:
+                rep.err(where, "C3", f"'{c}' é introduzido na lição {intro[c]:02d}, fora do bloco (use revisits)")
+        for c in b.get("revisits", []):
+            if c not in intro or intro[c] >= a:
+                rep.err(where, "C3", f"revisita '{c}', que não foi introduzido antes do bloco")
+        for pr in b.get("propose", []):                                # C4 propostas novas e únicas
+            if pr["id"] in concepts and b["status"] != "planejado":
+                rep.warn(where, "C4", f"'{pr['id']}' já existe no curso.yaml: mova para concepts")
+            if pr["id"] in seen_props:
+                rep.err(where, "C4", f"'{pr['id']}' já proposto no bloco {seen_props[pr['id']]}")
+            seen_props[pr["id"]] = b["id"]
+    total = cur.get("size", {}).get("lessons")
+    if total and total != expected_start - 1:                           # C5 tamanho
+        rep.warn("currículo", "C5", f"size.lessons = {total}, mas os blocos vão até a lição {expected_start - 1:02d}")
+    stray = sorted(l for l in planned_lessons if l >= expected_start)
+    if stray:
+        rep.err("currículo", "C1", f"lições do plano fora de qualquer bloco: {stray}")
+
+
 def main(paths):
     schema = json.loads((HERE / "roteiro.schema.json").read_text(encoding="utf-8"))
     # Valida contra a parte certa do schema, para mensagens de erro úteis
     sub = lambda name: jsonschema.Draft202012Validator(
         {"$ref": f"#/$defs/{name}", "$defs": schema["$defs"]})
-    validators = {"course": sub("course"), "plan": sub("plan"), "lesson": sub("lesson")}
+    validators = {"course": sub("course"), "plan": sub("plan"), "lesson": sub("lesson"),
+                  "curriculum": sub("curriculum")}
     rep = Report()
     docs = [(p, yaml.safe_load(Path(p).read_text(encoding="utf-8"))) for p in paths]
-    kind = lambda d: "course" if "course" in d else "plan" if "plan" in d else "lesson"
+    kind = lambda d: ("course" if "course" in d else "plan" if "plan" in d
+                      else "curriculum" if "curriculum" in d else "lesson")
 
     for p, d in docs:   # Regra 1: schema
         validator = validators[kind(d)]
@@ -249,14 +290,20 @@ def main(paths):
         return 1
 
     courses = [d for _, d in docs if "course" in d]
-    lessons = sorted((d for _, d in docs if "lesson" in d), key=lambda d: d["lesson"])
+    lessons = sorted((d for _, d in docs if "lesson" in d and "steps" in d), key=lambda d: d["lesson"])
     if len(courses) != 1:
         print("ERRO  passe exatamente um curso.yaml")
         return 1
     course = courses[0]
+    plans = [d for _, d in docs if "plan" in d]
+    for d in plans:
+        check_plan(d, course, rep)
     for _, d in docs:
-        if "plan" in d:
-            check_plan(d, course, rep)
+        if "curriculum" in d:
+            if plans:
+                check_curriculum(d, plans[0], course, rep)
+            else:
+                rep.warn("currículo", "C0", "passe também o plano.yaml para conferir o currículo")
 
     known = set()
     for les in lessons:
@@ -269,6 +316,12 @@ def main(paths):
             for cid in les.get("introduces", []):
                 if cid not in later:
                     rep.warn(f"lição {les['lesson']}", "14", f"'{cid}' não volta em reviews depois")
+
+    # Regras 18–20: o que as lições usam de fato (registro do curso)
+    if plans and lessons:
+        import registro
+        for rule, where, msg in registro.build(course, plans[0], lessons)["problems"]:
+            (rep.err if rule == "18" else rep.warn)(where, rule, msg)
 
     print("\n".join(rep.errors + rep.warnings) or "Tudo certo.")
     print(f"\n{len(rep.errors)} erro(s), {len(rep.warnings)} aviso(s).")

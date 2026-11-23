@@ -4,42 +4,97 @@
   "title": "Roteiro de lições (método Language Transfer) — curso e lição",
   "description": "Um arquivo é um curso (tem 'course') ou uma lição (tem 'lesson'). Regras que dependem de ordem ou de outras lições (nada antes da hora, contorno de carga etc.) ficam no validador, não aqui.",
   "oneOf": [
-    { "$ref": "#/$defs/course" },
-    { "$ref": "#/$defs/plan" },
-    { "$ref": "#/$defs/lesson" }
+    {
+      "$ref": "#/$defs/course"
+    },
+    {
+      "$ref": "#/$defs/plan"
+    },
+    {
+      "$ref": "#/$defs/lesson"
+    },
+    {
+      "$ref": "#/$defs/curriculum"
+    }
   ],
   "$defs": {
     "plan": {
       "description": "Plano do curso: a ordem das lições e o que cada uma introduz, revisita e antecipa.",
       "type": "object",
-      "required": ["plan", "version", "lessons"],
+      "required": [
+        "plan",
+        "version",
+        "lessons"
+      ],
       "additionalProperties": false,
       "properties": {
-        "plan": { "$ref": "#/$defs/id" },
-        "version": { "type": "integer", "minimum": 1 },
-        "course_version": { "type": "integer", "minimum": 1 },
+        "plan": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "course_version": {
+          "type": "integer",
+          "minimum": 1
+        },
         "lessons": {
           "type": "array",
           "minItems": 1,
           "items": {
             "type": "object",
-            "required": ["lesson", "title", "introduces", "reviews", "peak"],
+            "required": [
+              "lesson",
+              "title",
+              "introduces",
+              "reviews",
+              "peak"
+            ],
             "additionalProperties": false,
             "properties": {
-              "lesson": { "type": "string", "pattern": "^[0-9]{2,3}$" },
-              "title": { "type": "string" },
-              "source": { "type": "string" },
-              "introduces": { "$ref": "#/$defs/idList" },
-              "reviews": { "$ref": "#/$defs/idList" },
-              "foreshadows": { "$ref": "#/$defs/idList" },
+              "lesson": {
+                "type": "string",
+                "pattern": "^[0-9]{2,3}$"
+              },
+              "title": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "introduces": {
+                "$ref": "#/$defs/idList"
+              },
+              "reviews": {
+                "$ref": "#/$defs/idList"
+              },
+              "foreshadows": {
+                "$ref": "#/$defs/idList"
+              },
               "peak": {
                 "description": "A frase de maior carga da lição.",
                 "type": "object",
-                "required": ["pt", "ja"],
+                "required": [
+                  "pt",
+                  "ja"
+                ],
                 "additionalProperties": false,
-                "properties": { "pt": { "type": "string" }, "ja": { "type": "string" } }
+                "properties": {
+                  "pt": {
+                    "type": "string"
+                  },
+                  "ja": {
+                    "type": "string"
+                  }
+                }
               },
-              "from_pt": { "type": "array", "items": { "type": "string" } },
+              "from_pt": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
               "open": {
                 "description": "Pergunta de abertura que recupera algo da lição anterior.",
                 "type": "string"
@@ -55,7 +110,9 @@
     },
     "idList": {
       "type": "array",
-      "items": { "$ref": "#/$defs/id" },
+      "items": {
+        "$ref": "#/$defs/id"
+      },
       "uniqueItems": true
     },
     "kanaPattern": {
@@ -68,31 +125,55 @@
       "oneOf": [
         {
           "type": "object",
-          "properties": { "pt": { "type": "string", "minLength": 1 } },
-          "required": ["pt"],
+          "properties": {
+            "pt": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "pt"
+          ],
           "additionalProperties": false
         },
         {
           "type": "object",
           "properties": {
-            "ja": { "type": "string", "minLength": 1 },
-            "slow": { "type": "boolean" }
+            "ja": {
+              "type": "string",
+              "minLength": 1
+            },
+            "slow": {
+              "type": "boolean"
+            }
           },
-          "required": ["ja"],
+          "required": [
+            "ja"
+          ],
           "additionalProperties": false
         },
         {
           "description": "Silêncio de propósito (segundos), feito pelo app, não pelo TTS.",
           "type": "object",
-          "properties": { "pause": { "type": "number", "minimum": 0.2, "maximum": 5 } },
-          "required": ["pause"],
+          "properties": {
+            "pause": {
+              "type": "number",
+              "minimum": 0.2,
+              "maximum": 5
+            }
+          },
+          "required": [
+            "pause"
+          ],
           "additionalProperties": false
         }
       ]
     },
     "segments": {
       "type": "array",
-      "items": { "$ref": "#/$defs/segment" },
+      "items": {
+        "$ref": "#/$defs/segment"
+      },
       "minItems": 1
     },
     "purpose": {
@@ -114,21 +195,51 @@
       "minItems": 1,
       "uniqueItems": true
     },
-    "load": { "type": "integer", "minimum": 1, "maximum": 5 },
-    "register": { "enum": ["formal", "informal"] },
-
+    "load": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "register": {
+      "enum": [
+        "formal",
+        "informal"
+      ]
+    },
     "course": {
       "type": "object",
-      "required": ["course", "version", "base_lang", "target_lang", "concepts"],
+      "required": [
+        "course",
+        "version",
+        "base_lang",
+        "target_lang",
+        "concepts"
+      ],
       "additionalProperties": false,
       "properties": {
-        "course": { "$ref": "#/$defs/id" },
-        "version": { "type": "integer", "minimum": 1 },
-        "base_lang": { "type": "string" },
-        "target_lang": { "type": "string" },
+        "course": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "base_lang": {
+          "type": "string"
+        },
+        "target_lang": {
+          "type": "string"
+        },
         "voices": {
           "type": "object",
-          "properties": { "pt": { "type": "string" }, "ja": { "type": "string" } },
+          "properties": {
+            "pt": {
+              "type": "string"
+            },
+            "ja": {
+              "type": "string"
+            }
+          },
           "additionalProperties": false
         },
         "terms": {
@@ -136,158 +247,354 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["id", "pt", "for"],
+            "required": [
+              "id",
+              "pt",
+              "for"
+            ],
             "additionalProperties": false,
             "properties": {
-              "id": { "$ref": "#/$defs/id" },
-              "pt": { "type": "string" },
-              "for": { "type": "string" }
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "pt": {
+                "type": "string"
+              },
+              "for": {
+                "type": "string"
+              }
             }
           }
         },
         "concepts": {
           "type": "array",
-          "items": { "$ref": "#/$defs/concept" },
+          "items": {
+            "$ref": "#/$defs/concept"
+          },
           "minItems": 1
         },
         "vocab": {
           "type": "array",
-          "items": { "$ref": "#/$defs/vocabItem" }
+          "items": {
+            "$ref": "#/$defs/vocabItem"
+          }
+        },
+        "names": {
+          "description": "Nomes próprios que as lições podem usar (Ana, Mario...). Não são vocabulário a ensinar.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       }
     },
     "concept": {
       "type": "object",
-      "required": ["id", "kind", "summary", "status"],
+      "required": [
+        "id",
+        "kind",
+        "summary",
+        "status"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "kind": { "enum": ["grammar", "vocab", "sound", "culture", "method"] },
-        "summary": { "type": "string" },
-        "requires": { "$ref": "#/$defs/idList" },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "grammar",
+            "vocab",
+            "sound",
+            "culture",
+            "method"
+          ]
+        },
+        "summary": {
+          "type": "string"
+        },
+        "requires": {
+          "$ref": "#/$defs/idList"
+        },
         "imports": {
           "description": "O que o português já faz e ajuda (transferência positiva).",
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         },
         "pitfalls": {
           "description": "O que o português faz e atrapalha (transferência negativa).",
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         },
-        "status": { "enum": ["hypothesis", "verified"] }
+        "status": {
+          "enum": [
+            "hypothesis",
+            "verified"
+          ]
+        },
+        "forms": {
+          "description": "Formas em kana com que o conceito aparece nas frases (です, か, を). O registro do curso usa para saber quando a palavra foi usada.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
     "vocabItem": {
       "type": "object",
-      "required": ["id", "ja", "pt"],
+      "required": [
+        "id",
+        "ja",
+        "pt"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "ja": { "type": "string" },
-        "romaji": { "type": "string" },
-        "pt": { "type": "string" },
-        "contrast": { "type": "string" },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "ja": {
+          "type": "string"
+        },
+        "romaji": {
+          "type": "string"
+        },
+        "pt": {
+          "type": "string"
+        },
+        "contrast": {
+          "type": "string"
+        },
         "connections": {
           "description": "Só ligações verdadeiras (etimologia, empréstimo, uso). Nunca mnemônicos inventados.",
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         },
         "serves": {
           "description": "Conceitos que esta palavra ajuda a ensinar.",
           "$ref": "#/$defs/idList"
         },
-        "status": { "enum": ["hypothesis", "verified"] }
+        "status": {
+          "enum": [
+            "hypothesis",
+            "verified"
+          ]
+        },
+        "concept": {
+          "description": "Conceito que introduz esta palavra, quando o id do vocabulário não é o id de um conceito.",
+          "$ref": "#/$defs/id"
+        }
       }
     },
-
     "lesson": {
       "type": "object",
-      "required": ["lesson", "version", "title", "introduces", "steps"],
+      "required": [
+        "lesson",
+        "version",
+        "title",
+        "introduces",
+        "steps"
+      ],
       "additionalProperties": false,
       "properties": {
-        "lesson": { "type": "string", "pattern": "^[0-9]{2,3}$" },
-        "version": { "type": "integer", "minimum": 1 },
-        "title": { "type": "string" },
-        "requires": { "$ref": "#/$defs/idList" },
-        "introduces": { "$ref": "#/$defs/idList" },
-        "reviews": { "$ref": "#/$defs/idList" },
-        "foreshadows": { "$ref": "#/$defs/idList" },
+        "lesson": {
+          "type": "string",
+          "pattern": "^[0-9]{2,3}$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string"
+        },
+        "requires": {
+          "$ref": "#/$defs/idList"
+        },
+        "introduces": {
+          "$ref": "#/$defs/idList"
+        },
+        "reviews": {
+          "$ref": "#/$defs/idList"
+        },
+        "foreshadows": {
+          "$ref": "#/$defs/idList"
+        },
         "steps": {
           "type": "array",
-          "items": { "$ref": "#/$defs/step" },
+          "items": {
+            "$ref": "#/$defs/step"
+          },
           "minItems": 1
         }
       }
     },
     "step": {
       "type": "object",
-      "required": ["id", "type"],
+      "required": [
+        "id",
+        "type"
+      ],
       "properties": {
-        "id": { "type": "string", "pattern": "^s[0-9]{2,3}[a-z]?$" },
-        "type": { "enum": ["explain", "model", "elicit", "cue"] }
+        "id": {
+          "type": "string",
+          "pattern": "^s[0-9]{2,3}[a-z]?$"
+        },
+        "type": {
+          "enum": [
+            "explain",
+            "model",
+            "elicit",
+            "cue"
+          ]
+        }
       },
       "allOf": [
         {
-          "if": { "properties": { "type": { "const": "explain" } } },
-          "then": { "$ref": "#/$defs/explainStep" }
+          "if": {
+            "properties": {
+              "type": {
+                "const": "explain"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/explainStep"
+          }
         },
         {
-          "if": { "properties": { "type": { "const": "cue" } } },
-          "then": { "$ref": "#/$defs/cueStep" }
+          "if": {
+            "properties": {
+              "type": {
+                "const": "cue"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/cueStep"
+          }
         },
         {
-          "if": { "properties": { "type": { "const": "model" } } },
-          "then": { "$ref": "#/$defs/modelStep" }
+          "if": {
+            "properties": {
+              "type": {
+                "const": "model"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/modelStep"
+          }
         },
         {
-          "if": { "properties": { "type": { "const": "elicit" } } },
-          "then": { "$ref": "#/$defs/elicitStep" }
+          "if": {
+            "properties": {
+              "type": {
+                "const": "elicit"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/elicitStep"
+          }
         }
       ]
     },
     "explainStep": {
       "type": "object",
-      "required": ["id", "type", "say", "info", "purpose", "load"],
+      "required": [
+        "id",
+        "type",
+        "say",
+        "info",
+        "purpose",
+        "load"
+      ],
       "additionalProperties": false,
       "properties": {
         "id": true,
         "type": true,
-        "say": { "$ref": "#/$defs/segments" },
-        "info": { "enum": ["key", "support", "interest"] },
-        "purpose": { "$ref": "#/$defs/purpose" },
-        "load": { "$ref": "#/$defs/load" },
-        "concepts": { "$ref": "#/$defs/conceptsUse" }
+        "say": {
+          "$ref": "#/$defs/segments"
+        },
+        "info": {
+          "enum": [
+            "key",
+            "support",
+            "interest"
+          ]
+        },
+        "purpose": {
+          "$ref": "#/$defs/purpose"
+        },
+        "load": {
+          "$ref": "#/$defs/load"
+        },
+        "concepts": {
+          "$ref": "#/$defs/conceptsUse"
+        }
       }
     },
     "cueStep": {
       "type": "object",
-      "required": ["id", "type", "say"],
+      "required": [
+        "id",
+        "type",
+        "say"
+      ],
       "additionalProperties": false,
       "properties": {
         "id": true,
         "type": true,
-        "say": { "$ref": "#/$defs/segments" },
-        "purpose": { "$ref": "#/$defs/purpose" },
-        "load": { "$ref": "#/$defs/load" }
+        "say": {
+          "$ref": "#/$defs/segments"
+        },
+        "purpose": {
+          "$ref": "#/$defs/purpose"
+        },
+        "load": {
+          "$ref": "#/$defs/load"
+        }
       }
     },
     "modelStep": {
       "type": "object",
-      "required": ["id", "type", "say", "expect", "load"],
+      "required": [
+        "id",
+        "type",
+        "say",
+        "expect",
+        "load"
+      ],
       "additionalProperties": false,
       "properties": {
         "id": true,
         "type": true,
-        "say": { "$ref": "#/$defs/segments" },
+        "say": {
+          "$ref": "#/$defs/segments"
+        },
         "expect": {
           "type": "array",
-          "items": { "$ref": "#/$defs/kanaPattern" },
+          "items": {
+            "$ref": "#/$defs/kanaPattern"
+          },
           "minItems": 1
         },
-        "concepts": { "$ref": "#/$defs/conceptsUse" },
-        "purpose": { "$ref": "#/$defs/purpose" },
-        "load": { "$ref": "#/$defs/load" },
+        "concepts": {
+          "$ref": "#/$defs/conceptsUse"
+        },
+        "purpose": {
+          "$ref": "#/$defs/purpose"
+        },
+        "load": {
+          "$ref": "#/$defs/load"
+        },
         "note": {
           "description": "Observação de pronúncia tocada depois do eco, se houver.",
           "$ref": "#/$defs/segments"
@@ -298,38 +605,85 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "new": { "$ref": "#/$defs/idList", "maxItems": 1 },
-        "uses": { "$ref": "#/$defs/idList" }
+        "new": {
+          "$ref": "#/$defs/idList",
+          "maxItems": 1
+        },
+        "uses": {
+          "$ref": "#/$defs/idList"
+        }
       }
     },
     "inlineStep": {
       "description": "Passo curto dentro de 'after' (sem id próprio).",
       "type": "object",
-      "required": ["type", "say"],
+      "required": [
+        "type",
+        "say"
+      ],
       "additionalProperties": false,
       "properties": {
-        "type": { "enum": ["explain", "cue"] },
-        "say": { "$ref": "#/$defs/segments" },
-        "info": { "enum": ["key", "support", "interest"] }
+        "type": {
+          "enum": [
+            "explain",
+            "cue"
+          ]
+        },
+        "say": {
+          "$ref": "#/$defs/segments"
+        },
+        "info": {
+          "enum": [
+            "key",
+            "support",
+            "interest"
+          ]
+        }
       }
     },
     "elicitStep": {
       "type": "object",
-      "required": ["id", "type", "mode", "concepts", "load", "prompt", "feedback"],
+      "required": [
+        "id",
+        "type",
+        "mode",
+        "concepts",
+        "load",
+        "prompt",
+        "feedback"
+      ],
       "additionalProperties": false,
       "properties": {
         "id": true,
         "type": true,
-        "mode": { "enum": ["build", "derive", "transform", "recall", "method"] },
-        "concepts": { "$ref": "#/$defs/conceptsUse" },
-        "load": { "$ref": "#/$defs/load" },
-        "purpose": { "$ref": "#/$defs/purpose" },
+        "mode": {
+          "enum": [
+            "build",
+            "derive",
+            "transform",
+            "recall",
+            "method"
+          ]
+        },
+        "concepts": {
+          "$ref": "#/$defs/conceptsUse"
+        },
+        "load": {
+          "$ref": "#/$defs/load"
+        },
+        "purpose": {
+          "$ref": "#/$defs/purpose"
+        },
         "focus": {
           "description": "Conceitos corrigidos diretamente. Erros fora deles: só correção indireta, pelo eco. Nunca um conceito de kind 'sound' (a transcrição não distingue; regra 15 do validador).",
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         },
-        "register": { "$ref": "#/$defs/register" },
+        "register": {
+          "$ref": "#/$defs/register"
+        },
         "emphasis": {
           "description": "O que a frase enfatiza, quando isso muda a resposta (ex.: subject, object, verb).",
           "type": "string"
@@ -338,15 +692,25 @@
           "description": "Situação em que a frase é dita. Também é o que se mostra ao nativo na revisão.",
           "type": "string"
         },
-        "prompt": { "$ref": "#/$defs/segments" },
+        "prompt": {
+          "$ref": "#/$defs/segments"
+        },
         "literal": {
           "description": "Tradução literal na ordem japonesa.",
           "type": "string"
         },
-        "answer_lang": { "enum": ["ja", "pt"], "default": "ja" },
+        "answer_lang": {
+          "enum": [
+            "ja",
+            "pt"
+          ],
+          "default": "ja"
+        },
         "expect": {
           "type": "array",
-          "items": { "$ref": "#/$defs/kanaPattern" },
+          "items": {
+            "$ref": "#/$defs/kanaPattern"
+          },
           "minItems": 1
         },
         "expect_meaning": {
@@ -357,11 +721,18 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["form", "note"],
+            "required": [
+              "form",
+              "note"
+            ],
             "additionalProperties": false,
             "properties": {
-              "form": { "$ref": "#/$defs/kanaPattern" },
-              "note": { "type": "string" }
+              "form": {
+                "$ref": "#/$defs/kanaPattern"
+              },
+              "note": {
+                "type": "string"
+              }
             }
           }
         },
@@ -369,13 +740,20 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["prompt", "expect"],
+            "required": [
+              "prompt",
+              "expect"
+            ],
             "additionalProperties": false,
             "properties": {
-              "prompt": { "$ref": "#/$defs/segments" },
+              "prompt": {
+                "$ref": "#/$defs/segments"
+              },
               "expect": {
                 "type": "array",
-                "items": { "$ref": "#/$defs/kanaPattern" },
+                "items": {
+                  "$ref": "#/$defs/kanaPattern"
+                },
                 "minItems": 1
               }
             }
@@ -386,20 +764,36 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["heard", "diagnosis", "respond"],
+            "required": [
+              "heard",
+              "diagnosis",
+              "respond"
+            ],
             "additionalProperties": false,
             "properties": {
               "heard": {
                 "type": "array",
-                "items": { "$ref": "#/$defs/kanaPattern" },
+                "items": {
+                  "$ref": "#/$defs/kanaPattern"
+                },
                 "minItems": 1
               },
               "diagnosis": {
                 "description": "Por que o aluno errou. 'salad' = peças certas fora do lugar.",
                 "type": "string"
               },
-              "respond": { "enum": ["hint", "reask", "scaffold", "explain", "indirect"] },
-              "say": { "$ref": "#/$defs/segments" }
+              "respond": {
+                "enum": [
+                  "hint",
+                  "reask",
+                  "scaffold",
+                  "explain",
+                  "indirect"
+                ]
+              },
+              "say": {
+                "$ref": "#/$defs/segments"
+              }
             }
           }
         },
@@ -409,29 +803,176 @@
         },
         "feedback": {
           "type": "object",
-          "required": ["echo", "affirm"],
+          "required": [
+            "echo",
+            "affirm"
+          ],
           "additionalProperties": false,
           "properties": {
-            "echo": { "const": true },
+            "echo": {
+              "const": true
+            },
             "affirm": {
               "type": "array",
-              "items": { "$ref": "#/$defs/segment" },
+              "items": {
+                "$ref": "#/$defs/segment"
+              },
               "minItems": 2
             }
           }
         },
         "after": {
           "type": "array",
-          "items": { "$ref": "#/$defs/inlineStep" }
+          "items": {
+            "$ref": "#/$defs/inlineStep"
+          }
         }
       },
       "allOf": [
         {
-          "if": { "properties": { "mode": { "const": "method" } } },
-          "then": { "required": ["expect_meaning"], "properties": { "answer_lang": { "const": "pt" } } },
-          "else": { "required": ["expect", "register"] }
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "method"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "expect_meaning"
+            ],
+            "properties": {
+              "answer_lang": {
+                "const": "pt"
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "expect",
+              "register"
+            ]
+          }
         }
       ]
+    },
+    "curriculum": {
+      "description": "Mapa do curso inteiro: objetivo e blocos de lições.",
+      "type": "object",
+      "required": [
+        "curriculum",
+        "version",
+        "goal",
+        "blocks"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "curriculum": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "type": "string"
+        },
+        "goal": {
+          "type": "string"
+        },
+        "size": {
+          "type": "object"
+        },
+        "principles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "threads": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "summary"
+            ]
+          }
+        },
+        "blocks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "lessons",
+              "title",
+              "status",
+              "goal"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "lessons": {
+                "type": "string",
+                "pattern": "^[0-9]{2,3}[–-][0-9]{2,3}$"
+              },
+              "title": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "planejado",
+                  "esboço"
+                ]
+              },
+              "goal": {
+                "type": "string"
+              },
+              "highlights": {
+                "$ref": "#/$defs/idList"
+              },
+              "revisits": {
+                "$ref": "#/$defs/idList"
+              },
+              "concepts": {
+                "$ref": "#/$defs/idList"
+              },
+              "propose": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "summary"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "$ref": "#/$defs/id"
+                    },
+                    "summary": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "from_pt": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "peak": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

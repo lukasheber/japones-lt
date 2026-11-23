@@ -26,10 +26,13 @@ terms:                           # nomes fixos que o curso usa (reenquadramentos
     pt: "partícula é uma preposição que vem depois"
     for: "と, を, は, が"
 
+names: [アナ, マリオ, リー, たなか]   # nomes próprios das lições (não são vocabulário)
+
 concepts:
   # ---------- Lição 01
   - id: desu
     kind: grammar
+    forms: [です]
     summary: "です cobre é/sou/está/são no registro formal, e vem no fim"
     requires: []
     imports: ["o aluno já sabe que 'sou', 'é', 'são' são formas de um verbo só; em japonês é uma palavra só"]
@@ -44,6 +47,7 @@ concepts:
     status: hypothesis
   - id: san
     kind: culture
+    forms: [さん]
     summary: "さん depois do nome de alguém de fora do seu grupo; nunca para si mesmo"
     requires: [desu]
     pitfalls: ["usar さん sempre, como 'senhor' em qualquer situação", "usar さん para si mesmo"]
@@ -81,6 +85,7 @@ concepts:
     status: hypothesis
   - id: ka
     kind: grammar
+    forms: [か]
     summary: "か no fim faz a pergunta no registro formal; a voz não precisa subir"
     requires: [desu]
     imports: ["o português pergunta só com a voz; o informal japonês faz igual (lição 02)"]
@@ -120,6 +125,7 @@ concepts:
     status: hypothesis
   - id: yo
     kind: grammar
+    forms: [よ]
     summary: "よ no fim dá ênfase, aviso, surpresa ou contradição; vale no formal e no informal"
     requires: [desu]
     imports: ["o português faz isso com a voz ou com 'viu', 'ué', 'olha'"]
@@ -153,6 +159,7 @@ concepts:
   # ---------- Lição 03
   - id: itta-said
     kind: vocab
+    forms: [いった]
     summary: "いった: disse (informal); vale para qualquer pessoa"
     requires: [informal]
     status: hypothesis
@@ -164,6 +171,7 @@ concepts:
     status: hypothesis
   - id: to-quote
     kind: grammar
+    forms: [と]
     summary: "と depois de uma citação, antes de いった: 'está frio, aspas, disse'"
     requires: [itta-said]
     pitfalls: ["seguir o português: いった antes da citação"]
@@ -196,17 +204,20 @@ concepts:
     status: hypothesis
   - id: to-with
     kind: grammar
+    forms: [と]
     summary: "と depois de um nome: com (ともだちと = com o amigo)"
     requires: [particles, tomodachi]
     pitfalls: ["pôr と antes do nome, como 'com' em português"]
     status: hypothesis
   - id: to-and
     kind: grammar
+    forms: [と]
     summary: "と entre dois nomes: e (ともだちと たべもの)"
     requires: [to-with]
     status: hypothesis
   - id: itta-went
     kind: vocab
+    forms: [いった]
     summary: "いった também é 'foi' (informal); só o contexto separa de 'disse'"
     requires: [itta-said]
     status: hypothesis
@@ -218,32 +229,38 @@ concepts:
     status: hypothesis
   - id: dare
     kind: vocab
+    forms: [だれ]
     summary: "だれ: quem"
     requires: []
     status: hypothesis
   - id: dareka
     kind: grammar
+    forms: [だれか]
     summary: "palavra interrogativa + か = 'algum/alguém': だれ → だれか"
     requires: [dare, ka]
     imports: ["'alguém' é a resposta que não responde a 'quem?'"]
     status: hypothesis
   - id: doko
     kind: vocab
+    forms: [どこ]
     summary: "どこ: onde"
     requires: []
     status: hypothesis
   - id: dokoka
     kind: vocab
+    forms: [どこか]
     summary: "どこか: algum lugar"
     requires: [doko, dareka]
     status: hypothesis
   - id: nani
     kind: vocab
+    forms: [なに, なん]
     summary: "なに: o quê"
     requires: []
     status: hypothesis
   - id: nanika
     kind: vocab
+    forms: [なにか]
     summary: "なにか: alguma coisa"
     requires: [nani, dareka]
     status: hypothesis
@@ -251,6 +268,7 @@ concepts:
   # ---------- Lição 05
   - id: masu-form
     kind: grammar
+    forms: [ます]
     summary: "todo verbo tem uma forma formal terminada em ます (o u quase some)"
     requires: [verb-final]
     status: hypothesis
@@ -313,6 +331,7 @@ concepts:
     status: hypothesis
   - id: o-particle
     kind: grammar
+    forms: [を]
     summary: "を marca o que se come, bebe etc.; na fala costuma cair, mais ainda no informal"
     requires: [object-order, particles]
     status: hypothesis
@@ -339,6 +358,7 @@ concepts:
     status: hypothesis
   - id: wa-clarify
     kind: grammar
+    forms: [は]
     summary: "は marca quem faz a ação quando só se quer esclarecer; no informal costuma cair"
     requires: [particles, kare]
     pitfalls: ["incluir かれは sem necessidade: repetir o óbvio soa estranho em japonês"]
@@ -347,6 +367,7 @@ concepts:
   # ---------- Lição 07
   - id: ga-emphasis
     kind: grammar
+    forms: [が]
     summary: "が marca quem faz a ação quando isso importa: ênfase, contraste, surpresa (reenquadramento: は + よ)"
     requires: [wa-clarify, yo]
     imports: ["o português faz isso com 'é que' e 'foi ele que'"]
@@ -383,6 +404,7 @@ concepts:
   # ---------- Lição 08
   - id: ga-but
     kind: grammar
+    forms: [が]
     summary: "が entre duas frases: mas (reenquadramento: o mesmo contraste do が de ênfase)"
     requires: [ga-emphasis]
     imports: ["'mas' fica no mesmo lugar do português: entre as frases"]
@@ -412,11 +434,13 @@ concepts:
   # ---------- Lição 09
   - id: konnichiwa
     kind: culture
+    forms: [こんにちは]
     summary: "こんにちは: 'este dia' (今日) + は; こんばんは: 'esta noite' (今晩) + は; não é 'bom dia'. O こん é 今 ('este, atual'), não uma forma curta de この"
     requires: [wa-clarify]
     status: hypothesis
   - id: kono
     kind: vocab
+    forms: [この]
     summary: "この: este, esta; vem antes do nome"
     requires: []
     imports: ["'este' também vem antes do nome em português"]
@@ -436,11 +460,13 @@ concepts:
     status: hypothesis
   - id: mizu
     kind: vocab
+    forms: [みず]
     summary: "みず: água"
     requires: []
     status: hypothesis
   - id: daijoubu
     kind: vocab
+    forms: [だいじょうぶ]
     summary: "だいじょうぶ: tudo bem, ok ('esta água está ok?' = dá para beber?)"
     requires: []
     status: hypothesis
@@ -458,7 +484,7 @@ vocab:
   - {id: mazui, ja: "まずい", romaji: mazui, pt: "ruim de sabor", connections: ["mesmas vogais de わるい e さむい"]}
   - {id: tsumetai, ja: "つめたい", romaji: tsumetai, pt: "frio ao toque; frio de caráter", serves: [ts-sound]}
   - {id: byuffe, ja: "ビュッフェ", romaji: byuffe, pt: "bufê", serves: [sokuon]}
-  - {id: itta, ja: "いった", romaji: itta, pt: "disse; foi (informal)", serves: [sokuon]}
+  - {id: itta, ja: "いった", romaji: itta, pt: "disse; foi (informal)", concept: itta-said, serves: [sokuon]}
   - {id: tomodachi, ja: "ともだち", romaji: tomodachi, pt: "amigo(s)"}
   - {id: dare, ja: "だれ", romaji: dare, pt: "quem", serves: [r-tap]}
   - {id: doko, ja: "どこ", romaji: doko, pt: "onde"}

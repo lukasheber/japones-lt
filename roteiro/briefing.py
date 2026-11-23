@@ -90,7 +90,9 @@ def build(n: str) -> str:
     concepts = {c["id"]: c for c in course["concepts"]}
     order = [l["lesson"] for l in plan["lessons"]]
     if n not in order:
-        sys.exit(f"lição {n} não está no plano.yaml ({', '.join(order)})")
+        sys.exit(f"A lição {n} ainda não está no plano.yaml (o plano vai até a {order[-1]}). Antes de escrever a lição, "
+                 "planeje o bloco dela a partir do roteiro/curriculo.yaml: estruturas propostas viram conceitos no "
+                 "curso.yaml e as lições do bloco entram no plano.yaml; depois rode o validador.")
     entry = next(l for l in plan["lessons"] if l["lesson"] == n)
     before = order[:order.index(n)]
     known = [c for l in plan["lessons"] if l["lesson"] in before for c in l["introduces"]]
@@ -157,6 +159,17 @@ def build(n: str) -> str:
     elif before:
         out += ["## Lição anterior", "", f"`licao-{before[-1]}.yaml` ainda não existe: siga o plano.", ""]
 
+    import registro
+    reg = registro.build(course, plan, [yaml.safe_load(f.read_text(encoding="utf-8"))
+                                        for f in sorted(HERE.glob("licao-*.yaml")) if f.stem < f"licao-{n}"])
+    out += ["## Registro do curso: o que as lições já usaram de fato (registro.py)", ""]
+    used = [f"{it.split(':', 1)[1]} (estreia {rec['intro']:02d}, última vez {rec['last']:02d})"
+            for it, rec in reg["items"].items() if rec["intro"] and rec["last"]]
+    out.append("Já usados: " + (", ".join(used) or "nada ainda"))
+    due = registro.due(reg, int(n))
+    out += ["", "Vencidos (há mais de 3 lições sem aparecer): retome com naturalidade, de preferência na abertura ou "
+            "como peça de frases novas: " + (", ".join(due) or "nenhum"), ""]
+
     errs = real_errors()
     out += ["## Erros reais dos registros do app", ""]
     out += (["Viram `known_errors` quando o mesmo conceito aparece nesta lição. Cuidado: alguns são erro da transcrição, "
@@ -180,6 +193,8 @@ def main():
     p.add_argument("lesson", help="número da lição, ex.: 02")
     p.add_argument("-o", "--out")
     a = p.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     text = build(a.lesson.zfill(2))
     if a.out:
         Path(a.out).write_text(text, encoding="utf-8")

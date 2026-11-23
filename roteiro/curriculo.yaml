@@ -8,6 +8,8 @@
 # Como usar: o plano detalhado (plano.yaml) é feito bloco a bloco, a partir do objetivo e das
 # estruturas do bloco aqui. Ids que já existem no curso.yaml estão em `concepts`; os demais são
 # propostas (`propose`), que viram conceitos no curso.yaml quando o bloco for planejado.
+# Bloco já planejado: a fonte é o plano.yaml; `highlights` só destaca as ideias centrais.
+# `revisits`: conceitos de blocos anteriores que o bloco aprofunda.
 # A ordem dentro de cada bloco é a ordem de dependência; pode mudar no planejamento.
 curriculum: japones-pt
 version: 1
@@ -44,13 +46,13 @@ blocks:
   - id: b01
     lessons: "01–10"
     title: "As peças da frase"
-    status: planejado    # plano.yaml
+    status: planejado    # fonte: plano.yaml
     goal: >
       Monta frases curtas com です, pergunta com か e no informal só com a voz, deixa de fora o que
       o contexto já diz, põe o adjetivo antes do nome, entende que partículas vêm depois da palavra
       (と, を, は, が) e que o verbo vem no fim, nas formas ます e de dicionário.
-    concepts: [desu, omit-subject, ka, informal, yo, adj-before-noun, to-quote, particles, verb-final,
-               masu-form, u-form, object-order, o-particle, wa-clarify, ga-emphasis, ga-but, kono]
+    highlights: [desu, omit-subject, ka, informal, yo, adj-before-noun, to-quote, particles, verb-final,
+                 masu-form, u-form, object-order, o-particle, wa-clarify, ga-emphasis, ga-but, kono]
     peak: "Esta limonada gostosa, quem vai beber? (この おいしい レモネードを だれが のむ; pico da lição 10)"
 
   - id: b02
@@ -220,7 +222,7 @@ blocks:
       - {id: spoken-contractions, summary: "contrações faladas: ちゃう, なきゃ, てる"}
       - {id: final-particles, summary: "finais de frase além de よ e ね: かな, よね, の"}
       - {id: aizuchi, summary: "あいづち: como mostrar que está ouvindo"}
-    concepts: [formality-spectrum]
+    revisits: [formality-spectrum]
     from_pt:
       - "ajuda: o português também troca 'você' por 'o senhor' e muda o tom com estranhos"
     peak: "Uma conversa no balcão de um hotel e a mesma conversa com um amigo."

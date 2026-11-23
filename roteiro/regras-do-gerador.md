@@ -49,22 +49,29 @@ A transcrição do aluno mede o que um ouvinte entendeu, não a pronúncia exata
 - **`accept_with_note`** para formas certas com um detalhe a comentar.
 - **Modo `method`:** resposta em português, `answer_lang: pt` e `expect_meaning`.
 
-## 5. Regras que o validador confere
+## 5. O currículo e o registro do curso
 
-Rode sempre: `python roteiro/validar.py roteiro/curso.yaml roteiro/plano.yaml roteiro/licao-*.yaml`. Zero erros antes de entregar.
+- **A lição serve ao objetivo do seu bloco** (`curriculo.yaml`; o briefing traz o objetivo e o pico do bloco). Prepare o terreno para o bloco seguinte, mas não ensine estruturas de blocos futuros (as `propose` do currículo) que não estão no plano da lição.
+- **O registro do curso (`registro.py`) é a verdade sobre o que o aluno já ouviu**, calculado das lições de fato. Use só palavras que já estrearam ou que a lição introduz; retome os itens vencidos que o briefing lista.
+- **Palavra nova:** entra no `vocab` do `curso.yaml` com `status: hypothesis` e, se o id dela não for o de um conceito, com `concept:` apontando o conceito que a introduz. **Nome próprio novo** (pessoa, lugar inventado): entra em `names`. Partícula ou terminação nova que é conceito: `forms` no conceito.
 
-1 schema; 2 nada antes da hora; 3 um novo por vez, e todo `introduces` aparece como novo; 4 todo conceito novo de gramática, vocabulário ou som em pelo menos dois `elicit`; 5 sem repetição seca entre `elicit` seguidos; 6 contorno (no máximo 3 passos seguidos com load ≥ 4; alívio em até 3 passos depois de um pico); 7 explicação `key` com conceito novo seguida de exemplo (`model`/`elicit`) nos dois passos seguintes; 8 fala curta (segmento ≤ 40 palavras, `explain` ≤ 120); 9 `echo: true` e ≥ 2 `affirm`; 10 respostas em kana; 11 `register` em todo `elicit` em japonês; 12 frase longa (load ≥ 4 ou 3+ blocos) com `scaffold`; 13 aviso de hipótese; 14 o que entra volta depois; 15 `focus` nunca em som; 16 aviso de erro previsto só de som; 17 sem kanji na fala do tutor.
+## 6. Regras que o validador confere
 
-## 6. O que o agente não faz
+Rode sempre: `python roteiro/validar.py roteiro/curso.yaml roteiro/plano.yaml roteiro/curriculo.yaml roteiro/licao-*.yaml`. Zero erros antes de entregar.
+
+1 schema; 2 nada antes da hora; 3 um novo por vez, e todo `introduces` aparece como novo; 4 todo conceito novo de gramática, vocabulário ou som em pelo menos dois `elicit`; 5 sem repetição seca entre `elicit` seguidos; 6 contorno (no máximo 3 passos seguidos com load ≥ 4; alívio em até 3 passos depois de um pico); 7 explicação `key` com conceito novo seguida de exemplo (`model`/`elicit`) nos dois passos seguintes; 8 fala curta (segmento ≤ 40 palavras, `explain` ≤ 120); 9 `echo: true` e ≥ 2 `affirm`; 10 respostas em kana; 11 `register` em todo `elicit` em japonês; 12 frase longa (load ≥ 4 ou 3+ blocos) com `scaffold`; 13 aviso de hipótese; 14 o que entra volta depois; 15 `focus` nunca em som; 16 aviso de erro previsto só de som; 17 sem kanji na fala do tutor; 18 palavra usada (resposta ou fala nativa) antes da lição que a introduz; 19 aviso de palavra que o curso não conhece; 20 aviso de item sem aparecer há mais de 3 lições. C1–C5: o mapa do curso bate com o plano.
+
+## 7. O que o agente não faz
 
 - Não muda `status: hypothesis` para `verified` (só revisão nativa faz isso).
 - Não muda a ordem do plano nem o que cada lição introduz. Se o plano parecer errado, diga no relatório.
-- Pode acrescentar vocabulário ao `curso.yaml` quando a lição precisar de uma palavra nova que o plano implica, sempre com `status: hypothesis`, e diz no relatório o que acrescentou.
+- Pode acrescentar vocabulário (`vocab`), nomes (`names`) e formas (`forms`) ao `curso.yaml` quando a lição precisar, sempre com `status: hypothesis` no vocabulário, e diz no relatório o que acrescentou.
 - Não gera áudio (isso é `app/tools/audio.py`, depois que o aluno aprovar o texto).
 
-## 7. Checklist de revisão (antes de entregar)
+## 8. Checklist de revisão (antes de entregar)
 
-- [ ] Começa recuperando algo de antes (o `open` do plano), sem cara de revisão.
+- [ ] Começa recuperando algo de antes (o `open` do plano), sem cara de revisão, e retoma os itens vencidos do registro.
+- [ ] Serve ao objetivo do bloco e não antecipa estruturas de blocos futuros.
 - [ ] Cada conceito novo: explicado com exemplo, praticado em pelo menos dois `elicit`, e volta mais adiante na lição.
 - [ ] O português foi usado como ponte onde ajuda e apontado onde atrapalha (`imports`/`pitfalls`).
 - [ ] O pico da lição é o `peak` do plano, montado com `scaffold`.
