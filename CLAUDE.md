@@ -15,6 +15,9 @@ roteiro/
   regras-do-gerador.md  todas as regras de escrita de lição (fonte única; o briefing inclui inteiro)
   briefing.py           monta o briefing da lição NN para o agente criador de lições
   registro.py           registro do curso: o que cada lição usa de fato (palavras, estreia, vencidos); regras 18–20
+  regras-do-planejador.md  regras para transformar um bloco do currículo em conceitos e lições do plano
+  briefing_bloco.py     monta o briefing para planejar o bloco bNN
+  planos/               resumo legível de cada bloco planejado (para o aluno revisar)
   revisoes/             relatórios do agente revisor-de-curso
   roteiro.schema.json   schema de curso, plano e lição
   validar.py            schema + regras do método
@@ -51,6 +54,8 @@ Validar sempre depois de mexer em qualquer arquivo do roteiro:
 pip install -r roteiro/requirements.txt
 python roteiro/validar.py roteiro/curso.yaml roteiro/plano.yaml roteiro/curriculo.yaml roteiro/licao-*.yaml
 ```
+
+Planejar um bloco: `/planejar-bloco bNN` (agente `.claude/agents/planejador-de-bloco.md`: estruturas do `curriculo.yaml` viram conceitos no `curso.yaml` e lições no `plano.yaml`, com resumo em `roteiro/planos/bNN.md`; o revisor revisa o plano; nada de lição antes de o aluno aprovar).
 
 Revisar a coerência do curso: `/revisar-curso NN|bNN|curso` (agente `.claude/agents/revisor-de-curso.md`, só lê e escreve relatório em `roteiro/revisoes/`).
 
