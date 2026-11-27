@@ -75,6 +75,14 @@ describe("lição 01 com transcrições reais", () => {
   });
 });
 
+describe("pergunta informal com ？", () => {
+  it("o ？ não conta na comparação, mas fica no eco", () => {
+    expect(matchAttempt(tr("さむい"), { expect: ["さむい？"] }).verdict).toBe("correct");
+    expect(matchAttempt(tr("さむい？"), { expect: ["さむい"] }).verdict).toBe("correct");
+    expect(canonical("さむい？")).toBe("さむい？");
+  });
+});
+
 describe("comandos por voz", () => {
   const t = (full_text: string): Transcript => ({ full_text, japanese: [], unclear: false });
   it("acha os comandos", () => {

@@ -116,9 +116,9 @@
       "uniqueItems": true
     },
     "kanaPattern": {
-      "description": "Resposta em kana. ( ) = opcional, [a|b] = alternativas, espaços ignorados.",
+      "description": "Resposta em kana. ( ) = opcional, [a|b] = alternativas, espaços ignorados. Um ？ no fim marca pergunta só com a voz (informal): não conta na comparação, mas o eco sai com entonação de pergunta.",
       "type": "string",
-      "pattern": "^[\\u3040-\\u309F\\u30A0-\\u30FF\\u30FC \\(\\)\\[\\]\\|]+$"
+      "pattern": "^[぀-ゟ゠-ヿー \\(\\)\\[\\]\\|]+？?$"
     },
     "segment": {
       "description": "Um trecho de fala; vira um arquivo de áudio.",

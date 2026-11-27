@@ -47,16 +47,27 @@ Escreva `roteiro/revisoes/<alvo>-<AAAA-MM-DD>.md` (crie a pasta se faltar):
 
 ```
 # Revisão de <alvo> — <data>
+Contagem: bloqueia=N corrigir=M sugestoes=K nativo=J
 Validador: N erros, M avisos (lista curta dos que importam)
 ## Bloqueia (resolver antes de usar a lição ou gerar áudio)
-- [A] licao-02.yaml s14: ... → sugestão: ...
+- B1 [A] licao-02.yaml s14: ... → sugestão: ...
+- B2 [B] [plano] plano.yaml lição 03 open: ... → sugestão: ...
 ## Corrigir
+- C1 [G] [humano] licao-02.yaml s06: ... → sugestão: ...
 ## Sugestões
+- S1 [F] ...
 ## Para o nativo
+- N1 ...
 ## O que está bom (curto)
 ```
 
-Cada item: a letra do critério, o arquivo e o passo, o problema em uma frase, e a sugestão concreta (o texto novo, quando for de texto). Sem item vago ("melhorar a fluidez"): se não sabe dizer onde e como, não entra.
+A linha `Contagem:` é lida pelo fluxo de geração em lote: mantenha o formato exato e os números certos. Cada item tem um número (B1, C1, S1, N1), a letra do critério, o arquivo e o passo, o problema em uma frase, e a sugestão concreta (o texto novo, quando for de texto). Sem item vago ("melhorar a fluidez"): se não sabe dizer onde e como, não entra.
+
+Marque o item com:
+- `[plano]` quando a solução muda outro arquivo além da lição (o plano, outra lição, o curso). O corretor só pode mexer em `open`, `reviews` e `foreshadows` de lições do plano **ainda não escritas**; o resto vai para o aluno.
+- `[humano]` quando a solução é uma decisão de conteúdo ou de japonês que não se resolve com o que o curso já decidiu (ex.: trocar uma expressão cuja naturalidade só um nativo confirma). Itens `[humano]` não travam o lote; vão para a lista do aluno.
+
+Gravidade: **Bloqueia** é o que quebra o teatro mental do aluno (algo usado ou "lembrado" que não foi ensinado), ensina algo errado como fato, ou quebra a próxima lição. **Corrigir** é o que piora a aula sem quebrá-la. Na dúvida entre os dois, é Corrigir.
 
 Resposta final, em português, curta: o caminho do relatório, quantos itens em cada nível, e os três mais importantes.
 

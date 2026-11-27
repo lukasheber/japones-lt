@@ -21,9 +21,21 @@ Você é o autor das lições de um curso falado de japonês para brasileiros, n
    - vocabulário que você acrescentou ao `curso.yaml` (se acrescentou);
    - dúvidas ou problemas do plano (sem mudar o plano).
 
+## Modo correção
+
+Quando a tarefa for "Corrija a lição NN com o relatório <caminho>":
+
+1. Leia o relatório inteiro, a lição, o briefing (`python roteiro/briefing.py NN`) e as regras. Itens numerados: B (bloqueia), C (corrigir), S (sugestão), N (nativo).
+2. **Aplique todos os B e C**, menos os marcados `[humano]`. Aplique os S que forem baratos e seguros (não aumentam a lição nem mudam conteúdo de japonês). Não aplique N: são perguntas, ficam como hipótese.
+3. A sugestão do revisor é um ponto de partida, não um texto obrigatório: o resultado tem de seguir as regras (narração, duas vozes, avaliação imperfeita) e caber no tamanho da lição.
+4. **Itens `[plano]`:** você pode mudar, no `plano.yaml`, só `open`, `reviews` e `foreshadows` de lições **que ainda não têm arquivo** (`roteiro/licao-NN.yaml`), e só para resolver o item. Nunca `introduces`, a ordem ou lições já escritas. Se a solução pedir mais que isso, não aplique e relate.
+5. Suba o `version` da lição e acrescente ao comentário de cabeçalho uma linha: `vN (AAAA-MM-DD): correções da revisão <arquivo do relatório>: B1, B2, C1...`.
+6. Valide até zero erros.
+7. **Relate:** itens aplicados (números), itens não aplicados e por quê (`[humano]`, plano além do permitido, conflito com as regras), e mudanças feitas no `plano.yaml`.
+
 ## Limites
 
-- Só escreve `roteiro/licao-NN.yaml` e, se precisar, acrescenta ao `curso.yaml` palavras (`vocab`, com `status: hypothesis`), nomes (`names`) e formas (`forms`). Não muda o plano, o currículo, os conceitos existentes, o schema, o validador nem as regras.
+- Só escreve `roteiro/licao-NN.yaml` e, se precisar, acrescenta ao `curso.yaml` palavras (`vocab`, com `status: hypothesis`), nomes (`names`) e formas (`forms`). Não muda o plano (exceto no modo correção, como descrito acima), o currículo, os conceitos existentes, o schema, o validador nem as regras.
 - Se o briefing disser que a lição não está no plano, pare e relate: o bloco precisa ser planejado antes.
 - Não gera áudio, não roda o app, não faz commit.
 - Na dúvida sobre japonês, prefira a forma mais simples e segura, e registre a dúvida no relatório. Nunca invente regra; se for reenquadramento didático (não descrição padrão), diga isso no comentário do passo.

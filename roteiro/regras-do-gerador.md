@@ -45,7 +45,8 @@ A transcrição do aluno mede o que um ouvinte entendeu, não a pronúncia exata
 - **`known_errors` só de estrutura ou palavra:** ordem do português, partícula faltando ou sobrando, か faltando, さん faltando ou sobrando, palavra trocada por outra que o aluno conhece, só um pedaço da frase. Nunca um erro que só difere em duração de vogal ou っ (regra 16 avisa).
 - **Preveja os erros a partir dos `pitfalls` do português** e dos erros reais dos registros (o briefing traz os que já apareceram). Cada `elicit` com `focus` precisa de pelo menos um `known_error` para esse foco.
 - **Dicas (`hints`) da mais leve à mais forte.** Perguntas difíceis (load ≥ 3 ou com `focus`) têm **duas** dicas: o app dá a primeira (ou o `say` do erro previsto), uma nova tentativa, depois a mais forte e uma segunda tentativa.
-- **`expect` em kana.** Partícula no meio da frase separada por espaço (`ともだち と いった`), para o app comparar a estrutura com exatidão. `( )` opcional, `[a|b]` alternativas.
+- **`expect` em kana.** Partícula no meio da frase separada por espaço (`ともだち と いった`), para o app comparar a estrutura com exatidão. `( )` opcional, `[a|b]` alternativas. **Pergunta só com a voz (informal) termina com `？`** (`さむい？`): não conta na comparação, mas o eco sai com entonação de pergunta.
+- **Entonação não se avalia.** Pergunta e afirmação no informal (さむい × さむい？), surpresa e pergunta neutra: a transcrição não distingue. Nunca use isso como `known_error` nem como único critério de uma pergunta; use `accept_with_note` (ex.: aceitar さむい quando se pede さむいか, com a nota de que o か deixa o tom de surpresa mais claro).
 - **`accept_with_note`** para formas certas com um detalhe a comentar.
 - **Modo `method`:** resposta em português, `answer_lang: pt` e `expect_meaning`.
 

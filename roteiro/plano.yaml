@@ -34,13 +34,13 @@ lessons:
     title: "いった e と, as aspas faladas"
     source: "faixa 3"
     introduces: [itta-said, sokuon, to-quote, quote-register, tomodachi, omit-possessive]
-    reviews: [informal, ka-informal-nuance, yo, ka, desu, samui, tsumetai, tabemono, adj-before-noun, byuffe, ts-sound]
+    reviews: [informal, ka-informal-nuance, yo, ka, desu, samui, tsumetai, tabemono, adj-before-noun, byuffe, ts-sound, warui]
     foreshadows: [particles, itta-went]
     peak: {pt: "Ele perguntou se é comida fria.", ja: "つめたい たべもの ですか と いった"}
     from_pt:
       - "atrapalha: o português relata ('ele disse que está frio'); o japonês cita na ordem 'está frio, disse'"
       - "atrapalha: o português costuma dizer 'meu amigo'; ともだち sozinho já basta no contexto"
-    open: "Como era 'é comida ruim, viu!', formal?"
+    open: "Como era 'isso é porcaria, viu! Comida que faz mal', formal?"
 
   - lesson: "04"
     title: "Partículas vêm depois; だれか, どこか, なにか"

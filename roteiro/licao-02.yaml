@@ -1,0 +1,818 @@
+# Lição 02 — informal é menos forma; よ, o ponto de exclamação falado.
+# Base: faixa 2 da aula-teste de japonês (em inglês), refeita para quem fala português.
+# Hipóteses (tudo sem revisão nativa): か informal soando surpreso ou provocador (さむいか, いい たべものか);
+# わるい たべもの como "porcaria, comida que faz mal"; わるい para tempo ruim; つめたい para comida que
+# esfriou e para pessoa fria; よ como "viu", "ué", "olha". Sem だ informal: nada de nome + よ no informal
+# (つめたい ビュッフェよ fica de fora; ver CLAUDE.md).
+# v2 (revisão de 26/11/2026): よ entra com さむいですよ (não いいですよ, ambíguo com recusa);
+# わるい たべものですよ passa a ser pedido (s21b), para o open da lição 03; saíram s10 e s22.
+# v3 (revisão r2 de 26/11/2026): saiu o s06 (terceiro "tira o です" seguido; duração); open da lição 03 ajustado no plano.
+lesson: "02"
+version: 3
+title: "Informal é menos forma; よ, o ponto de exclamação falado"
+requires: []
+introduces: [informal, ka-informal-nuance, tabemono, adj-before-noun, yo, mazui, tsumetai, ts-sound, byuffe]
+reviews: [desu, omit-subject, ii, warui, ka, samui]
+foreshadows: [sokuon, particles]
+
+steps:
+  - id: s01
+    type: elicit
+    mode: recall
+    purpose: [weave]
+    load: 2
+    concepts: {uses: [samui, ka, desu, omit-subject]}
+    register: formal
+    focus: [ka]
+    context: "Oi de novo! Imagina: você chega no escritório, e quer saber de um colega como está o tempo lá fora."
+    prompt:
+      - pt: "Como você perguntaria, no formal: está frio?"
+    expect: ["さむいですか"]
+    known_errors:
+      - heard: ["さむいです"]
+        diagnosis: "afirmou em vez de perguntar; no formal a pergunta precisa de か (visto no uso de 22/11/2026)"
+        respond: hint
+        say:
+          - pt: "Hum, assim é estou com frio. Pra perguntar no formal, falta o ponto de interrogação falado, no fim."
+    hints:
+      - pt: "Frio é, e o ponto de interrogação falado no fim."
+      - pt: "さむいです, e o か no fim."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! Frio é, e o か no fim."
+        - pt: "Exato. Você lembrou de tudo."
+
+  - id: s02
+    type: explain
+    info: key
+    purpose: [introduce, reframe]
+    load: 2
+    concepts: {new: [informal], uses: [samui, desu]}
+    say:
+      - pt: "Isso que a gente fez até agora é japonês formal. É como você fala com um colega, com um cliente, com o chefe."
+      - pt: "Com amigo e com família, o japonês é informal. E informal, aqui, é quase ao pé da letra: menos forma."
+      - pt: "Você tira o です. Pra dizer pro seu amigo, tô com frio, fica só frio. Escuta."
+      - pause: 0.4
+      - ja: "さむい"
+
+  - id: s03
+    type: elicit
+    mode: transform
+    purpose: [introduce]
+    load: 2
+    concepts: {uses: [informal, samui, omit-subject]}
+    register: informal
+    focus: [informal]
+    context: "Você sai do cinema com um amigo, e lá fora tá ventando muito."
+    prompt:
+      - pt: "Como você diria pro seu amigo, no informal: tô com frio."
+    expect: ["さむい"]
+    known_errors:
+      - heard: ["さむいです"]
+        diagnosis: "manteve です por hábito; no informal a frase fica sem forma"
+        respond: hint
+        say:
+          - pt: "Tá certo pra um colega. Pro amigo, menos forma: tira o です."
+    hints:
+      - pt: "Com amigo, menos forma. Sem o です."
+      - pt: "Só a palavra frio, e mais nada."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! Só frio. Informal é menos forma."
+        - pt: "Sem o です, do jeito que se fala com amigo."
+
+  - id: s04
+    type: explain
+    info: support
+    purpose: [import]
+    load: 1
+    concepts: {uses: [informal, samui, ka]}
+    say:
+      - pt: "E a pergunta? No formal, você precisava do か. Mas o か também é forma."
+      - pt: "Então, no informal, ele sai. A pergunta fica só na voz, igualzinho ao português. Tá frio? Escuta."
+      - pause: 0.4
+      - ja: "さむい？"
+
+  - id: s05
+    type: elicit
+    mode: derive
+    purpose: [consciousness, import]
+    load: 2
+    concepts: {uses: [informal, samui, omit-subject]}
+    register: informal
+    focus: [informal]
+    context: "Seu amigo acabou de chegar da rua, todo encolhido."
+    prompt:
+      - pt: "Pergunta pra ele, no informal: tá frio lá fora?"
+    expect: ["さむい？"]
+    known_errors:
+      - heard: ["さむいですか"]
+        diagnosis: "pergunta formal com amigo; no informal saem o です e o か"
+        respond: hint
+        say:
+          - pt: "Isso é a pergunta formal. Com amigo, menos forma: tira o です e tira o か."
+      - heard: ["さむいか"]
+        diagnosis: "manteve か por hábito; no informal a pergunta neutra é só com a voz"
+        respond: hint
+        say:
+          - pt: "Quase! O か também é forma. Com amigo, a pergunta fica só na voz."
+    hints:
+      - pt: "Sem forma nenhuma. A pergunta vai na voz."
+      - pt: "A mesma palavra de tô com frio, só que perguntando com a voz."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! A mesma palavra de tô com frio. Quem pergunta é a voz."
+        - pt: "É isso aí. Do jeitinho que o português faz."
+
+
+  - id: s07
+    type: explain
+    info: key
+    purpose: [introduce, preventive-correction]
+    load: 2
+    concepts: {new: [ka-informal-nuance], uses: [informal, ka, samui]}
+    say:
+      - pt: "Agora, dá pra pôr o か numa frase informal? Dá. Mas aí ele não tá ali pela forma. Muda o tom."
+      - pt: "Imagina: vocês estão em Salvador, faz trinta graus, e seu amigo diz que tá com frio. Você, surpreso, meio provocando: ah, frio, é? Escuta."
+      - pause: 0.4
+      - ja: "さむいか"
+
+  - id: s08
+    type: elicit
+    mode: derive
+    purpose: [consciousness]
+    load: 3
+    concepts: {uses: [ka-informal-nuance, informal, samui, ka]}
+    register: informal
+    focus: [ka-informal-nuance]
+    context: "Vocês estão na praia, num calorão, e seu amigo reclama que tá com frio. Você não acredita."
+    prompt:
+      - pt: "Responde pra ele, no informal, surpreso, provocando: ah, frio pra você, é?"
+    expect: ["さむいか"]
+    accept_with_note:
+      - form: "さむい"
+        note: "Certo. Com o か no fim, o tom de surpresa fica mais claro."
+    known_errors:
+      - heard: ["さむいですか"]
+        diagnosis: "pergunta formal; aqui é amigo, e o か vem sem です"
+        respond: hint
+        say:
+          - pt: "Isso é a pergunta formal. Com amigo, sem o です. Só a palavra e o か."
+    hints:
+      - pt: "No informal, o か no fim não é forma. É o tom de surpresa."
+      - pt: "Frio, e o か logo depois, sem です."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Sem o です, e o か dá o tom de ah, é?"
+        - pt: "Perfeito. O mesmo か, mas agora é tom, não forma."
+
+  - id: s09
+    type: explain
+    info: key
+    purpose: [introduce]
+    load: 2
+    concepts: {new: [tabemono]}
+    say:
+      - pt: "Palavra nova. Comida, em japonês, é assim. Escuta."
+      - pause: 0.4
+      - ja: "たべもの"
+        slow: true
+      - pause: 0.4
+      - pt: "O começo tem a ver com comer, e o fim quer dizer coisa. Coisa de comer: comida."
+
+  - id: s11
+    type: explain
+    info: key
+    purpose: [introduce, preventive-correction]
+    load: 2
+    concepts: {new: [adj-before-noun], uses: [ii, tabemono]}
+    say:
+      - pt: "Agora, comida boa. E aqui o português atrapalha um pouco."
+      - pt: "A gente diz comida boa: primeiro a coisa, depois como ela é. O japonês faz ao contrário. Diz boa comida. Escuta."
+      - pause: 0.4
+      - ja: "いい たべもの"
+      - pause: 0.4
+      - pt: "Repara: いい é bom de qualidade, bom pra você. Não é gostoso, isso é outra palavra, que vem mais pra frente. Então comida boa, aqui, é comida que faz bem."
+
+  - id: s12
+    type: elicit
+    mode: build
+    purpose: [friction]
+    load: 3
+    concepts: {uses: [adj-before-noun, ii, tabemono, desu, omit-subject]}
+    register: formal
+    focus: [adj-before-noun]
+    context: "Um colega de trabalho pergunta da salada que você trouxe. Você quer dizer que ela faz bem."
+    prompt:
+      - pt: "Como você diria, no formal: é comida boa."
+    literal: "boa comida é"
+    expect: ["いい たべものです"]
+    known_errors:
+      - heard: ["たべもの いいです", "たべものいいです"]
+        diagnosis: "ordem do português: o adjetivo depois do nome"
+        respond: hint
+        say:
+          - pt: "Hum, e a ordem? Essa é a do português. Em japonês, primeiro como ela é: boa comida."
+      - heard: ["いい たべもの"]
+        diagnosis: "sem です; o contexto é formal"
+        respond: hint
+        say:
+          - pt: "A ordem tá ótima. Mas é um colega: falta o です no fim."
+    hints:
+      - pt: "Primeiro bom, depois comida. E o です no fim."
+      - pt: "いい たべもの, e o です."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! Boa comida é. O adjetivo antes."
+        - pt: "Ao contrário do português, e você acertou."
+
+  - id: s13
+    type: elicit
+    mode: transform
+    purpose: [weave]
+    load: 3
+    concepts: {uses: [informal, adj-before-noun, ii, tabemono, omit-subject]}
+    register: informal
+    focus: [informal, adj-before-noun]
+    context: "Seu amigo te mostra uma barrinha de cereal. Você quer saber se aquilo faz bem."
+    prompt:
+      - pt: "Pergunta pra ele, no informal: é comida boa?"
+    expect: ["いい たべもの？"]
+    known_errors:
+      - heard: ["いい たべものですか", "いいたべものですか"]
+        diagnosis: "pergunta formal com amigo; no informal saem o です e o か"
+        respond: hint
+        say:
+          - pt: "Tá certo pra um colega. Pro amigo, menos forma: tira o です e o か."
+      - heard: ["たべもの いい", "たべものいい"]
+        diagnosis: "ordem do português: o adjetivo depois do nome"
+        respond: hint
+        say:
+          - pt: "Quase! Em japonês, o bom vem antes da comida."
+      - heard: ["いい たべものか", "いいたべものか"]
+        diagnosis: "か no informal soa surpreso ou provocador, não pergunta neutra"
+        respond: hint
+        say:
+          - pt: "Com o か, soa provocando. Aqui é só uma pergunta normal: fica na voz."
+    hints:
+      - pt: "Boa comida, sem forma. A pergunta vai na voz."
+      - pt: "いい たべもの, perguntando com a voz."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! Boa comida, e a voz faz a pergunta."
+        - pt: "Sem forma, e o adjetivo antes. Exato."
+
+  - id: s14
+    type: elicit
+    mode: derive
+    purpose: [consciousness]
+    load: 3
+    concepts: {uses: [ka-informal-nuance, informal, adj-before-noun, ii, tabemono]}
+    register: informal
+    focus: [ka-informal-nuance]
+    context: "Agora seu amigo tá comendo um salgadinho de pacote, e diz que aquilo é comida boa. Você não acredita."
+    prompt:
+      - pt: "Responde pra ele, no informal, meio irônico: ah, isso é comida boa pra você, é?"
+    expect: ["いい たべものか"]
+    accept_with_note:
+      - form: "いい たべもの"
+        note: "Certo. Com o か no fim, o tom de ironia fica mais claro."
+    known_errors:
+      - heard: ["いい たべものですか", "いいたべものですか"]
+        diagnosis: "pergunta formal; com amigo o か vem sem です"
+        respond: hint
+        say:
+          - pt: "Isso é formal. Com amigo, sem o です, só o か no fim."
+      - heard: ["たべもの いいか", "たべものいいか"]
+        diagnosis: "ordem do português: o adjetivo depois do nome"
+        respond: hint
+        say:
+          - pt: "O tom tá certo. Mas e a ordem? O bom vem antes da comida."
+    hints:
+      - pt: "Boa comida, e no fim aquele か que dá o tom."
+      - pt: "いい たべもの, e o か, sem です."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "O か no informal, e virou ironia."
+        - pt: "É isso aí. Mesma frase, outro tom."
+
+  - id: s15
+    type: explain
+    info: interest
+    purpose: [reset-load]
+    load: 1
+    concepts: {uses: [adj-before-noun, warui, tabemono]}
+    say:
+      - pt: "Uma curiosidade. E comida ruim? Escuta."
+      - pause: 0.4
+      - ja: "わるい たべもの"
+      - pause: 0.4
+      - pt: "Isso não é comida sem gosto. É comida que faz mal, tipo porcaria, besteira. Ruim de qualidade, lembra? Guarda essa, que ela volta já já."
+
+  - id: s16
+    type: explain
+    info: key
+    purpose: [reframe, import, preventive-correction]
+    load: 2
+    concepts: {new: [yo], uses: [samui, desu]}
+    say:
+      - pt: "Você já tem o ponto de interrogação falado. O japonês também tem um ponto de exclamação falado: よ."
+      - pt: "Ele vem no fim, como o か, mas não pergunta nada. Ele dá ênfase. Em português, a gente faz isso com a voz, ou com um viu, um ué, um olha."
+      - pt: "Por exemplo, pra avisar alguém: tá frio, viu! Escuta."
+      - pause: 0.4
+      - ja: "さむいですよ"
+
+  - id: s17
+    type: elicit
+    mode: build
+    load: 3
+    concepts: {uses: [yo, samui, desu, omit-subject]}
+    register: formal
+    focus: [yo]
+    context: "Um colega vai sair do escritório sem casaco, e lá fora tá gelado."
+    prompt:
+      - pt: "Como você avisaria, no formal: tá frio, viu!"
+    expect: ["さむいですよ"]
+    known_errors:
+      - heard: ["さむいですか"]
+        diagnosis: "usou か; よ e か vêm no fim, mas aqui não é pergunta"
+        respond: hint
+        say:
+          - pt: "Isso virou pergunta. Você não tá perguntando, tá avisando. Qual é o ponto de exclamação falado?"
+      - heard: ["さむいです"]
+        diagnosis: "sem よ; faltou a ênfase do viu"
+        respond: hint
+        say:
+          - pt: "Certo, mas cadê o viu? Falta o ponto de exclamação falado, no fim."
+    hints:
+      - pt: "Frio, no formal, e o ponto de exclamação falado no fim."
+      - pt: "さむいです, e o よ."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! O よ faz o viu."
+        - pt: "Aviso dado, com ponto de exclamação falado."
+
+  - id: s18
+    type: elicit
+    mode: transform
+    purpose: [weave]
+    load: 3
+    concepts: {uses: [informal, yo, samui, omit-subject]}
+    register: informal
+    focus: [informal]
+    context: "Agora é seu amigo que vai sair de bermuda, e lá fora tá gelado."
+    prompt:
+      - pt: "Como você avisaria ele, no informal: tá frio, viu!"
+    expect: ["さむいよ"]
+    known_errors:
+      - heard: ["さむいですよ"]
+        diagnosis: "manteve です com amigo"
+        respond: hint
+        say:
+          - pt: "Tá certo pra um colega. Pro amigo, tira o です. E o resto?"
+      - heard: ["さむい"]
+        diagnosis: "tirou também o よ; よ não é forma, é ênfase, e fica no informal"
+        respond: hint
+        say:
+          - pt: "Quase! O です sai, mas o viu continua. O よ não é forma, é ênfase."
+    hints:
+      - pt: "Tira o です. O ponto de exclamação falado fica."
+      - pt: "さむい, e o よ."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Sem o です, e o よ ficou."
+        - pt: "Exato. O よ não é forma, então não sai."
+
+  - id: s19
+    type: explain
+    info: support
+    purpose: [consciousness, reset-load]
+    load: 1
+    concepts: {uses: [yo, ka, informal]}
+    say:
+      - pt: "Repara na diferença. O か é forma: no informal, ele sai, ou muda o tom."
+      - pt: "O よ não é forma, é ênfase. Por isso, quando você tira o です, o よ fica."
+
+  - id: s20
+    type: explain
+    info: key
+    purpose: [introduce, consciousness]
+    load: 2
+    concepts: {new: [mazui], uses: [warui]}
+    say:
+      - pt: "Agora, ruim. Em português, ruim serve pra tudo: um filme ruim, uma sopa ruim."
+      - pt: "O japonês separa. わるい é ruim de qualidade, de caráter. Ruim de gosto é outra palavra. Escuta."
+      - pause: 0.4
+      - ja: "まずい"
+        slow: true
+      - pause: 0.4
+      - pt: "Repara: as mesmas vogais de わるい e de さむい."
+
+  - id: s21
+    type: elicit
+    mode: build
+    purpose: [friction]
+    load: 3
+    concepts: {uses: [mazui, informal, yo, omit-subject]}
+    register: informal
+    focus: [mazui]
+    context: "Você provou a sopa e achou horrível. Seu amigo vai provar agora, e você avisa."
+    prompt:
+      - pt: "Como você diria pra ele, no informal: tá ruim, viu!"
+    expect: ["まずいよ"]
+    known_errors:
+      - heard: ["わるいよ"]
+        diagnosis: "usou わるい, ruim de qualidade, para gosto ruim"
+        respond: hint
+        say:
+          - pt: "Quase! わるい é ruim de qualidade. É a sopa, é o gosto. Qual é a palavra?"
+      - heard: ["まずいですよ"]
+        diagnosis: "manteve です com amigo"
+        respond: hint
+        say:
+          - pt: "Certo, mas formal. É seu amigo: tira o です."
+    hints:
+      - pt: "Ruim de gosto, sem forma, e o ponto de exclamação falado."
+      - pt: "まずい, e o よ."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! Ruim de gosto, e o よ do aviso."
+        - pt: "Um aviso de amigo. Perfeito."
+
+  - id: s21b
+    type: elicit
+    mode: derive
+    purpose: [consciousness, weave]
+    load: 4
+    concepts: {uses: [warui, adj-before-noun, tabemono, yo, desu, omit-subject]}
+    register: formal
+    focus: [warui, adj-before-noun]
+    context: "Um colega almoça salgadinho de pacote todo santo dia. Você se preocupa, e avisa."
+    prompt:
+      - pt: "Como você diria pra ele, no formal: isso é porcaria, viu! Comida ruim, que faz mal."
+    literal: "ruim comida é, viu"
+    expect: ["わるい たべものですよ"]
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: ruim, de qualidade, que faz mal. Não de gosto."
+        expect: ["わるい"]
+      - prompt:
+          - pt: "Agora: comida ruim. Lembra da ordem."
+        expect: ["わるい たべもの"]
+      - prompt:
+          - pt: "Agora no formal: é comida ruim."
+        expect: ["わるい たべものです"]
+    known_errors:
+      - heard: ["まずい たべものですよ", "まずいたべものですよ"]
+        diagnosis: "usou まずい, gosto ruim, no lugar de comida que faz mal"
+        respond: hint
+        say:
+          - pt: "A ordem tá certa. Mas o salgadinho pode até ser gostoso. Ele faz mal: é ruim de qualidade."
+      - heard: ["たべもの わるいですよ", "たべものわるいですよ"]
+        diagnosis: "ordem do português: o adjetivo depois do nome"
+        respond: hint
+        say:
+          - pt: "Hum, e a ordem? Em japonês, primeiro como ela é, depois a comida."
+      - heard: ["わるい たべものです"]
+        diagnosis: "sem よ; faltou o tom de aviso"
+        respond: hint
+        say:
+          - pt: "A frase tá certa. Mas é um aviso: cadê o viu?"
+    hints:
+      - pt: "Ruim de qualidade, depois comida, depois o です. E o ponto de exclamação falado."
+      - pt: "わるい たべものです, e o よ."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! Ruim de qualidade, antes da comida, e o よ do aviso."
+        - pt: "Perfeito. E repara que você escolheu o ruim pela ideia, não pela palavra."
+
+  - id: s23
+    type: explain
+    info: key
+    purpose: [introduce, consciousness, import, reset-load]
+    load: 2
+    concepts: {new: [tsumetai], uses: [samui]}
+    say:
+      - pt: "Com frio acontece a mesma coisa. Em português, frio é o tempo, é a sopa, é até uma pessoa."
+      - pt: "Em japonês, さむい é só o frio do tempo, ou do corpo. Coisa fria ao toque, tipo uma comida, é outra palavra. Escuta."
+      - pause: 0.4
+      - ja: "つめたい"
+        slow: true
+
+  - id: s24
+    type: model
+    purpose: [introduce]
+    load: 2
+    concepts: {new: [ts-sound], uses: [tsumetai]}
+    say:
+      - pt: "Repete."
+      - ja: "つめたい"
+    expect: ["つめたい"]
+    note:
+      - pt: "Esse começo é um t e um s juntinhos, como em tsunami. Aliás, tsunami é palavra japonesa. Nem tu, nem su."
+
+  - id: s25
+    type: elicit
+    mode: build
+    load: 3
+    concepts: {uses: [tsumetai, ts-sound, desu, omit-subject]}
+    register: formal
+    focus: [tsumetai]
+    context: "No restaurante, a sopa chegou fria. O garçom pergunta se está tudo bem."
+    prompt:
+      - pt: "Como você diria pra ele, no formal: tá fria."
+    literal: "fria é"
+    expect: ["つめたいです"]
+    known_errors:
+      - heard: ["さむいです"]
+        diagnosis: "usou さむい, frio do tempo, para comida fria ao toque"
+        respond: hint
+        say:
+          - pt: "Quase! さむい é frio do tempo, do corpo. A sopa é fria ao toque."
+    hints:
+      - pt: "Frio ao toque, e o です."
+      - pt: "つめたい, e o です."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! Frio ao toque, não frio do tempo."
+        - pt: "Boa, com o t e o s juntinhos."
+
+  - id: s26
+    type: elicit
+    mode: build
+    load: 3
+    concepts: {uses: [adj-before-noun, tsumetai, ts-sound, tabemono, desu, omit-subject]}
+    register: formal
+    focus: [adj-before-noun, tsumetai]
+    context: "Um colega estrangeiro pergunta o que é aquela caixinha de lanche que se come sem esquentar."
+    prompt:
+      - pt: "Como você diria pra ele, no formal: é comida fria."
+    literal: "fria comida é"
+    expect: ["つめたい たべものです"]
+    known_errors:
+      - heard: ["たべもの つめたいです", "たべものつめたいです"]
+        diagnosis: "ordem do português: o adjetivo depois do nome"
+        respond: hint
+        say:
+          - pt: "Quase! Lembra: em japonês, primeiro como ela é, depois a comida."
+      - heard: ["さむい たべものです", "さむいたべものです"]
+        diagnosis: "usou さむい para comida"
+        respond: hint
+        say:
+          - pt: "A ordem tá certa. Mas comida é fria ao toque, não frio do tempo."
+    hints:
+      - pt: "Primeiro fria, ao toque. Depois comida. E o です."
+      - pt: "つめたい たべもの, e o です."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! Fria comida é. O adjetivo antes, e a palavra certa de frio."
+        - pt: "Duas armadilhas do português, e você passou pelas duas."
+
+  - id: s27
+    type: explain
+    info: interest
+    purpose: [reset-load, consciousness]
+    load: 1
+    concepts: {uses: [tsumetai, samui]}
+    say:
+      - pt: "E uma pessoa fria? A gente não pode supor que o japonês também usa frio pra pessoa. Mas, nesse caso, usa."
+      - pt: "Só que precisa escolher entre as duas. Pensa: o frio de uma pessoa é mais parecido com o frio do tempo, ou com uma coisa fria que você toca?"
+
+  - id: s28
+    type: elicit
+    mode: derive
+    purpose: [consciousness, weave]
+    load: 3
+    concepts: {uses: [tsumetai, ts-sound, yo, desu, omit-subject]}
+    register: formal
+    focus: [tsumetai]
+    context: "Um colega vai ter a primeira reunião com o senhor Tanaka. Você já conhece o senhor Tanaka, e quer avisar."
+    prompt:
+      - pt: "Como você diria pro colega, no formal: ele é frio, viu!"
+    expect: ["つめたいですよ"]
+    known_errors:
+      - heard: ["さむいですよ"]
+        diagnosis: "usou さむい para caráter; pessoa fria é つめたい"
+        respond: hint
+        say:
+          - pt: "Quase! さむい é o frio do tempo. Pessoa fria é fria ao toque, como um objeto."
+      - heard: ["つめたいです"]
+        diagnosis: "sem よ; faltou o tom de aviso"
+        respond: hint
+        say:
+          - pt: "Certo, mas é um aviso. Cadê o viu?"
+    hints:
+      - pt: "Frio ao toque, no formal, e o ponto de exclamação falado."
+      - pt: "つめたいです, e o よ."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! Frio ao toque, e o よ do aviso."
+        - pt: "Boa. E repara: nem precisou do さん, porque você nem disse o nome dele."
+
+  - id: s29
+    type: explain
+    info: key
+    purpose: [introduce, import]
+    load: 2
+    concepts: {new: [byuffe]}
+    say:
+      - pt: "Última palavra de hoje, e essa é fácil: bufê. O japonês pegou emprestada, como o português. Escuta."
+      - pause: 0.4
+      - ja: "ビュッフェ"
+        slow: true
+      - pause: 0.4
+      - pt: "Repara numa pausinha antes do último pedaço, uma batida de silêncio. Essa pausa vai voltar mais pra frente."
+
+  - id: s30
+    type: model
+    purpose: [introduce]
+    load: 1
+    concepts: {uses: [byuffe]}
+    say:
+      - pt: "Repete."
+      - ja: "ビュッフェ"
+    expect: ["ビュッフェ"]
+    note:
+      - pt: "Segura um instantinho antes do último pedaço, como quem vai dar um passo."
+
+  - id: s31
+    type: elicit
+    mode: build
+    load: 2
+    concepts: {uses: [byuffe, desu, omit-subject]}
+    register: formal
+    context: "Um colega pergunta como é o almoço do hotel onde vocês vão ficar."
+    prompt:
+      - pt: "Como você diria pra ele, no formal: é um bufê."
+    expect: ["ビュッフェです"]
+    hints:
+      - pt: "Bufê, e o です no fim."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! Com a pausinha."
+        - pt: "Essa veio de graça."
+
+  - id: s32
+    type: cue
+    purpose: [cue]
+    load: 1
+    say:
+      - pt: "Agora a maior frase de hoje. Não tem pressa. Monta peça por peça, e pode pensar em voz alta."
+
+  - id: s33
+    type: elicit
+    mode: build
+    purpose: [weave]
+    load: 4
+    concepts: {uses: [tsumetai, ts-sound, adj-before-noun, byuffe, yo, desu, omit-subject]}
+    register: formal
+    focus: [adj-before-noun, tsumetai, yo]
+    context: "Você levou um colega de trabalho num bufê de comida fria, saladas e sushi. Ele reclama que a comida não tá quente. Mas a graça desse bufê é justamente ser frio."
+    prompt:
+      - pt: "Como você responderia, no formal, com aquela atitude: é um bufê frio, ué!"
+    literal: "frio bufê é, ué"
+    expect: ["つめたい ビュッフェですよ"]
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: frio, de coisa fria ao toque."
+        expect: ["つめたい"]
+      - prompt:
+          - pt: "Agora: bufê frio. Lembra da ordem."
+        expect: ["つめたい ビュッフェ"]
+      - prompt:
+          - pt: "Agora no formal: é um bufê frio."
+        expect: ["つめたい ビュッフェです"]
+    known_errors:
+      - heard: ["ビュッフェ つめたいですよ", "ビュッフェつめたいですよ", "ビュッフェ つめたいです"]
+        diagnosis: "ordem do português: o adjetivo depois do nome"
+        respond: hint
+        say:
+          - pt: "Hum, e a ordem? Essa é a do português. Em japonês, frio vem antes do bufê."
+      - heard: ["さむい ビュッフェですよ", "さむいビュッフェですよ"]
+        diagnosis: "usou さむい para comida fria ao toque"
+        respond: hint
+        say:
+          - pt: "A ordem tá ótima. Mas o bufê é frio ao toque, não frio do tempo."
+      - heard: ["つめたい ビュッフェです"]
+        diagnosis: "sem よ; faltou a atitude do ué"
+        respond: hint
+        say:
+          - pt: "A frase tá certa. Só faltou a atitude, o ué. Qual é o ponto de exclamação falado?"
+      - heard: ["つめたい ビュッフェですか"]
+        diagnosis: "usou か; não é pergunta, é contradição"
+        respond: hint
+        say:
+          - pt: "Isso virou pergunta. Você não tá perguntando, tá retrucando."
+    hints:
+      - pt: "Frio ao toque, depois bufê, depois o です. E no fim, o ponto de exclamação falado."
+      - pt: "つめたい ビュッフェです, e o よ."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! O adjetivo antes, o frio certo, e o よ fazendo o ué."
+        - pt: "Uma frase inteira, pensada peça por peça. É isso aí!"
+
+  - id: s34
+    type: explain
+    info: support
+    purpose: [reset-load, consciousness]
+    load: 1
+    concepts: {uses: [yo]}
+    say:
+      - pt: "Repara: o よ não traduz palavra nenhuma. Ele traduz o ué, o viu, o olha. É traduzir a ideia, não a palavra."
+      - pt: "E repara quando ele entrou hoje: quando você conta uma coisa que o outro não sabe, ou que ele acha diferente. Um aviso, uma garantia, uma discordância."
+
+  - id: s35
+    type: elicit
+    mode: recall
+    purpose: [weave]
+    load: 2
+    concepts: {uses: [tsumetai, ts-sound, informal, omit-subject]}
+    register: informal
+    focus: [tsumetai]
+    context: "Seu amigo trouxe um suco da geladeira pra você."
+    prompt:
+      - pt: "Pergunta pra ele, no informal, se o suco tá gelado: tá frio?"
+    expect: ["つめたい？"]
+    known_errors:
+      - heard: ["さむい"]
+        diagnosis: "usou さむい para bebida fria ao toque"
+        respond: hint
+        say:
+          - pt: "Quase! さむい é o frio do tempo. O suco é frio ao toque."
+      - heard: ["つめたいですか"]
+        diagnosis: "pergunta formal com amigo"
+        respond: hint
+        say:
+          - pt: "Tá certo pra um colega. Pro amigo, a pergunta fica só na voz."
+    hints:
+      - pt: "Frio ao toque, sem forma, perguntando com a voz."
+      - pt: "Começa com o t e o s juntinhos."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! Frio ao toque, e a voz pergunta."
+        - pt: "Sem forma nenhuma. Exato."
+
+  - id: s36
+    type: elicit
+    mode: build
+    purpose: [weave, consciousness]
+    load: 3
+    concepts: {uses: [mazui, yo, informal, omit-subject]}
+    register: informal
+    focus: [mazui]
+    context: "Seu amigo diz que o pastel daquela barraca é ótimo. Você provou ontem e discorda."
+    prompt:
+      - pt: "Como você retrucaria, no informal: é ruim, ué!"
+    expect: ["まずいよ"]
+    known_errors:
+      - heard: ["わるいよ"]
+        diagnosis: "usou わるい para gosto ruim"
+        respond: hint
+        say:
+          - pt: "Hum, é sobre o gosto do pastel. Ruim de gosto é outra palavra."
+      - heard: ["まずい"]
+        diagnosis: "sem よ; faltou o tom de contradição"
+        respond: hint
+        say:
+          - pt: "Certo, mas você tá discordando. Cadê o ué?"
+    hints:
+      - pt: "Ruim de gosto, sem forma, e o ponto de exclamação falado."
+      - pt: "まずい, e o よ."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "O よ aqui é contradição: o ué."
+        - pt: "Boa. O mesmo よ do aviso, agora discordando."
+
+  - id: s37
+    type: explain
+    info: support
+    purpose: [weave]
+    load: 1
+    say:
+      - pt: "Repara numa coisa: o です, o か, o よ, tudo vem no fim, depois do resto."
+      - pt: "Esse costume de pôr as coisas depois vai longe. Na próxima, você vai ver uma palavrinha que em português vem antes, e em japonês vem depois."
+
+  - id: s38
+    type: cue
+    purpose: [cue]
+    load: 1
+    say:
+      - pt: "Por hoje é isso. Hoje você já discordou, avisou e provocou em japonês. Até a próxima."

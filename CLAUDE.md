@@ -19,6 +19,7 @@ roteiro/
   briefing_bloco.py     monta o briefing para planejar o bloco bNN
   planos/               resumo legível de cada bloco planejado (para o aluno revisar)
   revisoes/             relatórios do agente revisor-de-curso
+  lotes/                relatórios de geração em lote (/gerar-lote)
   roteiro.schema.json   schema de curso, plano e lição
   validar.py            schema + regras do método
   requirements.txt      pyyaml, jsonschema
@@ -58,6 +59,10 @@ python roteiro/validar.py roteiro/curso.yaml roteiro/plano.yaml roteiro/curricul
 Planejar um bloco: `/planejar-bloco bNN` (agente `.claude/agents/planejador-de-bloco.md`: estruturas do `curriculo.yaml` viram conceitos no `curso.yaml` e lições no `plano.yaml`, com resumo em `roteiro/planos/bNN.md`; o revisor revisa o plano; nada de lição antes de o aluno aprovar).
 
 Revisar a coerência do curso: `/revisar-curso NN|bNN|curso` (agente `.claude/agents/revisor-de-curso.md`, só lê e escreve relatório em `roteiro/revisoes/`).
+
+Corrigir uma lição: `/corrigir-licao NN` (o criador, em modo correção, aplica o relatório do revisor; valida; o revisor revisa de novo; até 2 rodadas; itens `[humano]` e perguntas ao nativo ficam para o aluno).
+
+Gerar várias lições: `/gerar-lote NN-MM` (em ordem, uma por vez: criar → validar → revisar → corrigir; para o lote se uma lição continuar com item que bloqueia; relatório em `roteiro/lotes/`; áudio e commit só depois da aprovação do aluno).
 
 Criar uma lição: `/criar-licao NN` (agente `.claude/agents/criador-de-licao.md`, que roda `python roteiro/briefing.py NN`, escreve `roteiro/licao-NN.yaml` e valida). O áudio só depois que o aluno aprovar o texto.
 
