@@ -211,7 +211,7 @@ Chamada 2 (só texto): recebe `prompt`, `context`, `register`, `emphasis`, `focu
 
 Decidido em 22/11/2026: se a nova tentativa falha e há uma dica mais forte (a do erro previsto, depois `hints[0]`, depois `hints[1]`), uma segunda tentativa com ela; depois, a forma certa. Por isso as perguntas difíceis devem ter duas dicas, da mais leve à mais forte.
 
-Áudio: gerar com `python app/tools/audio.py gerar` (trechos + alinhamento); falas faltando ou mal reconhecidas são listadas e regeradas.
+Áudio (decidido em 26/11/2026): **só quando o aluno pedir, e em lote** (várias lições de uma vez). O foco agora é gerar as lições; áudio depois. Para o lote, usar o modo de lote (Batch API) do Gemini, que custa menos: ler a documentação e fazer um piloto pequeno antes de usar. Hoje: `python app/tools/audio.py gerar` (trechos + alinhamento; falas faltando ou mal reconhecidas são listadas e regeradas).
 
 Perguntas em aberto: que vozes do Chirp 3 HD usar (ouvir antes)?
 

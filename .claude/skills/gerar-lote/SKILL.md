@@ -27,4 +27,4 @@ Argumento: a faixa (`03-10`). As lições saem **em ordem e uma de cada vez**: c
 
 1. Revise o bloco inteiro uma vez: lance o `revisor-de-curso` com "Revise o bloco bNN seguindo o seu roteiro." quando o lote fechar um bloco (ou "Revise <faixa>..." senão), e acrescente os pontos dele ao relatório do lote.
 2. Apresente ao aluno: as lições prontas, a lição em que o lote parou (se parou), a lista única dos itens `[humano]`, as perguntas para o nativo de todas as lições e o caminho do relatório do lote.
-3. Não gere áudio e não faça commit sem o aluno aprovar. Depois da aprovação: `python app/tools/audio.py gerar` (cota de 100 requisições/dia por modelo de TTS: umas 12 por lição) e commit.
+3. Não gere áudio (só quando o aluno pedir, em lote, com o modo de lote do Gemini) e não faça commit sem o aluno aprovar.
