@@ -521,6 +521,8 @@ vocab:
   - {id: byuffe, ja: "ビュッフェ", romaji: byuffe, pt: "bufê", serves: [sokuon]}
   - {id: itta, ja: "いった", romaji: itta, pt: "disse; foi (informal)", concept: itta-said, serves: [sokuon]}
   - {id: tomodachi, ja: "ともだち", romaji: tomodachi, pt: "amigo(s)"}
+  - {id: otomodachi, ja: "おともだち", romaji: otomodachi, pt: "amigo (de outra pessoa, com respeito)", concept: tomodachi, status: hypothesis}
+  - {id: o-polite, ja: "お", romaji: o, pt: "prefixo de gentileza (おともだち)", concept: tomodachi, status: hypothesis}
   - {id: dare, ja: "だれ", romaji: dare, pt: "quem", serves: [r-tap]}
   - {id: doko, ja: "どこ", romaji: doko, pt: "onde"}
   - {id: nani, ja: "なに", romaji: nani, pt: "o quê"}

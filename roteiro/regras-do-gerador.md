@@ -36,6 +36,10 @@ Também: poucas ideias que valham para muito; sem mnemônicos inventados (só li
 - **`context` é falado antes da pergunta.** Escreva como fala do tutor ("Imagina: você acabou de sair na rua, num dia de inverno."). Quando a escolha depende da situação (formal ou informal, さん ou não, は ou が, よ ou nada), o contexto vem sempre.
 - **Passos `model`** começam com um convite curto ("Repete comigo.", "Repete.") e depois a fala `ja`. O `note` (opcional) vem depois da repetição.
 - **`affirm`** não repete a frase japonesa inteira (o eco vem logo depois, na voz nativa); comente a ideia ("Isso! O か no fim, e nem precisa subir a voz.").
+- **"Ouça."** é o convite padrão antes de um exemplo na voz nativa dentro de uma explicação (não "Escuta.").
+- **Fórmulas do tutor variam de lição para lição.** Leia a lição anterior antes de escrever: não repita a abertura ("Pra começar", "Oi!"), o anúncio do pico ("Agora, a frase grande.") nem as falas de erro e elogio ("Quase!", "Boa.", "Isso", "Formal demais pra…"). Um único "pode soltar essa frase" por lição, logo depois do pico.
+- **Nomes fixos (`terms`) com as mesmas palavras sempre.** "Pausa" é só o っ; a quebra de voz entre frases é "respiro". Na dica da pergunta só com a voz, "a pergunta fica só na voz" (não "quem pergunta é a voz", que confunde com だれ).
+- **Cena realista para a forma pedida.** Chefe fala informal com subordinado; garçom fala com o cliente em keigo; o amigo de outra pessoa, no formal, é おともだち. Escolha a cena em que a forma ensinada é a natural.
 
 ## 4. Avaliação imperfeita: o que dá para corrigir
 
@@ -47,7 +51,7 @@ A transcrição do aluno mede o que um ouvinte entendeu, não a pronúncia exata
 - **Dicas (`hints`) da mais leve à mais forte.** Perguntas difíceis (load ≥ 3 ou com `focus`) têm **duas** dicas: o app dá a primeira (ou o `say` do erro previsto), uma nova tentativa, depois a mais forte e uma segunda tentativa.
 - **`expect` em kana.** Partícula no meio da frase separada por espaço (`ともだち と いった`), para o app comparar a estrutura com exatidão. `( )` opcional, `[a|b]` alternativas. **Pergunta só com a voz (informal) termina com `？`** (`さむい？`): não conta na comparação, mas o eco sai com entonação de pergunta.
 - **Entonação não se avalia, em nenhum sentido.** A IA não julga entonação de forma confiável: nem para acusar erro, nem para dar acerto. Pergunta e afirmação no informal (さむい × さむい？), surpresa e pergunta neutra: só conta o que está nas palavras. Nunca use entonação como `known_error`, como critério de uma pergunta ou como conteúdo de nota. Se a pergunta pede uma palavra que marca o tom (o か de surpresa), avalie a presença da palavra; a falta dela é `accept_with_note` sobre a palavra, nunca sobre a voz.
-- **`accept_with_note`** para formas certas com um detalhe a comentar.
+- **`accept_with_note`** para formas certas com um detalhe a comentar. Forma certa que não é a esperada (inclusive uma que lição anterior ensinou ou defendeu) vai aqui, nunca em `known_errors`: acusar resposta certa é o que a assimetria proíbe.
 - **Modo `method`:** resposta em português, `answer_lang: pt` e `expect_meaning`.
 
 ## 5. O currículo e o registro do curso

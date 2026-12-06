@@ -34,7 +34,7 @@ lessons:
     title: "いった e と, as aspas faladas"
     source: "faixa 3"
     introduces: [itta-said, sokuon, to-quote, quote-register, tomodachi, omit-possessive]
-    reviews: [informal, ka-informal-nuance, yo, ka, desu, samui, tsumetai, tabemono, adj-before-noun, byuffe, ts-sound, warui]
+    reviews: [informal, ka-informal-nuance, yo, ka, desu, samui, tsumetai, tabemono, adj-before-noun, byuffe, ts-sound, warui, mazui]
     foreshadows: [particles, itta-went]
     peak: {pt: "Ele perguntou se é comida fria.", ja: "つめたい たべもの ですか と いった"}
     from_pt:
@@ -46,7 +46,7 @@ lessons:
     title: "Partículas vêm depois; だれか, どこか, なにか"
     source: "faixa 4"
     introduces: [particles, to-with, to-and, itta-went, verb-final, dare, dareka, doko, dokoka, nani, nanika]
-    reviews: [to-quote, itta-said, sokuon, tomodachi, omit-possessive, tabemono, informal, desu, ka, yo]
+    reviews: [to-quote, itta-said, sokuon, tomodachi, omit-possessive, tabemono, informal, desu, ka, yo, r-tap]
     foreshadows: [masu-form]
     peak: {pt: "Ela foi a algum lugar com alguém.", ja: "だれかと どこか いった"}
     from_pt:
@@ -58,7 +58,7 @@ lessons:
     title: "Verbos: ます no formal, う no informal"
     source: "faixa 5"
     introduces: [masu-form, taberu, u-form, no-future, plural-context, nomimono, mono-derivation, nomu, implied-want]
-    reviews: [verb-final, tabemono, to-with, dare, dareka, nanika, itta-went, informal, ka, omit-subject, ii-refusal]
+    reviews: [verb-final, tabemono, to-with, dare, dareka, nanika, itta-went, informal, ka, omit-subject, ii-refusal, san]
     foreshadows: [o-particle]
     peak: {pt: "Com quem você vai beber? (formal)", ja: "だれと のみますか"}
     from_pt:
@@ -70,9 +70,9 @@ lessons:
     title: "Objeto antes do verbo, を opcional, は para esclarecer"
     source: "faixa 6, primeira metade"
     introduces: [ramen, object-order, o-particle, formality-spectrum, biiru, loanword-epenthesis, kare, wa-clarify]
-    reviews: [masu-form, u-form, taberu, nomu, no-future, plural-context, long-vowel, r-tap, informal, ka, tomodachi, san, quote-register, particles, doko, dokoka]
+    reviews: [masu-form, u-form, taberu, nomu, no-future, plural-context, long-vowel, r-tap, informal, ka, tomodachi, san, quote-register, particles, doko, dokoka, itta-went, omit-subject, omit-possessive]
     foreshadows: [ga-emphasis]
-    peak: {pt: "Seu amigo bebe cerveja? (formal, nomeando o amigo para esclarecer)", ja: "ともだちは ビールを のみますか"}
+    peak: {pt: "Seu amigo bebe cerveja? (formal, nomeando o amigo dela para esclarecer)", ja: "おともだちは ビールを のみますか"}
     from_pt:
       - "ajuda: quem diz 'pineu' para 'pneu' já faz o que o japonês faz em ビール e サンドイッチ"
       - "atrapalha: o português põe o objeto depois do verbo"
@@ -82,7 +82,7 @@ lessons:
     title: "が: quando quem faz a ação importa"
     source: "faixa 6, segunda metade, e início da 7"
     introduces: [ga-emphasis, kareshi, sandoicchi, ga-informal-kept, dare-ga, answer-ga]
-    reviews: [wa-clarify, kare, san, o-particle, object-order, formality-spectrum, ramen, nani, biiru, loanword-epenthesis, yo, informal, dokoka, byuffe]
+    reviews: [wa-clarify, kare, san, o-particle, object-order, formality-spectrum, ramen, nani, biiru, loanword-epenthesis, yo, informal, dokoka, byuffe, mazui, dare, itta-said, to-quote, implied-want]
     foreshadows: [ga-but, word-order-fronting]
     peak: {pt: "Quem é que come sanduíche? (informal)", ja: "だれが サンドイッチ たべる"}
     from_pt:
@@ -94,7 +94,7 @@ lessons:
     title: "が como 'mas'; mudar a ordem para dar ênfase"
     source: "faixa 7"
     introduces: [ga-but, remonedo, sake, word-order-fronting, think-in-parts]
-    reviews: [ga-emphasis, ga-informal-kept, wa-clarify, dare-ga, answer-ga, to-with, to-and, kare, kareshi, tsumetai, biiru, nomu, masu-form, omit-subject]
+    reviews: [ga-emphasis, ga-informal-kept, wa-clarify, dare-ga, answer-ga, to-with, to-and, kare, kareshi, tsumetai, biiru, nomu, masu-form, omit-subject, samui, mazui, implied-want, o-particle, object-order]
     foreshadows: [konnichiwa]
     peak: {pt: "Com ele, quem vai beber cerveja? (formal, 'com ele' em destaque)", ja: "かれと だれが ビールを のみますか"}
     from_pt:
@@ -107,12 +107,13 @@ lessons:
     title: "こんにちは, この e a vogal longa que muda a palavra"
     source: "faixa 8, primeira metade"
     introduces: [konnichiwa, kono, biru]
-    reviews: [wa-clarify, ga-emphasis, ga-but, long-vowel, biiru, tsumetai, sake, desu, ka, informal, doko, omit-subject]
+    reviews: [wa-clarify, ga-emphasis, ga-but, long-vowel, biiru, tsumetai, sake, desu, ka, informal, doko, omit-subject, adj-before-noun, remonedo, nomimono, dareka]
     foreshadows: [oishii]
     peak: {pt: "Esta é a cerveja que está gelada. (achei a gelada)", ja: "この ビールが つめたいです"}
     from_pt:
       - "ajuda: 'este' vem antes do nome no português, como この"
       - "atrapalha: o português não distingue ビル (prédio) de ビール (cerveja)"
+      - "ponte: が, que na 07 apontava gente ('é ele que'), aqui aponta uma coisa com adjetivo: é esta, e não outra (この ビールが つめたいです)"
     open: "Como era 'a cerveja está gelada, mas eu bebo limonada'?"
 
   - lesson: "10"
