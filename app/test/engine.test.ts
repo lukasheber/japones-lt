@@ -9,7 +9,7 @@ const full: Lesson = parse(readFileSync(new URL("../../roteiro/licao-01.yaml", i
 const only = (...ids: string[]): Lesson => ({ ...full, steps: full.steps.filter((s) => ids.includes(s.id)) });
 
 /** Aluno falso: cada resposta é uma lista de kana ou um comando. */
-function harness(answers: (string[] | "repeat" | "dont_know" | "skip")[], evaluation?: Partial<Evaluation>) {
+function harness(answers: (string[] | "repeat" | "dont_know" | "skip" | "pause")[], evaluation?: Partial<Evaluation>) {
   const played: string[] = [];
   const events: Record<string, unknown>[] = [];
   let evaluated = 0;
@@ -122,6 +122,30 @@ describe("motor", () => {
     await new Engine(only("s22"), h.deps).run();
     expect(h.played).toContain("pt:Isso é só o ponto de interrogação. Agora diga a frase toda, é ruim, com ele no fim.");
     expect(h.events.find((e) => e.type === "retry")).toMatchObject({ ok: true });
+  });
+
+  it("pausa: nada novo toca até retomar; pausa na escuta descarta e ouve de novo", async () => {
+    const h = harness(["pause", ["あなです"]]);
+    const e = new Engine(only("s06"), h.deps);
+    e.pause();
+    const run = e.run();
+    await new Promise((r) => setTimeout(r, 20));
+    expect(h.played).toEqual([]);
+    e.resume();
+    await run;
+    expect(h.left()).toBe(0);
+    expect(h.played).toContain("ja:アナです");
+    expect(h.events.find((x) => x.type === "attempt")).toMatchObject({ verdict: "correct" });
+  });
+
+  it("parar durante a pausa encerra sem tocar mais nada", async () => {
+    const h = harness([]);
+    const e = new Engine(only("s01", "s06"), h.deps);
+    e.pause();
+    const run = e.run();
+    e.stop();
+    await run;
+    expect(h.played).toEqual([]);
   });
 
   it("lição inteira roda com respostas certas", async () => {

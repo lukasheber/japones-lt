@@ -25,13 +25,18 @@ roteiro/
   requirements.txt      pyyaml, jsonschema
 app/                    fase 1: lição jogável no celular, na rede local
   server.py             HTTPS na rede (8444) + HTTP só no PC (8445); serve public/, lições (YAML → JSON),
-                        repassa as chamadas 1 e 2 ao Gemini, grava sessoes/<data>-licao-NN/session.jsonl + áudios
+                        repassa as chamadas 1 e 2 ao Gemini, grava sessoes/<data>-<aluno>-licao-NN/session.jsonl + áudios;
+                        vários alunos pelo nome (sem senha), progresso e comentários em usuarios/ (fora do git);
+                        limite diário de chamadas à IA por aluno (--limite, padrão 1500)
   src/engine/           motor sem plataforma: types, ports (Player, Mic, AI, Log), match (comparação), engine
-  src/web/              adaptadores do navegador (player, microfone + VAD por energia, servidor) e tela
+  src/web/              adaptadores do navegador (player, microfone + VAD por energia, servidor), tela
+                        (nome, mapa do curso, lição com pausa, fim com nota) e sensei.ts (avatar SVG; a boca
+                        mexe enquanto o áudio do tutor toca)
   public/               index.html, app.js (gerado por npm run build), audio/ (gerado pelo script)
   tools/audio.py        autoria do áudio: gerar | recortar | conferir | audicao; config em audio-config.json
   tools/alinhar.py      alinhamento forçado (faster-whisper) para cortar cada fala de um trecho
   tools/tts_lote.py     várias falas numa requisição (Interactions API, dois falantes)
+  tools/lote_audio.py   áudio de todas as lições pendentes pelo Batch API: plano, envio, corte local, revisão
   audio-originais/      respostas do TTS inteiras, sem corte, + indice.json (onde cada fala está); fora do git
   test/                 vitest: comparação com transcrições reais e o motor com aluno falso
 teste-transcricao/
@@ -211,7 +216,7 @@ Chamada 2 (só texto): recebe `prompt`, `context`, `register`, `emphasis`, `focu
 
 Decidido em 22/11/2026: se a nova tentativa falha e há uma dica mais forte (a do erro previsto, depois `hints[0]`, depois `hints[1]`), uma segunda tentativa com ela; depois, a forma certa. Por isso as perguntas difíceis devem ter duas dicas, da mais leve à mais forte.
 
-Áudio (decidido em 26/11/2026): **só quando o aluno pedir, e em lote** (várias lições de uma vez). O foco agora é gerar as lições; áudio depois. Para o lote, usar o modo de lote (Batch API) do Gemini, que custa menos: ler a documentação e fazer um piloto pequeno antes de usar. Hoje: `python app/tools/audio.py gerar` (trechos + alinhamento; falas faltando ou mal reconhecidas são listadas e regeradas).
+Áudio (decidido em 26/11 e 05/12/2026): **só quando o aluno pedir, e em lote** (todas as lições sem áudio ou precisando de atualização). O foco agora é gerar as lições; áudio depois. `python app/tools/lote_audio.py plano|enviar|buscar|revisar|aprovar|rejeitar`: Gemini Batch API (metade do preço: US$ 3/M tokens de áudio até 31/12/2026, o dobro depois), **um único job com todas as requisições pendentes** (arquivo JSONL pela Files API); **áudio que já existe é aproveitado, nunca regerado** (inclusive o antigo em .m4a e peças aprovadas de pilotos); sobras pequenas de uma lição viajam na requisição da vizinha; `generateContent` com dois falantes (o Batch não aceita a Interactions API), **uma requisição por lição; se a estimativa pela contagem de palavras passar de 9 minutos, duas** (a saída do modelo para em 16.384 tokens, ~11 min). Uma tag `<long pause>` entre as falas. As pausas sozinhas não separam (há pausas dentro das falas tão longas quanto entre elas): o faster-whisper diz mais ou menos onde cada fala está e o corte cai dentro de um silêncio, com 150 ms de margem; suspiro/respiração fraca nas pontas é cortado. Conferência local sem API; peça sinalizada não é publicada até o aluno ouvir (`revisar` → `aprovar`/`rejeitar`). Originais e `jobs.json` em `app/audio-originais/`. Em aberto: a documentação não diz se o lote conta no limite diário nem o limite de tokens na fila para o modelo. `audio.py gerar` (síncrono) continua existindo.
 
 Perguntas em aberto: que vozes do Chirp 3 HD usar (ouvir antes)?
 

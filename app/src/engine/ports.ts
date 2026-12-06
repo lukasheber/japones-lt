@@ -8,7 +8,8 @@ export interface Clip {
   durationMs: number;
 }
 
-export type Command = "repeat" | "dont_know" | "hint" | "skip";
+/** "pause": o aluno pausou durante a escuta; o motor espera e volta a ouvir. */
+export type Command = "repeat" | "dont_know" | "hint" | "skip" | "pause";
 
 export type Heard = { kind: "audio"; clip: Clip } | { kind: "command"; command: Command };
 
@@ -55,7 +56,7 @@ export interface Log {
 
 /** O que a tela mostra enquanto o motor anda. */
 export type Status =
-  | { state: "playing"; step: string; text: string }
+  | { state: "playing"; step: string; text: string; voice: "pt" | "ja" | "you" }
   | { state: "listening"; step: string; kind: "answer" | "repeat" }
   | { state: "thinking"; step: string }
   | { state: "result"; step: string; verdict: string; heard?: string; source?: string }

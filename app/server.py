@@ -7,8 +7,14 @@
 - Repassa as duas chamadas ao Gemini; a chave (GEN_KEY no .env) nunca sai do PC.
     POST /api/transcribe   corpo = áudio            → chamada 1 (só áudio)
     POST /api/evaluate     corpo = EvaluateRequest  → chamada 2 (só texto)
-- Grava o registro: app/sessoes/<data-hora>-licao-NN/session.jsonl + áudios.
-    POST /api/session      {lesson, version}        → {session}
+- Vários alunos ao mesmo tempo, identificados pelo nome (sem senha: é para pessoas próximas).
+  Progresso em app/usuarios/<id>.json; comentários em app/usuarios/<id>-comentarios.jsonl.
+    POST /api/user         {name}                   → {id, name, progress}
+    POST /api/progress     {user, lesson, step, total, done}
+    POST /api/feedback     {user, lesson, step, rating, text}
+    GET  /api/course                                → blocos do currículo + lições prontas
+- Grava o registro: app/sessoes/<data-hora>-<aluno>-licao-NN/session.jsonl + áudios.
+    POST /api/session      {lesson, version, user}  → {session}
     POST /api/log?session= um evento JSON
     POST /api/clip?session=&name=   corpo = áudio   → {file}
 """
@@ -24,6 +30,7 @@ import ssl
 import sys
 import threading
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -41,6 +48,7 @@ APP = Path(__file__).resolve().parent
 ROOT = APP.parent
 PUBLIC = APP / "public"
 SESSIONS = APP / "sessoes"
+USERS = APP / "usuarios"
 CERTS = APP / ".certs"
 ROTEIRO = ROOT / "roteiro"
 
@@ -52,6 +60,12 @@ EXT = {"audio/mp4": "m4a", "audio/aac": "m4a", "audio/webm": "webm", "audio/ogg"
        "audio/wav": "wav", "audio/mpeg": "mp3"}
 GEMINI_MIME = {"m4a": "audio/mp4", "webm": "audio/webm", "ogg": "audio/ogg", "wav": "audio/wav", "mp3": "audio/mp3"}
 SAFE = re.compile(r"^[A-Za-z0-9._-]{1,80}$")
+
+
+def slug(name: str) -> str:
+    """Id do aluno a partir do nome: sem acento, minúsculo ("João Pedro" → "joao-pedro")."""
+    s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    return "-".join(re.findall(r"[a-z0-9]+", s))[:30]
 
 # ---------- prompts (CLAUDE.md, "As duas chamadas à IA")
 
@@ -166,8 +180,17 @@ class Course:
             segs = {audio_tools.key(s) for s in audio_tools.segments_of_lesson(d)}
             missing = sorted(k for k in segs if k not in manifest)
             out.append({"lesson": d["lesson"], "title": d["title"], "version": d["version"],
-                        "steps": len(d["steps"]), "audio_missing": len(missing)})
+                        "steps": len(d["steps"]), "segments": len(segs), "audio_missing": len(missing)})
         return out
+
+    def course(self) -> dict:
+        c = yaml.safe_load((ROTEIRO / "curriculo.yaml").read_text(encoding="utf-8"))
+        blocks = []
+        for b in c["blocks"]:
+            a, z = (int(x) for x in re.findall(r"\d+", str(b["lessons"]))[:2])
+            blocks.append({"id": b["id"], "title": b["title"], "from": a, "to": z})
+        return {"total": c.get("size", {}).get("lessons", blocks[-1]["to"]), "blocks": blocks,
+                "lessons": self.lessons()}
 
     def lesson(self, n: str) -> dict | None:
         p = ROTEIRO / f"licao-{n}.yaml"
@@ -217,10 +240,84 @@ def ensure_cert(ips: list[str]) -> tuple[Path, Path]:
     return cert, key
 
 
+class Users:
+    """Progresso de cada aluno num arquivo JSON. Um lock só: os acessos são raros e pequenos."""
+
+    lock = threading.Lock()
+
+    def path(self, uid: str) -> Path:
+        if not uid or not SAFE.match(uid):
+            raise ValueError("aluno inválido")
+        return USERS / f"{uid}.json"
+
+    def read(self, uid: str) -> dict | None:
+        p = self.path(uid)
+        return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+    def write(self, uid: str, d: dict):
+        USERS.mkdir(exist_ok=True)
+        tmp = self.path(uid).with_suffix(".tmp")
+        tmp.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+        tmp.replace(self.path(uid))
+
+    def login(self, name: str) -> dict:
+        name = " ".join(name.split())[:40]
+        uid = slug(name)
+        if not uid:
+            raise ValueError("nome inválido")
+        with self.lock:
+            d = self.read(uid)
+            if d is None:
+                d = {"name": name, "created": now(), "progress": {}}
+                self.write(uid, d)
+        return {"id": uid, "name": d["name"], "progress": d["progress"]}
+
+    def progress(self, uid: str, lesson: str, step: int, total: int, done: bool):
+        if not re.fullmatch(r"\d{2,3}", lesson):
+            raise ValueError("lição inválida")
+        with self.lock:
+            d = self.read(uid)
+            if d is None:
+                raise ValueError("aluno não encontrado")
+            p = d["progress"].setdefault(lesson, {"step": 0, "total": total, "done": False, "completions": 0})
+            p.update(total=total, updated=now())
+            if done:
+                p.update(step=0, done=True, completions=p.get("completions", 0) + 1)
+            else:
+                p["step"] = max(0, min(int(step), total - 1))
+            d["last"] = lesson
+            self.write(uid, d)
+        return p
+
+    def feedback(self, uid: str, r: dict):
+        if self.read(uid) is None:
+            raise ValueError("aluno não encontrado")
+        e = {"t": now(), "lesson": str(r.get("lesson", ""))[:3], "step": str(r.get("step", ""))[:20],
+             "rating": r.get("rating"), "text": str(r.get("text", ""))[:2000]}
+        with self.lock, open(USERS / f"{uid}-comentarios.jsonl", "a", encoding="utf-8") as f:
+            f.write(json.dumps(e, ensure_ascii=False) + "\n")
+
+
+def now() -> str:
+    return datetime.datetime.now().isoformat(timespec="seconds")
+
+
 class Handler(BaseHTTPRequestHandler):
     gemini: Gemini
     course = Course()
+    users = Users()
     lock = threading.Lock()
+    daily_limit = 1500
+    usage: dict[tuple[str, str], int] = {}
+
+    def count_call(self):
+        """Limite diário de chamadas à IA por aluno, para proteger a chave."""
+        uid = self.headers.get("X-User", "") or "anonimo"
+        k = (uid, datetime.date.today().isoformat())
+        with self.lock:
+            self.usage[k] = self.usage.get(k, 0) + 1
+            if self.usage[k] > self.daily_limit:
+                raise ValueError("limite diário de uso atingido; volte amanhã")
 
     def log_message(self, fmt, *args):
         sys.stderr.write("%s  %s\n" % (self.address_string(), fmt % args))
@@ -255,6 +352,8 @@ class Handler(BaseHTTPRequestHandler):
         path = unquote(url.path)
         if path == "/api/lessons":
             return self.json(200, self.course.lessons())
+        if path == "/api/course":
+            return self.json(200, self.course.course())
         m = re.match(r"^/api/lesson/(\d{2,3})$", path)
         if m:
             d = self.course.lesson(m.group(1))
@@ -286,6 +385,18 @@ class Handler(BaseHTTPRequestHandler):
                 return self.log_event(q)
             if url.path == "/api/clip":
                 return self.save_clip(q)
+            if url.path == "/api/user":
+                r = json.loads(self.body() or b"{}")
+                return self.json(200, self.users.login(str(r.get("name", ""))))
+            if url.path == "/api/progress":
+                r = json.loads(self.body() or b"{}")
+                return self.json(200, self.users.progress(str(r.get("user", "")), str(r.get("lesson", "")),
+                                                          int(r.get("step", 0)), int(r.get("total", 1)),
+                                                          bool(r.get("done"))))
+            if url.path == "/api/feedback":
+                r = json.loads(self.body() or b"{}")
+                self.users.feedback(str(r.get("user", "")), r)
+                return self.json(200, {"ok": True})
             self.json(404, {"error": "não encontrado"})
         except ValueError as e:
             self.json(400, {"error": str(e)})
@@ -298,6 +409,7 @@ class Handler(BaseHTTPRequestHandler):
         if not ext:
             raise ValueError(f"formato de áudio não suportado: {mime}")
         audio = self.body()
+        self.count_call()
         if not audio:
             raise ValueError("áudio vazio")
         parts = [{"text": TRANSCRIBE_PROMPT},
@@ -307,6 +419,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def evaluate(self):
         r = json.loads(self.body() or b"{}")
+        self.count_call()
         concepts = self.course.concepts()
         taught = "; ".join(f"{c}: {concepts[c]}" for c in dict.fromkeys(r.get("taught", [])) if c in concepts)
         focus = ", ".join(f"{c} ({concepts.get(c, '')})" for c in r.get("focus", [])) or "nenhum em especial"
@@ -332,11 +445,14 @@ class Handler(BaseHTTPRequestHandler):
         live.mkdir(parents=True, exist_ok=True)
         f = live / (hashlib.sha1(f"{voice}|{lang}|{text}".encode()).hexdigest()[:16] + ".wav")
         if not f.exists():
+            self.count_call()
             seg = {"lang": lang, "text": text, "slow": False}
             errors = []
             for model in dict.fromkeys([cfg["model"], *cfg.get("fallback_models", [])]):
                 try:
-                    f.write_bytes(audio_tools.synthesize(seg, voice, model, self.gemini.key, False))
+                    tmp = f.with_name(f"{f.stem}-{threading.get_ident()}.tmp")  # dois alunos ao mesmo tempo
+                    tmp.write_bytes(audio_tools.synthesize(seg, voice, model, self.gemini.key, False))
+                    tmp.replace(f)
                     break
                 except Exception as e:  # noqa: BLE001  (limite diário: tenta o próximo modelo)
                     errors.append(f"{model}: {e}")
@@ -347,10 +463,17 @@ class Handler(BaseHTTPRequestHandler):
     def new_session(self):
         r = json.loads(self.body() or b"{}")
         lesson = re.sub(r"\D", "", str(r.get("lesson", "")))[:3] or "xx"
-        name = datetime.datetime.now().strftime("%Y%m%d-%H%M%S") + f"-licao-{lesson}"
-        d = SESSIONS / name
-        d.mkdir(parents=True, exist_ok=True)
-        header = {"type": "header", "lesson": lesson, "version": r.get("version"), "model": self.gemini.model,
+        user = slug(str(r.get("user", ""))) or "anonimo"
+        base = datetime.datetime.now().strftime("%Y%m%d-%H%M%S") + f"-{user}-licao-{lesson}"
+        with self.lock:
+            name, n = base, 1
+            while (SESSIONS / name).exists():
+                n += 1
+                name = f"{base}-{n}"
+            d = SESSIONS / name
+            d.mkdir(parents=True)
+        header = {"type": "header", "lesson": lesson, "version": r.get("version"), "user": user,
+                  "model": self.gemini.model,
                   "started": datetime.datetime.now().isoformat(timespec="seconds"),
                   "user_agent": self.headers.get("User-Agent", "")}
         (d / "session.jsonl").write_text(json.dumps(header, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -385,7 +508,9 @@ def main():
     p.add_argument("--model", default="gemini-3.1-flash-lite")
     p.add_argument("--thinking", default="low", help="low | medium | high | none")
     p.add_argument("--http-port", type=int, default=8445, help="HTTP só em localhost; 0 desliga")
+    p.add_argument("--limite", type=int, default=1500, help="chamadas à IA por aluno por dia")
     a = p.parse_args()
+    Handler.daily_limit = a.limite
 
     env = (ROOT / ".env").read_text(encoding="utf-8")
     m = re.search(r"^GEN_KEY\s*=\s*['\"]?([^'\"\s]+)", env, re.M)

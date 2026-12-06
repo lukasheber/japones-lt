@@ -27,6 +27,8 @@ export class Engine {
   private lastAffirm = new Map<string, number>();
   private comparedOnce = false;
   private stopped = false;
+  private gate: Promise<void> | null = null;
+  private release: (() => void) | null = null;
 
   constructor(private lesson: Lesson, private d: EngineDeps) {
     for (const c of lesson.requires ?? []) this.taught.add(c);
@@ -34,6 +36,25 @@ export class Engine {
 
   stop() {
     this.stopped = true;
+    this.resume();
+  }
+
+  /** Pausa: o que está tocando para (a tela cuida disso); o motor não começa nada novo até resume(). */
+  pause() {
+    if (!this.gate) this.gate = new Promise((r) => (this.release = r));
+  }
+
+  resume() {
+    this.release?.();
+    this.gate = this.release = null;
+  }
+
+  get paused() {
+    return this.gate !== null;
+  }
+
+  private async hold() {
+    while (this.gate) await this.gate;
   }
 
   async run(fromStep = 0): Promise<void> {
@@ -41,6 +62,7 @@ export class Engine {
     for (const s of lesson.steps.slice(0, fromStep)) this.learn(s);
     this.d.log.event({ type: "session", lesson: lesson.lesson, version: lesson.version, from_step: lesson.steps[fromStep]?.id });
     for (const step of lesson.steps.slice(fromStep)) {
+      await this.hold();
       if (this.stopped) return;
       this.d.log.event({ type: "step", step: step.id });
       await this.runStep(step);
@@ -75,27 +97,38 @@ export class Engine {
 
   private async say(segs: Segment[] | undefined, step: string) {
     for (const [i, s] of (segs ?? []).entries()) {
+      await this.hold();
       if (this.stopped) return;
       if ("pause" in s) {
         await this.wait(s.pause * 1000);
         continue;
       }
       if (i > 0) await this.wait(GAP_MS);
-      this.d.onStatus?.({ state: "playing", step, text: segText(s) });
+      await this.hold();
+      if (this.stopped) return;
+      this.d.onStatus?.({ state: "playing", step, text: segText(s), voice: "pt" in s ? "pt" : "ja" });
       await this.d.player.play(s);
     }
   }
 
   private async speak(text: string, step: string) {
     if (!text) return;
-    this.d.onStatus?.({ state: "playing", step, text });
+    await this.hold();
+    if (this.stopped) return;
+    this.d.onStatus?.({ state: "playing", step, text, voice: "pt" });
     await this.d.player.speak(text);
   }
 
   private async listen(step: string, kind: "answer" | "repeat"): Promise<Heard> {
-    if (this.stopped) return { kind: "command", command: "skip" };
-    this.d.onStatus?.({ state: "listening", step, kind });
-    return this.d.mic.listen(kind);
+    for (;;) {
+      await this.hold();
+      if (this.stopped) return { kind: "command", command: "skip" };
+      this.d.onStatus?.({ state: "listening", step, kind });
+      const heard = await this.d.mic.listen(kind);
+      // pausou no meio da escuta: o áudio é descartado e, ao voltar, ouve de novo
+      if (heard.kind === "command" && heard.command === "pause") continue;
+      return heard;
+    }
   }
 
   private async transcribe(step: string, clip: Clip): Promise<Transcript> {
@@ -124,7 +157,8 @@ export class Engine {
         this.comparedOnce = true;
       }
       await this.say([this.echo(st.expect[0])], st.id);
-      this.d.onStatus?.({ state: "playing", step: st.id, text: "(você)" });
+      await this.hold();
+      this.d.onStatus?.({ state: "playing", step: st.id, text: "(você)", voice: "you" });
       await this.d.player.playClip(heard.clip);
     }
     await this.say(st.note, st.id);

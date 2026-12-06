@@ -10,7 +10,29 @@ export class WebPlayer implements Player {
   private el = new Audio();
   private manifest: Record<string, string> = {};
   private cancel: (() => void) | null = null;
+  private held = false;
   rate = 1;
+  user = "";
+  /** Avisa quando o som de fato começa e para (a boca do sensei acompanha). */
+  onSound?: (on: boolean) => void;
+
+  constructor() {
+    this.el.addEventListener("playing", () => this.onSound?.(true));
+    for (const ev of ["pause", "ended", "error", "emptied"]) this.el.addEventListener(ev, () => this.onSound?.(false));
+  }
+
+  /** Pausa o que está tocando; resume() continua do mesmo ponto. */
+  pause() {
+    this.held = true;
+    if (!this.el.paused) this.el.pause();
+    if (speechSynthesis.speaking) speechSynthesis.pause();
+  }
+
+  resume() {
+    this.held = false;
+    if (this.cancel && this.el.paused && !this.el.ended && this.el.src) this.el.play().catch(() => {});
+    speechSynthesis.resume();
+  }
 
   async load() {
     try {
@@ -28,6 +50,7 @@ export class WebPlayer implements Player {
   }
 
   stop() {
+    this.held = false;
     this.el.pause();
     speechSynthesis.cancel();
     this.cancel?.();
@@ -46,7 +69,10 @@ export class WebPlayer implements Player {
       this.el.onerror = () => done(false);
       this.el.src = url;
       this.el.playbackRate = this.rate;
-      this.el.play().catch((e: Error) => done(e.name === "AbortError"));
+      if (this.held) return; // pausado entre uma fala e outra: toca quando voltar
+      this.el.play().catch((e: Error) => {
+        if (!this.held) done(e.name === "AbortError"); // pausado antes de começar: espera o resume()
+      });
     });
   }
 
@@ -65,7 +91,7 @@ export class WebPlayer implements Player {
   private async live(text: string, lang: "pt" | "ja"): Promise<void> {
     try {
       const r = await fetch("/api/tts", {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, lang }),
+        method: "POST", headers: { "Content-Type": "application/json", "X-User": this.user }, body: JSON.stringify({ text, lang }),
       });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const url = URL.createObjectURL(await r.blob());
@@ -190,20 +216,23 @@ export class WebMic implements Mic {
 
 // ---------- Servidor: IA (chamadas 1 e 2) e registro
 
-async function post<T>(url: string, body: BodyInit, type: string): Promise<T> {
-  const r = await fetch(url, { method: "POST", headers: { "Content-Type": type }, body });
+export async function post<T>(url: string, body: BodyInit, type = "application/json", user = ""): Promise<T> {
+  const headers: Record<string, string> = { "Content-Type": type };
+  if (user) headers["X-User"] = user;
+  const r = await fetch(url, { method: "POST", headers, body });
   const d = await r.json();
   if (!r.ok) throw new Error(d.error ?? `HTTP ${r.status}`);
   return d as T;
 }
 
 export class ServerAI implements AI {
+  constructor(private user = "") {}
   transcribe(clip: Clip): Promise<Transcript> {
     if (!clip.data.size) return Promise.resolve({ full_text: "", japanese: [], unclear: true });
-    return post<Transcript>("/api/transcribe", clip.data, clip.mime);
+    return post<Transcript>("/api/transcribe", clip.data, clip.mime, this.user);
   }
   evaluate(req: EvaluateRequest): Promise<Evaluation> {
-    return post<Evaluation>("/api/evaluate", JSON.stringify(req), "application/json");
+    return post<Evaluation>("/api/evaluate", JSON.stringify(req), "application/json", this.user);
   }
 }
 
@@ -211,8 +240,8 @@ export class ServerLog implements Log {
   private queue: Promise<unknown> = Promise.resolve();
   constructor(private session: string) {}
 
-  static async start(lesson: string, version: number) {
-    const { session } = await post<{ session: string }>("/api/session", JSON.stringify({ lesson, version }), "application/json");
+  static async start(lesson: string, version: number, user = "") {
+    const { session } = await post<{ session: string }>("/api/session", JSON.stringify({ lesson, version, user }), "application/json");
     return new ServerLog(session);
   }
 

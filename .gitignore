@@ -20,4 +20,5 @@ teste-transcricao/nativo/
 
 # gravações da voz do aluno (pessoal)
 app/sessoes/
+app/usuarios/
 teste-transcricao/audios/
