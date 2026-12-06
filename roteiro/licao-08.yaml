@@ -20,7 +20,7 @@
 #   "Respiro" no lugar de "pausa", que no curso é o nome do っ.
 # v4 (2026-12-05): correções da revisão do bloco b01-2026-12-05.md: C2, S6.
 lesson: "08"
-version: 4
+version: 5
 title: "が como 'mas'; mudar a ordem para dar ênfase"
 requires: []
 introduces: [ga-but, remonedo, sake, word-order-fronting, think-in-parts]
@@ -43,7 +43,7 @@ steps:
     expect: ["だれ が ビール のむ？"]
     accept_with_note:
       - form: "だれ が ビール を のむ？"
-        note: "Certo, um degrau mais caprichado. Entre amigos, a を costuma cair."
+        note: "Certo, um degrau mais caprichado. Entre amigos, a partícula を costuma cair."
     scaffold:
       - prompt:
           - pt: "Primeiro: quem, com a partícula que não cai."
@@ -400,7 +400,7 @@ steps:
     expect: ["さけ のむ？"]
     accept_with_note:
       - form: "さけ を のむ？"
-        note: "Certo. Entre amigos, a を costuma cair."
+        note: "Certo. Entre amigos, a partícula を costuma cair."
     known_errors:
       - heard: ["さけ (を) のみますか"]
         diagnosis: "usou a forma formal com o amigo em casa"
@@ -532,7 +532,7 @@ steps:
     load: 2
     concepts: {new: [word-order-fronting], uses: [particles, dare-ga, to-with, o-particle, san, ramen, taberu, masu-form]}
     say:
-      - pt: "Repara: cada peça dessa frase vem com a sua partícula. A が diz quem, o と diz com quem, a を diz o quê."
+      - pt: "Repara: cada peça dessa frase vem com a sua partícula. A が diz quem, o と diz com quem, a partícula を diz o quê."
       - pt: "Por isso o japonês pode mexer na ordem sem perder o sentido. E o que vai pra frente ganha destaque. O português faz igual: com ele, ninguém bebe."
       - pt: "Ouça. Com o Tanaka, quem vai comer lámen?"
       - pause: 0.4
@@ -620,7 +620,7 @@ steps:
     expect: ["かれし と だれ が さけ のむ？"]
     accept_with_note:
       - form: "かれし と だれ が さけ を のむ？"
-        note: "Certo, um degrau mais caprichado. Entre amigas, a を costuma cair."
+        note: "Certo, um degrau mais caprichado. Entre amigas, a partícula を costuma cair."
       - form: "だれ が かれし と さけ (を) のむ？"
         note: "Certo, na ordem de sempre. Pra provocar com o namorado em destaque, ele vai pra frente."
     scaffold:

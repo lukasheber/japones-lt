@@ -11,14 +11,14 @@
 # - この みず (は) だいじょうぶですか = "dá pra beber?" (s16); いいですか em accept_with_note.
 # - この おいしい たべもの (s21): talvez soe genérico; um nativo talvez dissesse outra palavra para "prato".
 # - おいしい この のみもの (adjetivo antes de この) aceito com nota: possível, mas o comum é この primeiro.
-# - Objeto na frente com を de volta (s22, s23, s25): a ordem já dá o destaque; a を marca o que se bebe.
+# - Objeto na frente com を de volta (s22, s23, s25): a ordem já dá o destaque; a partícula を marca o que se bebe.
 #   Sem を também é certo (accept_with_note). Com を não há a dupla leitura do と da lição 08.
 # - が = "aponta: é esse, e não outro"; だれ leva が. Nas falas do tutor, は aparece escrito わ; nos expect e nas
 #   falas nativas, は.
 # v2 (2026-12-05): correções da revisão roteiro/revisoes/10-2026-12-05.md: C1, S1, S2, S3, S4, S5.
 # v3 (2026-12-05): correções da revisão do bloco b01-2026-12-05.md: C3.
 lesson: "10"
-version: 3
+version: 4
 title: "おいしい não é いい; a frase longa"
 requires: []
 introduces: [oishii, mizu, daijoubu, o-fronting]
@@ -128,7 +128,7 @@ steps:
     expect: ["おいしいです"]
     accept_with_note:
       - form: "おいしい"
-        note: "Certo. Escapar um おいしい logo na primeira garfada é bem natural. Pra comentar com ela, o です deixa mais educado."
+        note: "Certo. Escapar um prefixo おいしい logo na primeira garfada é bem natural. Pra comentar com ela, o です deixa mais educado."
     known_errors:
       - heard: ["いいです"]
         diagnosis: "usou いい, bom de qualidade, para o sabor"
@@ -610,12 +610,12 @@ steps:
     concepts: {new: [o-fronting], uses: [word-order-fronting, o-particle, dare-ga, kono, oishii, tabemono, taberu, masu-form]}
     say:
       - pt: "Agora, o destaque. Você já viu que dá pra puxar pra frente o que você quer destacar. O português faz igual: esta comida gostosa, quem vai comer?"
-      - pt: "Em japonês, você puxa o bloco inteiro, e a を vem junto, marcando: é isso que vai ser comido. Ouça."
+      - pt: "Em japonês, você puxa o bloco inteiro, e a partícula を vem junto, marcando: é isso que vai ser comido. Ouça."
       - pause: 0.4
       - ja: "この おいしい たべものを、だれが たべますか"
       - pause: 0.4
-      - pt: "A comida veio pra frente, com a を. O quem ficou com a が. E o verbo, esse não sai do fim."
-      - pt: "Com a を, não tem como confundir: cada peça diz o seu papel. No informal ela ainda pode cair, como sempre; com ela, fica mais claro quem come o quê."
+      - pt: "A comida veio pra frente, com a partícula を. O quem ficou com a が. E o verbo, esse não sai do fim."
+      - pt: "Com a partícula を, não tem como confundir: cada peça diz o seu papel. No informal ela ainda pode cair, como sempre; com ela, fica mais claro quem come o quê."
 
   - id: s23
     type: elicit
@@ -633,7 +633,7 @@ steps:
     expect: ["この おいしい レモネード を だれ が のむ？"]
     accept_with_note:
       - form: "この おいしい レモネード だれ が のむ？"
-        note: "Certo. No informal a を pode cair; na frente, a limonada já tá em destaque."
+        note: "Certo. No informal a partícula を pode cair; na frente, a limonada já tá em destaque."
       - form: "だれ が この おいしい レモネード (を) のむ？"
         note: "Certo, na ordem de sempre. Pra limonada ficar em destaque, ela vai pra frente."
     scaffold:
@@ -706,7 +706,7 @@ steps:
     expect: ["この ビール を だれ が のみますか"]
     accept_with_note:
       - form: "この ビール だれ が のみますか"
-        note: "Certo, a cerveja na frente já ganha destaque. No formal, a を costuma ficar: ela diz que é o que se bebe."
+        note: "Certo, a cerveja na frente já ganha destaque. No formal, a partícula を costuma ficar: ela diz que é o que se bebe."
       - form: "だれ が この ビール (を) のみますか"
         note: "Certo, na ordem de sempre. Pra cerveja ficar em destaque, ela vai pra frente."
     scaffold:
@@ -729,7 +729,7 @@ steps:
         diagnosis: "pôs を antes, como preposição"
         respond: hint
         say:
-          - pt: "A を veio antes da cerveja. Partícula é uma preposição que vem depois: esta cerveja, e aí a を."
+          - pt: "A partícula を veio antes da cerveja. Partícula é uma preposição que vem depois: esta cerveja, e aí a partícula を."
       - heard: ["この ビール を だれ が のみます"]
         diagnosis: "pergunta formal sem か"
         respond: hint
@@ -741,7 +741,7 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Antes que esquente. A cerveja na frente, e a を dizendo o papel dela."
+        - pt: "Antes que esquente. A cerveja na frente, e a partícula を dizendo o papel dela."
         - pt: "Sem salada: cada peça com a sua partícula."
 
   - id: s26

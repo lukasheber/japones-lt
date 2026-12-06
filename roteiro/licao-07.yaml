@@ -15,7 +15,7 @@
 # Nas falas do tutor, は aparece escrito わ, como na 06; nos expect e nas falas nativas, は.
 # v4 (2026-12-05): correções da revisão do bloco b01-2026-12-05.md: C3.
 lesson: "07"
-version: 4
+version: 5
 title: "が: quando quem faz a ação importa"
 requires: []
 introduces: [ga-emphasis, kareshi, sandoicchi, ga-informal-kept, dare-ga, answer-ga]
@@ -174,9 +174,9 @@ steps:
     expect: ["かれし なに たべる？"]
     accept_with_note:
       - form: "かれし は なに (を) たべる？"
-        note: "Certo. Só que entre amigas a わ costuma cair, e a を também."
+        note: "Certo. Só que entre amigas a わ costuma cair, e a partícula を também."
       - form: "かれし なに を たべる？"
-        note: "Certo, um degrau mais caprichado. Entre amigas, a を costuma cair."
+        note: "Certo, um degrau mais caprichado. Entre amigas, a partícula を costuma cair."
     scaffold:
       - prompt:
           - pt: "Primeiro: o namorado. No informal, sem partícula."
@@ -222,7 +222,7 @@ steps:
         slow: true
       - pause: 0.4
       - pt: "Onde o inglês junta consoantes, o japonês costuma pôr uma vogal entre elas. É o pineu de novo."
-      - pt: "E repara na batida de silêncio antes do fim, a mesma do いった."
+      - pt: "E repara na batida de silêncio antes do fim, a mesma do verbo いった."
 
   - id: s09
     type: model
@@ -311,7 +311,7 @@ steps:
       - pause: 0.4
       - ja: "かれが ビール のむ"
       - pause: 0.4
-      - pt: "Caiu a を, caiu o ます. A が ficou."
+      - pt: "Caiu a partícula を, caiu o ます. A が ficou."
 
   - id: s13
     type: elicit
@@ -372,7 +372,7 @@ steps:
     expect: ["かれし が サンドイッチ たべる？"]
     accept_with_note:
       - form: "かれし が サンドイッチ を たべる？"
-        note: "Certo, um degrau mais caprichado. Entre amigas, a を costuma cair."
+        note: "Certo, um degrau mais caprichado. Entre amigas, a partícula を costuma cair."
     scaffold:
       - prompt:
           - pt: "Primeiro: o namorado, com a partícula da ênfase. Essa fica."
@@ -646,7 +646,7 @@ steps:
     expect: ["だれ が サンドイッチ たべる？"]
     accept_with_note:
       - form: "だれ が サンドイッチ を たべる？"
-        note: "Certo, um degrau mais caprichado. Entre amigos, a を costuma cair."
+        note: "Certo, um degrau mais caprichado. Entre amigos, a partícula を costuma cair."
     scaffold:
       - prompt:
           - pt: "Vai por partes. Primeiro: quem, com a partícula que nunca cai."

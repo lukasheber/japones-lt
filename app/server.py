@@ -13,6 +13,12 @@
     POST /api/progress     {user, lesson, step, total, done}
     POST /api/feedback     {user, lesson, step, rating, text}
     GET  /api/course                                → blocos do currículo + lições prontas
+- Revisão do áudio em lote (página /revisar.html): as falas que a conferência reteve.
+    GET  /api/revisao                               → falas retidas, vizinhas e decisões
+    GET  /api/revisao/audio?stem=&trecho=fala|contexto
+    POST /api/revisao      {stem, decisao: aprovar|rejeitar|"", comentario}
+  As decisões só são gravadas (audio-originais/revisar/decisoes.json);
+  quem aplica é `python app/tools/lote_audio.py aplicar`.
 - Grava o registro: app/sessoes/<data-hora>-<aluno>-licao-NN/session.jsonl + áudios.
     POST /api/session      {lesson, version, user}  → {session}
     POST /api/log?session= um evento JSON
@@ -38,6 +44,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 
 import hashlib
+import subprocess
 
 import yaml
 
@@ -298,6 +305,90 @@ class Users:
             f.write(json.dumps(e, ensure_ascii=False) + "\n")
 
 
+ORIG = APP / "audio-originais"
+REVISAR = ORIG / "revisar"
+
+
+class Review:
+    """Falas retidas pela conferência do áudio em lote; o aluno ouve e decide (com comentário)."""
+    lock = threading.Lock()
+    decisions_file = REVISAR / "decisoes.json"
+
+    def decisions(self) -> dict:
+        f = self.decisions_file
+        return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+    def index(self) -> dict:
+        f = ORIG / "indice.json"
+        return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+    def items(self) -> list[dict]:
+        dec = self.decisions()
+        out = []
+        for orig, entry in self.index().items():
+            falas = sorted(entry.get("falas", []), key=lambda f: f["inicio"])
+            for i, f in enumerate(falas):
+                if not f.get("revisar"):
+                    continue
+                def side(g):
+                    if not g:
+                        return None
+                    lang, _, text = g["key"].split("|", 2)
+                    return {"text": text, "lang": lang, "inicio": g["inicio"], "fim": g["fim"]}
+                lang, slow, text = f["key"].split("|", 2)
+                out.append({
+                    "stem": f["stem"], "orig": orig, "lote": orig.rsplit("-", 1)[0], "pos": i + 1, "total": len(falas),
+                    "text": text, "lang": lang, "slow": slow == "1", "inicio": f["inicio"], "fim": f["fim"],
+                    "motivo": f["revisar"], "anterior": f.get("anterior"), "antes": side(falas[i - 1] if i else None),
+                    "depois": side(falas[i + 1] if i + 1 < len(falas) else None),
+                    **dec.get(f["stem"], {}),
+                })
+        return out
+
+    def find(self, stem: str) -> dict:
+        for it in self.items():
+            if it["stem"] == stem:
+                return it
+        raise ValueError("fala não encontrada")
+
+    def audio(self, stem: str, trecho: str) -> bytes:
+        if not SAFE.match(stem) or trecho not in ("fala", "contexto", "anterior"):
+            raise ValueError("fala inválida")
+        it = self.find(stem)
+        a, b = it["inicio"], it["fim"]
+        if trecho == "contexto":  # da fala anterior até a seguinte, para ouvir onde o corte caiu
+            a = it["antes"]["inicio"] if it["antes"] else max(0.0, a - 3)
+            b = it["depois"]["fim"] if it["depois"] else b + 3
+        elif trecho == "anterior":  # o corte que está no ar, para comparar com o novo
+            if not it.get("anterior"):
+                raise ValueError("sem corte anterior")
+            a, b = it["anterior"]
+        out = REVISAR / "cache" / f"{stem}-{trecho}-{a:.2f}-{b:.2f}.mp3"  # recorte muda o nome
+        if not out.exists():
+            out.parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{b - a:.3f}",
+                            "-i", str(ORIG / it["orig"]), "-ac", "1", "-b:a", "96k", str(out)], check=True)
+        return out.read_bytes()
+
+    def decide(self, r: dict) -> dict:
+        stem = str(r.get("stem", ""))
+        self.find(stem)
+        decisao = str(r.get("decisao", ""))
+        if decisao not in ("aprovar", "rejeitar", ""):
+            raise ValueError("decisão inválida")
+        with self.lock:
+            dec = self.decisions()
+            d = {"decisao": decisao, "comentario": str(r.get("comentario", ""))[:2000], "em": now()}
+            if not decisao and not d["comentario"]:
+                dec.pop(stem, None)
+            else:
+                dec[stem] = d
+            tmp = self.decisions_file.with_suffix(".tmp")
+            tmp.write_text(json.dumps(dec, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            tmp.replace(self.decisions_file)
+        return d
+
+
 def now() -> str:
     return datetime.datetime.now().isoformat(timespec="seconds")
 
@@ -306,6 +397,7 @@ class Handler(BaseHTTPRequestHandler):
     gemini: Gemini
     course = Course()
     users = Users()
+    review = Review()
     lock = threading.Lock()
     daily_limit = 1500
     usage: dict[tuple[str, str], int] = {}
@@ -354,6 +446,15 @@ class Handler(BaseHTTPRequestHandler):
             return self.json(200, self.course.lessons())
         if path == "/api/course":
             return self.json(200, self.course.course())
+        try:
+            if path == "/api/revisao":
+                return self.json(200, self.review.items())
+            if path == "/api/revisao/audio":
+                q = parse_qs(url.query)
+                return self.send(200, self.review.audio(q.get("stem", [""])[0], q.get("trecho", ["fala"])[0]),
+                                 "audio/mpeg")
+        except ValueError as e:
+            return self.json(400, {"error": str(e)})
         m = re.match(r"^/api/lesson/(\d{2,3})$", path)
         if m:
             d = self.course.lesson(m.group(1))
@@ -393,6 +494,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.json(200, self.users.progress(str(r.get("user", "")), str(r.get("lesson", "")),
                                                           int(r.get("step", 0)), int(r.get("total", 1)),
                                                           bool(r.get("done"))))
+            if url.path == "/api/revisao":
+                return self.json(200, self.review.decide(json.loads(self.body() or b"{}")))
             if url.path == "/api/feedback":
                 r = json.loads(self.body() or b"{}")
                 self.users.feedback(str(r.get("user", "")), r)

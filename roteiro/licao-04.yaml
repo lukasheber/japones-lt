@@ -11,7 +11,7 @@
 # v2 (2026-11-26): correções da revisão roteiro/revisoes/04-2026-11-26.md: C1, C2, C3, C4, S1, S2, S5, S7.
 # v3 (2026-11-26): correções da revisão roteiro/revisoes/04-2026-11-26-r2.md: C1, C2, S1, S2.
 lesson: "04"
-version: 3
+version: 4
 title: "Partículas vêm depois; だれか, どこか, なにか"
 requires: []
 introduces: [particles, to-with, to-and, itta-went, verb-final, dare, dareka, doko, dokoka, nani, nanika]
@@ -184,11 +184,11 @@ steps:
     concepts: {new: [verb-final], uses: [itta-went, to-with, tomodachi]}
     say:
       - pt: "E agora, uma regra grande. Em português, o verbo fica no meio: fui com um amigo."
-      - pt: "Em japonês, o verbo vai no fim. Você já fez isso: o いった vinha no fim, depois das aspas. Com foi é igual: amigo com, fui. Ouça."
+      - pt: "Em japonês, o verbo vai no fim. Você já fez isso: o verbo いった vinha no fim, depois das aspas. Com foi é igual: amigo com, fui. Ouça."
       - pause: 0.4
       - ja: "ともだちと いった"
       - pause: 0.4
-      - pt: "Repara: parece com さむい と いった. Lá, o と era aspas e o いった era disse. Aqui, o と é com e o いった é foi. Quem decide é o contexto, e depois de amigo o normal é com."
+      - pt: "Repara: parece com さむい と いった. Lá, o と era aspas e o verbo いった era disse. Aqui, o と é com e o verbo いった é foi. Quem decide é o contexto: depois de amigo, o normal é com."
 
   - id: s09
     type: elicit
@@ -561,7 +561,7 @@ steps:
     expect: ["だれか と どこか いった"]
     accept_with_note:
       - form: "どこか だれか と いった"
-        note: "Certo também. Antes do verbo, a ordem pode trocar. O que não muda é o いった no fim."
+        note: "Certo também. Antes do verbo, a ordem pode trocar. O que não muda é o verbo いった no fim."
     scaffold:
       - prompt:
           - pt: "Uma ideia por vez. Primeiro: com alguém."
@@ -713,7 +713,7 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso! E aqui o いった é disse. O contexto decide."
+        - pt: "Isso! E aqui o verbo いった é disse. O contexto decide."
         - pt: "Alguma coisa, disse, e a voz pergunta. Certinho."
 
   - id: s26

@@ -14,9 +14,9 @@
 # v3 (2026-11-26): correções da revisão 06-2026-11-26-r2.md: C1, S1, S2.
 # v4 (2026-12-05): correções da revisão do bloco b01-2026-12-05.md: C3.
 # v5 (2026-12-05): H25 do bloco, decisão do aluno: o pico (s25) pede おともだちは (amigo de outra
-# pessoa, conversa formal); s24b apresenta o お de gentileza. Hipótese: おともだち aqui (N12).
+# pessoa, conversa formal); s24b apresenta o prefixo お de gentileza. Hipótese: おともだち aqui (N12).
 lesson: "06"
-version: 5
+version: 6
 title: "Objeto antes do verbo, を opcional, は para esclarecer"
 requires: []
 introduces: [ramen, object-order, o-particle, formality-spectrum, biiru, loanword-epenthesis, kare, wa-clarify]
@@ -285,7 +285,7 @@ steps:
       - pause: 0.4
       - ja: "ラーメン たべる？"
       - pause: 0.4
-      - pt: "Primeiro cai a partícula. Depois o ます e o か. E dá até pra pôr a を de volta no informal, pra soar um pouco mais gentil."
+      - pt: "Primeiro cai a partícula. Depois o ます e o か. E dá até pra pôr a partícula を de volta no informal, pra soar um pouco mais gentil."
 
   - id: s12
     type: elicit
@@ -302,7 +302,7 @@ steps:
     expect: ["ラーメン たべる？"]
     accept_with_note:
       - form: "ラーメン を たべる？"
-        note: "Certo também, um degrau acima: com a を, fica um pouco mais gentil. Com irmão, ela costuma cair."
+        note: "Certo também, um degrau acima: com a partícula を, fica um pouco mais gentil. Com irmão, ela costuma cair."
       - form: "ラーメン？"
         note: "Também vale. Se já tá claro que é pra comer, o lámen sozinho basta. É o degrau mais solto de todos."
     known_errors:
@@ -418,7 +418,7 @@ steps:
     expect: ["ビール のむ？"]
     accept_with_note:
       - form: "ビール を のむ？"
-        note: "Certo, só um degrau mais caprichado. No churrasco, a を costuma cair."
+        note: "Certo, só um degrau mais caprichado. No churrasco, a partícula を costuma cair."
     known_errors:
       - heard: ["ビール のみますか", "ビールのみますか", "ビール を のみますか", "ビールをのみますか"]
         diagnosis: "usou a forma formal com o amigo"
@@ -528,7 +528,7 @@ steps:
     say:
       - pt: "Pode soltar essa frase. Respira."
       - pause: 0.6
-      - pt: "No informal, a わ faz como a を: costuma cair. E se o contexto já diz quem é, nem o ele aparece."
+      - pt: "No informal, a わ faz como a partícula を: costuma cair. E se o contexto já diz quem é, nem o ele aparece."
       - pt: "Seu amigo te conta que o irmão dele sumiu o fim de semana todo. Você quer saber se ele foi a algum lugar. Basta isso. Ouça."
       - pause: 0.4
       - ja: "どこか いった？"
@@ -625,7 +625,7 @@ steps:
     load: 2
     concepts: {uses: [tomodachi, formality-spectrum]}
     say:
-      - pt: "Um detalhe de gentileza. Quando o amigo é de outra pessoa, e a conversa é formal, o japonês põe um お na frente. Ouça."
+      - pt: "Um detalhe de gentileza. Quando o amigo é de outra pessoa, e a conversa é formal, o japonês põe um prefixo お na frente. Ouça."
       - pause: 0.4
       - ja: "おともだち"
         slow: true
@@ -646,14 +646,14 @@ steps:
     expect: ["おともだち は ビール (を) のみますか"]
     accept_with_note:
       - form: "ともだち は ビール (を) のみますか"
-        note: "Certo. Só que o amigo é dela, e a conversa é formal: com o お na frente, fica mais gentil."
+        note: "Certo. Só que o amigo é dela, e a conversa é formal: com o prefixo お na frente, fica mais gentil."
       - form: "(お)ともだち ビール (を) のみますか"
         note: "Dá pra entender. Mas no formal, quando você nomeia pra esclarecer, a partícula わ costuma ficar depois do amigo."
       - form: "かれ は ビール (を) のみますか"
         note: "Certo. Mas como ela ainda nem falou do amigo, おともだち deixa mais claro de quem você tá falando."
     scaffold:
       - prompt:
-          - pt: "Vai por partes. Primeiro: o amigo dela, com o お de gentileza, e a partícula de esclarecer."
+          - pt: "Vai por partes. Primeiro: o amigo dela, com o prefixo お de gentileza, e a partícula de esclarecer."
         expect: ["おともだち は"]
       - prompt:
           - pt: "Agora a cerveja, e o beber formal."
@@ -683,13 +683,13 @@ steps:
         say:
           - pt: "Falta só a cerveja ir pra antes do verbo."
     hints:
-      - pt: "O amigo dela com o お, a partícula わ, cerveja, o beber formal e か."
+      - pt: "O amigo dela com o prefixo お, a partícula わ, cerveja, o beber formal e か."
       - pt: "おともだち は, depois ビール, depois のみますか."
     feedback:
       echo: true
       affirm:
         - pt: "Amigo dela nomeado com gentileza, cerveja antes do verbo, e o か no fim."
-        - pt: "Muito bom. E sem o seu: o お e o contexto já dizem de quem é o amigo."
+        - pt: "Muito bom. E sem o seu: o prefixo お e o contexto já dizem de quem é o amigo."
 
   - id: s26
     type: elicit
@@ -706,9 +706,9 @@ steps:
     expect: ["ともだち ビール のむ？"]
     accept_with_note:
       - form: "ともだち は ビール (を) のむ？"
-        note: "Certo. Só que entre irmãos a わ costuma cair, e a を também."
+        note: "Certo. Só que entre irmãos a わ costuma cair, e a partícula を também."
       - form: "ともだち ビール を のむ？"
-        note: "Certo, um degrau mais caprichado. Com irmão, a を costuma cair."
+        note: "Certo, um degrau mais caprichado. Com irmão, a partícula を costuma cair."
     scaffold:
       - prompt:
           - pt: "Primeiro: o amigo. No informal, sem partícula."
@@ -741,5 +741,5 @@ steps:
     purpose: [cue, weave]
     load: 1
     say:
-      - pt: "Por hoje é isso. O que se come ou bebe vem antes do verbo. A を e a わ ajudam, mas na conversa, quanto mais próxima a relação, mais elas caem."
+      - pt: "Por hoje é isso. O que se come ou bebe vem antes do verbo. A partícula を e a わ ajudam, mas na conversa, quanto mais próxima a relação, mais elas caem."
       - pt: "E pra próxima: quando quem faz a ação é justamente o ponto, tipo: é ele que bebe cerveja? Aí o japonês usa outra partícula. Até lá."

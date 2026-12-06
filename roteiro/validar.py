@@ -21,6 +21,10 @@ MAX_WORDS_EXPLAIN = 120
 MIN_ELICITS_AFTER_NEW = 2
 USE_RULE_KINDS = {"grammar", "vocab", "sound"}   # regra 4 vale só para estes
 KANJI = re.compile(r"[一-鿿]")  # regra 17
+# regra 21: artigo português colado numa menção japonesa que começa com vogal ("a を", "o いった"):
+# as duas vogais se fundem na voz do tutor. Escreva "a partícula を", "o verbo いった", "o prefixo お".
+ARTIGO_VOGAL = re.compile(r"(?<![\w])(?:a|o|as|os|um|uma|da|do|das|dos|na|no|nas|nos|pela|pelo|à|ao)\s+[あいうえおをアイウエオヲ]",
+                          re.IGNORECASE)
 SAME_ANSWER_OK = {"consciousness", "reframe"}     # regra 5: mesma resposta de propósito
 
 
@@ -122,6 +126,10 @@ def check_lesson(lesson, course, known_before, rep):
         for f, t in texts:
             if KANJI.search(t):
                 rep.err(where, "17", f"{f}: kanji na fala do tutor ('{t[:50]}'); escreva a menção em kana")
+            m = ARTIGO_VOGAL.search(t)
+            if m:
+                rep.err(where, "21", f"{f}: artigo colado em japonês com vogal ('{m.group(0)}'); "
+                                     "ponha o nome da peça no meio: a partícula を, o verbo いった, o prefixo お")
 
         # Regra 15: só se corrige diretamente o que a transcrição consegue ver
         for f in st.get("focus", []):

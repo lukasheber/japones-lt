@@ -11,8 +11,9 @@ app/public/app.js
 app/public/app.js.map
 __pycache__/
 
-# áudio gerado (reproduzível, grande): fica só no disco
-app/public/audio/
+# áudio: as peças publicadas das lições (app/public/audio, ~22 MB) vão no git desde 06/12/2026;
+# a fala gerada na hora (feedback da IA) e os originais inteiros (~1 GB) ficam só no disco
+app/public/audio/live/
 app/public/audio-trechos/
 app/public/audio-piloto/
 app/audio-originais/

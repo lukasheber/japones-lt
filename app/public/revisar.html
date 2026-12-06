@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Revisão do áudio</title>
+<style>
+  :root {
+    --bg: #F6F0E4; --card: #FFFDF8; --ink: #2A2420; --soft: #7A6F66; --line: #E6DCCB;
+    --shu: #C9473A; --ai: #33406A; --gold: #C99A3B; --matcha: #5E8B4E; --amber: #D08A2E;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1C1A22; --card: #26232D; --ink: #F1EBE2; --soft: #A79F98; --line: #3A3642;
+      --ai: #8C9BD6; --shu: #E46B5D; --matcha: #86B573; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.45 ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+    padding: calc(10px + env(safe-area-inset-top)) 16px 10px; }
+  h1 { margin: 0 0 2px; font-size: 20px; }
+  .sub { color: var(--soft); font-size: 13px; }
+  .bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin: 8px 0; display: flex; }
+  .bar i { display: block; height: 100%; }
+  .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+  .chip { flex: none; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+  .chip.on { background: var(--ai); border-color: var(--ai); color: #fff; }
+  main { max-width: 720px; margin: 0 auto; padding: 8px 12px 80px; }
+  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--soft); margin: 22px 4px 8px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 12px;
+    border-left: 5px solid var(--line); }
+  .card.aprovar { border-left-color: var(--matcha); }
+  .card.rejeitar { border-left-color: var(--shu); }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; color: var(--soft); }
+  .tag { border-radius: 6px; padding: 1px 7px; font-weight: 700; font-size: 12px; }
+  .tag.pt { background: color-mix(in srgb, var(--ai) 15%, transparent); color: var(--ai); }
+  .tag.ja { background: color-mix(in srgb, var(--shu) 15%, transparent); color: var(--shu); }
+  .tag.dur { background: color-mix(in srgb, var(--shu) 14%, transparent); color: var(--shu); }
+  .tag.new { background: color-mix(in srgb, var(--matcha) 18%, transparent); color: var(--matcha); }
+  .tag.txt { background: color-mix(in srgb, var(--amber) 18%, transparent); color: var(--amber); }
+  .text { font-size: 19px; margin: 8px 0 10px; word-break: break-word; }
+  .text.ja { font-size: 22px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  button.play { border: 0; border-radius: 12px; padding: 10px 14px; font: inherit; font-weight: 700; cursor: pointer;
+    background: var(--ai); color: #fff; min-width: 118px; }
+  button.play.ctx { background: color-mix(in srgb, var(--ai) 16%, var(--card)); color: var(--ai); }
+  button.play.on { background: var(--gold); color: #2A2420; }
+  .vizinhas { margin: 10px 0 0; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--line) 45%, transparent);
+    font-size: 13.5px; color: var(--soft); display: none; }
+  .vizinhas.show { display: block; }
+  .vizinhas b { color: var(--ink); font-weight: 600; }
+  .vizinhas .me { color: var(--ink); }
+  .decide { display: flex; gap: 8px; margin-top: 12px; }
+  .decide button { flex: 1; border: 2px solid var(--line); background: transparent; color: var(--ink); border-radius: 12px;
+    padding: 10px; font: inherit; font-weight: 700; cursor: pointer; }
+  .decide .ok.on { background: var(--matcha); border-color: var(--matcha); color: #fff; }
+  .decide .no.on { background: var(--shu); border-color: var(--shu); color: #fff; }
+  textarea { width: 100%; margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg);
+    color: var(--ink); font: inherit; font-size: 15px; padding: 8px 10px; min-height: 42px; resize: vertical; }
+  .saved { font-size: 12px; color: var(--soft); height: 16px; text-align: right; }
+  .empty { text-align: center; color: var(--soft); padding: 40px 0; }
+  .help { font-size: 13.5px; color: var(--soft); margin: 10px 4px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Revisão do áudio</h1>
+  <div class="sub" id="count">carregando…</div>
+  <div class="bar" id="bar"></div>
+  <div class="chips" id="chips"></div>
+</header>
+<main id="list"><div class="empty">carregando…</div></main>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const num = (x) => x.toFixed(1).replace(".", ",");
+let items = [], filter = "pendentes";
+const player = new Audio();
+let playing = null;
+
+const FILTERS = [
+  ["pendentes", "Pendentes", (i) => !i.decisao],
+  ["alerta", "Com alerta", (i) => i.motivo.replace("recorte", "").replace(/;\s*/g, "") !== ""],
+  ["antigo", "Já estava no ar", (i) => !!i.anterior],
+  ["comentadas", "Com comentário", (i) => !!i.comentario],
+  ["todas", "Todas", () => true],
+];
+
+function motivo(m) {
+  const out = [];
+  if (m.includes("recorte")) out.push(`<span class="tag new">corte novo</span>`);
+  if (m.includes("sem confirmação")) out.push(`<span class="tag txt">whisper não achou a fala</span>`);
+  if (m.includes("sobra texto")) out.push(`<span class="tag dur">sobra fala de outra</span>`);
+  if (m.includes("borda com som")) out.push(`<span class="tag txt">corte encosta em som</span>`);
+  const d = m.match(/duração ([\d.]+) s \(esperado ~([\d.]+)\)/);
+  if (d) out.push(`<span class="tag dur">cortou ${num(+d[1])} s · esperado ~${num(+d[2])} s</span>`);
+  const t = m.match(/texto reconhecido (\d+)%/);
+  if (t) out.push(`<span class="tag txt">whisper reconheceu ${t[1]}%</span>`);
+  if (!out.length) out.push(`<span class="tag txt">${esc(m)}</span>`);
+  return out.join("");
+}
+
+function render() {
+  const ok = items.filter((i) => i.decisao === "aprovar").length;
+  const no = items.filter((i) => i.decisao === "rejeitar").length;
+  const n = items.length;
+  $("#count").textContent = `${n - ok - no} pendentes · ${ok} aprovadas · ${no} rejeitadas · de ${n}`;
+  $("#bar").innerHTML = `<i style="width:${(ok / n) * 100}%;background:var(--matcha)"></i><i style="width:${(no / n) * 100}%;background:var(--shu)"></i>`;
+  $("#chips").innerHTML = FILTERS.map(([id, label, f]) =>
+    `<button class="chip ${id === filter ? "on" : ""}" data-f="${id}">${label} ${items.filter(f).length}</button>`).join("");
+
+  const f = FILTERS.find((x) => x[0] === filter)[2];
+  const shown = items.filter(f);
+  if (!shown.length) {
+    $("#list").innerHTML = `<div class="empty">${filter === "pendentes" ? "Tudo revisado. Obrigado! 🎉" : "Nada aqui."}</div>`;
+    return;
+  }
+  let html = filter === "pendentes" ? `<p class="help">Ouça a fala sozinha e, se parecer estranha, com as vizinhas (da fala anterior até a seguinte). “Corte antigo” aparece quando a fala já estava no ar: refazer mantém o antigo. O comentário é opcional e ajuda a entender o que deu errado no corte.</p>` : "";
+  let lote = "";
+  for (const i of shown) {
+    if (i.lote !== lote) {
+      lote = i.lote;
+      html += `<h2>${esc(lote.replace("licao-", "lição "))}</h2>`;
+    }
+    html += card(i);
+  }
+  $("#list").innerHTML = html;
+}
+
+function card(i) {
+  const side = (s, label) => s ? `<div>${label}: <b lang="${s.lang === "ja" ? "ja" : "pt"}">${esc(s.text)}</b></div>` : "";
+  return `<div class="card ${i.decisao || ""}" data-stem="${i.stem}">
+    <div class="meta"><span class="tag ${i.lang}">${i.lang === "ja" ? "Nativa" : "Tutor"}</span>
+      <span>fala ${i.pos} de ${i.total}</span>${motivo(i.motivo)}</div>
+    <div class="text ${i.lang}" lang="${i.lang === "ja" ? "ja" : "pt"}">${esc(i.text)}</div>
+    <div class="row">
+      <button class="play" data-play="fala">▶ Fala</button>
+      <button class="play ctx" data-play="contexto">▶ Com vizinhas</button>
+      ${i.anterior ? `<button class="play ctx" data-play="anterior">▶ Corte antigo</button>` : ""}
+    </div>
+    <div class="vizinhas">${side(i.antes, "antes")}<div class="me">esta: ${esc(i.text)}</div>${side(i.depois, "depois")}</div>
+    <div class="decide">
+      <button class="ok ${i.decisao === "aprovar" ? "on" : ""}" data-d="aprovar">✓ Está boa</button>
+      <button class="no ${i.decisao === "rejeitar" ? "on" : ""}" data-d="rejeitar">✕ Refazer</button>
+    </div>
+    <textarea placeholder="Comentário (opcional): o que você ouviu?" rows="1">${esc(i.comentario || "")}</textarea>
+    <div class="saved"></div>
+  </div>`;
+}
+
+async function save(i, el) {
+  const r = await fetch("/api/revisao", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ stem: i.stem, decisao: i.decisao || "", comentario: i.comentario || "" }) });
+  const s = $(".saved", el);
+  if (s) s.textContent = r.ok ? "salvo" : "não salvou — tente de novo";
+}
+
+function stopPlaying() {
+  player.pause();
+  if (playing) playing.classList.remove("on"), (playing.textContent = playing.dataset.label);
+  playing = null;
+}
+
+player.addEventListener("ended", stopPlaying);
+player.addEventListener("error", () => { if (playing) playing.textContent = "falhou"; playing = null; });
+
+document.addEventListener("click", (e) => {
+  const chip = e.target.closest(".chip");
+  if (chip) { filter = chip.dataset.f; stopPlaying(); render(); window.scrollTo(0, 0); return; }
+  const el = e.target.closest(".card");
+  if (!el) return;
+  const i = items.find((x) => x.stem === el.dataset.stem);
+  const play = e.target.closest("[data-play]");
+  if (play) {
+    const again = playing === play;
+    stopPlaying();
+    if (again) return;
+    play.dataset.label = play.textContent;
+    play.textContent = "❚❚ Parar";
+    play.classList.add("on");
+    playing = play;
+    if (play.dataset.play === "contexto") $(".vizinhas", el).classList.add("show");
+    player.src = `/api/revisao/audio?stem=${i.stem}&trecho=${play.dataset.play}&t=${i.inicio}`;
+    player.play().catch(() => {});
+    return;
+  }
+  const d = e.target.closest("[data-d]");
+  if (d) {
+    i.decisao = i.decisao === d.dataset.d ? "" : d.dataset.d;
+    i.comentario = $("textarea", el).value;
+    save(i, el);
+    // some da lista de pendentes só quando trocar de filtro: não pula o cartão sob o dedo
+    el.className = `card ${i.decisao}`;
+    $(".ok", el).classList.toggle("on", i.decisao === "aprovar");
+    $(".no", el).classList.toggle("on", i.decisao === "rejeitar");
+    const ok = items.filter((x) => x.decisao === "aprovar").length, no = items.filter((x) => x.decisao === "rejeitar").length;
+    $("#count").textContent = `${items.length - ok - no} pendentes · ${ok} aprovadas · ${no} rejeitadas · de ${items.length}`;
+    $("#bar").innerHTML = `<i style="width:${(ok / items.length) * 100}%;background:var(--matcha)"></i><i style="width:${(no / items.length) * 100}%;background:var(--shu)"></i>`;
+  }
+});
+
+let typing = 0;
+document.addEventListener("input", (e) => {
+  const ta = e.target.closest("textarea");
+  if (!ta) return;
+  const el = ta.closest(".card");
+  const i = items.find((x) => x.stem === el.dataset.stem);
+  i.comentario = ta.value;
+  $(".saved", el).textContent = "…";
+  clearTimeout(typing);
+  typing = setTimeout(() => save(i, el), 800);
+});
+
+fetch("/api/revisao").then((r) => r.json()).then((d) => {
+  items = d;
+  if (!items.some((i) => !i.decisao)) filter = "todas";
+  render();
+}).catch((e) => { $("#list").innerHTML = `<div class="empty">Não carregou: ${esc(e.message)}</div>`; });
+</script>
+</body>
+</html>

@@ -11,7 +11,7 @@
 # v2 (2026-11-26): correções da revisão 05-2026-11-26.md: B1, C1, C2, S1, S2, S3 (plano 06), S5, S6.
 # v3 (2026-11-26): correções da revisão 05-2026-11-26-r2.md: C2, S1, S2, S4, S5 (e a dica da s01 sem "quem pergunta é a voz").
 lesson: "05"
-version: 3
+version: 4
 title: "Verbos: ます no formal, う no informal"
 requires: []
 introduces: [masu-form, taberu, u-form, no-future, plural-context, nomimono, mono-derivation, nomu, implied-want]
@@ -153,7 +153,7 @@ steps:
     concepts: {new: [u-form], uses: [masu-form, taberu, informal, ka]}
     say:
       - pt: "E no informal? Lembra: informal é menos forma. O verbo troca o ます por outro fim."
-      - pt: "No presente, a forma informal termina num som de u. O いった, que é passado, tem outro fim. Comer, no informal, é assim. Ouça."
+      - pt: "No presente, a forma informal termina num som de u. O verbo いった, que é passado, tem outro fim. Comer, no informal, é assim. Ouça."
       - pause: 0.4
       - ja: "たべる"
         slow: true
@@ -211,7 +211,7 @@ steps:
     concepts: {new: [no-future], uses: [masu-form, taberu, itta-went, to-with, tomodachi]}
     say:
       - pt: "Agora, uma coisa que o português já faz. A gente diz amanhã eu janto com ela. Janto, no presente, e todo mundo entende que é amanhã."
-      - pt: "O japonês tem passado, como o いった, foi. Mas não tem um futuro. O presente serve pros dois. Ouça."
+      - pt: "O japonês tem passado, como o verbo いった, foi. Mas não tem um futuro. O presente serve pros dois. Ouça."
       - pause: 0.4
       - ja: "ともだちと たべます"
       - pause: 0.4

@@ -16,7 +16,7 @@
 # v2 (2026-12-05): correções da revisão 09-2026-12-05.md: C1, C2 (plano da 10), S1, S2, S3, S4, S5.
 # v3 (2026-12-05): correções da revisão do bloco b01-2026-12-05.md: C1, S7.
 lesson: "09"
-version: 3
+version: 4
 title: "こんにちは, この e a vogal longa que muda a palavra"
 requires: []
 introduces: [konnichiwa, kono, biru]
@@ -631,7 +631,7 @@ steps:
     expect: ["だれか この さけ のむ？"]
     accept_with_note:
       - form: "だれか この さけ を のむ？"
-        note: "Certo. Na turma, a を costuma cair."
+        note: "Certo. Na turma, a partícula を costuma cair."
       - form: "この さけ だれか のむ？"
         note: "Certo, com o saquê na frente, em destaque."
       - form: "だれ が この さけ (を) のむ？"

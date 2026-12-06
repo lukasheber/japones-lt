@@ -14,7 +14,7 @@
 # v3 (2026-11-26): correções da revisão revisoes/03-2026-11-26-r2.md: B1, S1, S3.
 #   Não aplicados: C1 e S2 (curso.yaml e plano da 03: decisão do aluno).
 lesson: "03"
-version: 3
+version: 4
 title: "いった e と, as aspas faladas"
 requires: []
 introduces: [itta-said, sokuon, to-quote, quote-register, tomodachi, omit-possessive]
@@ -269,7 +269,7 @@ steps:
     concepts: {new: [quote-register], uses: [to-quote, itta-said, informal, desu, samui]}
     say:
       - pt: "Agora, um detalhe. E se quem falou foi formal?"
-      - pt: "Imagina: um cliente te disse, no formal, さむいです. Depois você conta pro seu amigo. O いった é informal, porque você tá falando com seu amigo."
+      - pt: "Imagina: um cliente te disse, no formal, さむいです. Depois você conta pro seu amigo. O verbo いった é informal, porque você tá falando com seu amigo."
       - pt: "Mas quando você repete as palavras dele, do jeitinho que ele falou, o です fica. Como aspas de verdade. Ouça."
       - pause: 0.4
       - ja: "さむいです と いった"
@@ -298,7 +298,7 @@ steps:
         expect: ["さむいです と"]
     known_errors:
       - heard: ["さむいです と いったです", "さむいですといったです"]
-        diagnosis: "pôs です também no いった; quem fala com o amigo é você, e o disse fica informal"
+        diagnosis: "pôs です também no verbo いった; quem fala com o amigo é você, e o disse fica informal"
         respond: hint
         say:
           - pt: "Quase! O です é do senhor Tanaka. O disse é seu, e você tá falando com o amigo."
@@ -314,7 +314,7 @@ steps:
       echo: true
       affirm:
         - pt: "Isso! Ele falou com forma, e as aspas guardam a forma."
-        - pt: "Boa. O いった é seu, informal. O です é dele."
+        - pt: "Boa. O verbo いった é seu, informal. O です é dele."
 
   - id: s12
     type: elicit

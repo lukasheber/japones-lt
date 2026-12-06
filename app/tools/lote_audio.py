@@ -2,18 +2,24 @@
 
     python app/tools/lote_audio.py plano [02 03 ...]     # o que falta, minutos estimados, requisições (não gasta nada)
     python app/tools/lote_audio.py enviar [02 03 ...]    # cria UM job com todas as requisições (só quando o aluno pedir)
+        --uma-por-fala                                     # plano/enviar: cada fala numa requisição (poucas falas)
     python app/tools/lote_audio.py buscar                # baixa o resultado dos jobs prontos, corta, confere e publica
     python app/tools/lote_audio.py revisar               # lista as peças sinalizadas, para ouvir
     python app/tools/lote_audio.py aprovar STEM ...      # publica peças sinalizadas que soaram bem
     python app/tools/lote_audio.py rejeitar STEM ...     # descarta; entram no próximo envio
+    python app/tools/lote_audio.py aplicar               # aplica as decisões da página /revisar.html
+    python app/tools/lote_audio.py recortar [licao-07p2 ...]  # refaz os cortes dos originais, sem API
 
 Sem lições na linha de comando: todas. "Falta" = fala sem áudio com a configuração atual (fala nova,
 texto mudado, voz ou modelo trocado). Áudio que já existe, mesmo antigo, é aproveitado.
 
 Formato: generateContent com dois falantes (o Batch não aceita a Interactions API), uma tag
 <long pause> entre as falas. Estimativa acima de MAX_MINUTOS: a lição vai em mais de uma requisição
-(a saída do modelo para em ~11 min). Corte: o faster-whisper só diz mais ou menos onde cada fala está;
-o corte cai dentro de um silêncio, com margem. Conferência local; o que for sinalizado não é publicado
+(a saída do modelo para em ~11 min). Corte guiado pelo texto (06/12/2026): o whisper ouve o original
+inteiro, o texto de todas as falas é alinhado letra a letra com o que ele ouviu, e o corte é o silêncio
+mais longo entre o fim de uma fala e o começo da próxima. O modelo às vezes pula falas: elas ficam
+faltando, em vez de um corte forçado numa pausa dentro da frase (o erro do primeiro lote, que se
+espalhava pelas vizinhas). Conferência local; o que for sinalizado não é publicado
 até o aluno ouvir. Os originais ficam inteiros em app/audio-originais/.
 Pilotos e números: 05/12/2026 (lição 03, 20 falas).
 """
@@ -111,12 +117,17 @@ def pendentes(licoes: list[str]) -> list[tuple[str, list[dict]]]:
     return out
 
 
-def montar(licoes: list[str]) -> list[tuple[str, list[dict]]]:
+def montar(licoes: list[str], uma_por_fala: bool = False) -> list[tuple[str, list[dict]]]:
     """
+    uma_por_fala: cada fala na sua requisição (poucas falas que já falharam no corte: sem vizinha,
+    não há fronteira para errar; o lote tem fila própria, separada do limite diário).
+
     [(nome, falas)], uma requisição por item. Cada lição vira uma ou mais partes de até MAX_MINUTOS;
     sobras pequenas (ex.: 5 falas novas de uma lição) viajam junto com a vizinha, para não gastar
     uma requisição com elas.
     """
+    if uma_por_fala:
+        return [(f"licao-{n}-f{k}", [s]) for n, segs in pendentes(licoes) for k, s in enumerate(segs, 1)]
     duracao = lambda segs: sum(map(estimativa, segs))
     reqs: list[tuple[list[str], list[dict]]] = []
     for n, segs in pendentes(licoes):
@@ -130,8 +141,8 @@ def montar(licoes: list[str]) -> list[tuple[str, list[dict]]]:
     return [("licao-" + "+".join(nomes), segs) for nomes, segs in reqs]
 
 
-def plano(licoes: list[str]) -> list[tuple[str, list[dict]]]:
-    reqs = montar(licoes)
+def plano(licoes: list[str], uma_por_fala: bool = False) -> list[tuple[str, list[dict]]]:
+    reqs = montar(licoes, uma_por_fala)
     total = 0.0
     for nome, segs in reqs:
         s = sum(map(estimativa, segs))
@@ -188,7 +199,7 @@ def escrever_jsonl(reqs: list[tuple[str, list[dict]]], cfg: dict) -> Path:
     return f
 
 
-def enviar(licoes: list[str]) -> None:
+def enviar(licoes: list[str], uma_por_fala: bool = False) -> None:
     cfg = audio.load_config()
     jobs = carregar_jobs()
     # Criar job não é idempotente (documentação): um envio sem resposta pode ter criado o job.
@@ -196,7 +207,7 @@ def enviar(licoes: list[str]) -> None:
     if duvida:
         sys.exit(f"envio sem confirmação: {', '.join(duvida)}. Confira em GET {BASE}batches antes de reenviar; "
                  f"se o job existir, ponha o nome dele e estado 'enviado' em {JOBS}; se não, apague a entrada.")
-    reqs = plano(licoes)
+    reqs = plano(licoes, uma_por_fala)
     if not reqs:
         return
     entrada = escrever_jsonl(reqs, cfg)
@@ -254,105 +265,268 @@ def sem_sopro(db: list[float], passo: float, a: float, b: float) -> tuple[float,
     return a + ponta(trecho), b - ponta(trecho[::-1])
 
 
-def posicoes(wav: Path, textos: list[str]) -> list[tuple[float, float]]:
-    """Onde o whisper acha que cada fala está (pode errar as bordas; o corte não depende delas)."""
-    aprox, _, _, _ = alinhar.split(wav, textos)
-    ouvido = alinhar.recognize(wav, " ".join(textos))
-    esperado = [(li, w) for li, t in enumerate(textos) for w in alinhar.words_of(t)]
-    span: list = [None] * len(textos)
-    for (li, _), j in zip(esperado, alinhar.align(esperado, ouvido)):
-        if j is not None:
-            _, a, b = ouvido[j]
-            span[li] = (min(a, span[li][0]), max(b, span[li][1])) if span[li] else (a, b)
-    return [s or aprox[i] for i, s in enumerate(span)]
+def ouvir(wav: Path, textos: list[str]) -> list[tuple[str, float, float]]:
+    """Palavras que o whisper ouviu no original inteiro, com tempo. Guardado: recortar não precisa ouvir de novo."""
+    cache = audio.ORIG / "whisper" / f"{wav.stem}.json"
+    if cache.exists():
+        return [tuple(h) for h in json.loads(cache.read_text(encoding="utf-8"))]
+    heard = alinhar.recognize(wav, " ".join(textos))
+    cache.parent.mkdir(exist_ok=True)
+    cache.write_text(json.dumps(heard, ensure_ascii=False), encoding="utf-8")
+    return heard
 
 
-def escolher_silencios(sil: list, span: list) -> list:
-    """n-1 silêncios EM ORDEM (programação dinâmica): perto do vão que o whisper aponta, e longos."""
-    n, m = len(span), len(sil)
-    if m < n - 1:
-        raise RuntimeError(f"só {m} silêncios para {n} falas")
+def casar_letras(E: list[str], H: list[str]) -> list[tuple[int, int]]:
+    """
+    Alinhamento global (distância de edição, Needleman-Wunsch) entre as letras esperadas e as ouvidas.
+    Global de propósito: frase repetida na lição ("Primeiro: este, e o gostoso") não puxa o casamento
+    para a cópia errada, como acontece com quem casa o trecho mais longo primeiro.
+    Devolve os pares (i, j) de letras iguais em sequências de 3 ou mais.
+    """
+    import numpy as np
+    n, m = len(E), len(H)
+    if not n or not m:
+        return []
+    codigo = {c: k for k, c in enumerate(sorted(set(E) | set(H)))}
+    e = np.array([codigo[c] for c in E], dtype=np.int32)
+    h = np.array([codigo[c] for c in H], dtype=np.int32)
+    js = np.arange(m + 1, dtype=np.int32)
+    ptr = np.zeros((n + 1, m + 1), dtype=np.int8)  # 0 diagonal, 1 cima (letra esperada sem som), 2 esquerda
+    ptr[0, 1:] = 2
+    prev = js.copy()
+    for i in range(1, n + 1):
+        diag = prev[:-1] + (h != e[i - 1])
+        up = prev[1:] + 1
+        t = np.minimum(diag, up)
+        row = np.empty(m + 1, dtype=np.int32)
+        row[0] = i
+        row[1:] = t
+        # esquerda dentro da linha: D[j] = min_k (row[k] + (j - k)) = j + cummin(row[k] - k)
+        best = np.minimum.accumulate(row - js) + js
+        ptr[i, 0] = 1
+        ptr[i, 1:] = np.where(best[1:] < t, 2, np.where(diag <= up, 0, 1))
+        prev = best
+    pares, i, j = [], n, m
+    while i > 0 and j > 0:
+        p = ptr[i, j]
+        if p == 0:
+            if E[i - 1] == H[j - 1]:
+                pares.append((i - 1, j - 1))
+            i, j = i - 1, j - 1
+        elif p == 1:
+            i -= 1
+        else:
+            j -= 1
+    pares.reverse()
+    # só sequências de 3+ letras iguais seguidas: letra solta casa por acaso
+    out, run = [], []
+    for par in pares:
+        if run and par == (run[-1][0] + 1, run[-1][1] + 1):
+            run.append(par)
+        else:
+            if len(run) >= 3:
+                out += run
+            run = [par]
+    if len(run) >= 3:
+        out += run
+    return out
 
-    def custo(i, j):
-        a, b = sorted((span[i][1], span[i + 1][0]))
-        dist = max(0.0, sil[j][0] - (b + 0.15), (a - 0.15) - sil[j][1])
-        return 6 * dist - (sil[j][1] - sil[j][0])
 
-    D = [[math.inf] * m for _ in range(n - 1)]
-    P = [[-1] * m for _ in range(n - 1)]
-    D[0] = [custo(0, j) for j in range(m)]
-    for i in range(1, n - 1):
-        best, arg = math.inf, -1
-        for j in range(m):
-            if j and D[i - 1][j - 1] < best:
-                best, arg = D[i - 1][j - 1], j - 1
-            if arg >= 0:
-                D[i][j], P[i][j] = best + custo(i, j), arg
-    idx = [min(range(m), key=lambda j: D[n - 2][j])]
-    for i in range(n - 2, 0, -1):
-        idx.append(P[i][idx[-1]])
-    return [sil[j] for j in reversed(idx)]
+def localizar(textos: list[str], heard: list) -> tuple[list, list[float], list[tuple[int, float]]]:
+    """
+    Alinha letra a letra o texto esperado (todas as falas em sequência) com o que o whisper ouviu.
+    Devolve, por fala, (primeiro, último) instante reconhecido ou None, a fração de letras
+    reconhecidas, e as letras ouvidas que não pertencem a fala nenhuma (instante, fala vizinha).
+    Só valem trechos iguais de 3+ letras: "a", "o", "e" casam em qualquer lugar.
+    """
+    E, linha = [], []
+    for li, t in enumerate(textos):
+        s = "".join(alinhar.words_of(t))
+        E += s
+        linha += [li] * len(s)
+    H, tempo = [], []
+    for w, a, b in heard:
+        for k, c in enumerate(w):
+            H.append(c)
+            tempo.append(a + (b - a) * (k + 0.5) / len(w))
+    achou: list[list[float]] = [[] for _ in textos]
+    usada = [False] * len(H)
+    for i, j in casar_letras(E, H):
+        achou[linha[i]].append(tempo[j])
+        usada[j] = True
+    tam = [max(1, len("".join(alinhar.words_of(t)))) for t in textos]
+    frac = [len(a) / tam[li] for li, a in enumerate(achou)]
+    spans = [(min(a), max(a)) if a and frac[li] >= 0.3 else None for li, a in enumerate(achou)]
+    sobras = [tempo[j] for j in range(len(H)) if not usada[j]]
+    return spans, frac, sobras
 
 
-def conferir(wav: Path, a: float, b: float, seg: dict, db: list[float], passo: float,
-             interna_ini: bool, interna_fim: bool, tmp: Path) -> list[str]:
+def ilhas(sil: list, a: float, b: float) -> list[tuple[float, float]]:
+    """Trechos com som entre a e b (o que não é silêncio), de 0,15 s ou mais."""
+    out, t = [], a
+    for s, e in sorted(sil):
+        if e <= a or s >= b:
+            continue
+        if s > t:
+            out.append((t, min(s, b)))
+        t = max(t, e)
+    if t < b:
+        out.append((t, b))
+    return [(x, y) for x, y in out if y - x >= 0.15]
+
+
+def repartir(som: list[tuple[float, float]], esperado: list[float]) -> list[tuple[float, float] | None]:
+    """
+    Reparte as ilhas de som de um buraco entre as falas dele, em ordem (programação dinâmica):
+    cada fala fica com um grupo seguido de ilhas cuja duração chegue perto da esperada, ou com
+    nada (custa a duração esperada inteira: preferir dizer que faltou a inventar um corte).
+    """
+    m, k = len(som), len(esperado)
+    INF = float("inf")
+    D = [[INF] * (m + 1) for _ in range(k + 1)]
+    P = [[0] * (m + 1) for _ in range(k + 1)]
+    D[0][0] = 0.0
+    for j in range(1, k + 1):
+        for t in range(m + 1):
+            for u in range(t + 1):  # fala j fica com as ilhas u..t-1 (u == t: nenhuma)
+                if D[j - 1][u] == INF:
+                    continue
+                c = esperado[j - 1] + 0.3 if u == t else abs((som[t - 1][1] - som[u][0]) - esperado[j - 1])
+                if D[j - 1][u] + c < D[j][t]:
+                    D[j][t], P[j][t] = D[j - 1][u] + c, u
+    # ilhas que sobram no fim (t < m) custam o tamanho delas
+    t = min(range(m + 1), key=lambda x: D[k][x] + sum(y - a for a, y in som[x:]))
+    out: list[tuple[float, float] | None] = [None] * k
+    for j in range(k, 0, -1):
+        u = P[j][t]
+        out[j - 1] = (som[u][0], som[t - 1][1]) if u < t else None
+        t = u
+    return out
+
+
+def japones_confere(wav: Path, a: float, b: float, texto: str) -> bool:
+    """O whisper ouve só [a, b], em japonês: o que ele ouviu bate com a fala esperada?"""
+    tmp = audio.ORIG / "peca-japones.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", str(wav), str(tmp)],
+                   check=True)
+    try:
+        ouvido = "".join(w for w, _, _ in alinhar.recognize(tmp, "", language="ja"))
+    finally:
+        tmp.unlink(missing_ok=True)
+    esperado = "".join(alinhar.words_of(texto))
+    return difflib.SequenceMatcher(None, esperado, ouvido, autojunk=False).ratio() >= 0.6
+
+
+def cortar(wav: Path, segs: list[dict], fixas: dict[int, tuple[float, float]] | None = None) -> list[dict | None]:
+    """
+    Para cada fala do pedido: {inicio, fim, problemas}, ou None se ela não está no áudio
+    (o modelo às vezes pula falas; essas voltam a faltar e entram no próximo envio).
+
+    O texto manda: o whisper diz onde cada fala começa e termina; o corte é o silêncio mais
+    longo entre o fim de uma fala e o começo da próxima. Nunca se força um corte por fala:
+    pausa dentro da frase ("Palavra nova. Comida...") não vira corte. Fala que o whisper não
+    reconheceu (japonês curto) fica com o som que sobra entre as vizinhas, se houver.
+    """
+    total = alinhar.duration(wav)
+    db, passo = niveis(wav)
+    textos = [s["text"] for s in segs]
+    sil = alinhar.silences(wav, 0.25, -40)
+    spans, frac, sobras = localizar(textos, ouvir(wav, textos))
+    if len(segs) == 1 and not spans[0]:  # requisição de uma fala só: o som do arquivo é dela
+        som = ilhas(sil, 0.0, total)
+        spans[0] = (som[0][0], som[-1][1]) if som else None
+    preenchida = [False] * len(segs)
+    reconhecidas = list(spans)
+    for i, ab in (fixas or {}).items():  # peça no ar que o whisper não achou: fica onde está...
+        if spans[i]:
+            continue
+        antes = next((x[1] for x in reversed(reconhecidas[:i]) if x), 0.0)
+        depois = next((x[0] for x in reconhecidas[i + 1:] if x), total)
+        a, b = ab[0] + MARGEM, ab[1] - MARGEM
+        if antes - 0.2 <= a and b <= depois + 0.2:  # ...se não invade fala reconhecida (o corte antigo errava)
+            spans[i] = (a, b)
+    i = 0
+    while i < len(segs):  # buracos: falas seguidas sem reconhecimento
+        if spans[i]:
+            i += 1
+            continue
+        j = i
+        while j < len(segs) and not spans[j]:
+            j += 1
+        a = spans[i - 1][1] + 0.05 if i else 0.0
+        b = spans[j][0] - 0.05 if j < len(segs) else total
+        for k, ab in enumerate(repartir(ilhas(sil, a, b), [estimativa(s) - PAUSA_S for s in segs[i:j]])):
+            if ab:
+                spans[i + k], preenchida[i + k] = ab, True
+        i = j
+    presentes = [i for i in range(len(segs)) if spans[i]]
+    lim = {i: [spans[i][0], spans[i][1]] for i in presentes}
+    for p, q in zip(presentes, presentes[1:]):
+        a, b = sorted((spans[p][1], spans[q][0]))
+        # o silêncio do vão: o meio dele entre o fim de uma fala e o começo da outra (com uma folga
+        # pequena, o tempo por palavra do whisper erra um pouco). Pausa dentro da frase fica de fora.
+        # nunca depois do fim da próxima, nem antes do começo já decidido desta
+        dentro = lambda v: max(spans[p][0], lim[p][0]) < (v[0] + v[1]) / 2 < spans[q][1]
+        vaos = [(s, e) for s, e in sil if a - 0.15 <= (s + e) / 2 <= b + 0.15 and dentro((s, e))]
+        if not vaos:  # o whisper errou mais: o silêncio mais perto do vão
+            perto = [(s, e) for s, e in sil if e > a - 0.4 and s < b + 0.4]
+            vaos = sorted([v for v in perto if dentro(v)], key=lambda v: abs((v[0] + v[1]) / 2 - (a + b) / 2))[:1]
+        if vaos:
+            s, e = max(vaos, key=lambda v: v[1] - v[0])
+            meio = (s + e) / 2
+            lim[p][1], lim[q][0] = min(meio, s + MARGEM), max(meio, e - MARGEM)
+        else:
+            lim[p][1] = lim[q][0] = (a + b) / 2
+    if presentes:  # pontas do arquivo: até o silêncio, com margem
+        lim[presentes[0]][0] = max(0.0, spans[presentes[0]][0] - 0.5)
+        lim[presentes[-1]][1] = min(total, spans[presentes[-1]][1] + 0.6)
+    out: list[dict | None] = []
+    for i, s in enumerate(segs):
+        if i not in lim:
+            out.append(None)
+            continue
+        curto_ja = s["lang"] == "ja" and len(s["text"]) <= 6
+        if preenchida[i] and s["lang"] == "pt":
+            # palpite pelo tamanho, sem o whisper confirmar: na 2ª revisão (06/12/2026) o aluno aprovou
+            # 5 de 26 desses. Mais barato gerar de novo do que pedir para ouvir.
+            out.append(None)
+            continue
+        a, b = sem_sopro(db, passo, *lim[i])
+        problemas = conferir(a, b, s, db, passo)
+        if preenchida[i] and not curto_ja and not japones_confere(wav, a, b, s["text"]):
+            # japonês seguido de japonês: o whisper, ouvindo em português, inventa palavras ("quem e quem
+            # enlouquece"); ouvindo só o trecho em japonês, confirma. Se nem assim, o aluno ouve.
+            problemas.append("sem confirmação do whisper")
+        if not preenchida[i] and frac[i] < 0.6 and not curto_ja:
+            problemas.append(f"texto reconhecido {frac[i]:.0%}")
+        alheias = sum(a + 0.1 < t < b - 0.1 for t in sobras)
+        if alheias > max(6, 0.35 * len("".join(alinhar.words_of(s["text"])))):
+            problemas.append("sobra texto")
+        out.append({"inicio": round(a, 3), "fim": round(b, 3), "problemas": problemas})
+    return out
+
+
+def conferir(a: float, b: float, seg: dict, db: list[float], passo: float) -> list[str]:
     problemas = []
     dur = b - a
     esperada = estimativa(seg) - PAUSA_S
     if dur - 2 * MARGEM < esperada * 0.4 or dur - 2 * MARGEM > esperada * 2.2 + 1.2:
         problemas.append(f"duração {dur:.1f} s (esperado ~{esperada:.1f})")
     borda = lambda t: max(db[int(t / passo):int(t / passo) + 2] or [-99])
-    if (interna_ini and borda(a) > -40) or (interna_fim and borda(max(a, b - 2 * passo)) > -40):
+    if (a > 0.05 and borda(a) > -40) or borda(max(a, b - 2 * passo)) > -40:
         problemas.append("borda com som")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{dur:.3f}", "-i", str(wav), str(tmp)],
-                   check=True)
-    esperado = "".join(alinhar.words_of(seg["text"]))
-    if not (seg["lang"] == "ja" and len(seg["text"]) <= 6):  # japonês curto o whisper não transcreve bem
-        melhor, sobra = 0.0, True
-        for dica in (seg["text"], ""):  # a dica ajuda, mas às vezes faz o whisper inventar: tenta sem
-            ouvido = "".join(w for w, _, _ in alinhar.recognize(tmp, dica))
-            r = difflib.SequenceMatcher(None, esperado, ouvido, autojunk=False).ratio()
-            if r > melhor:
-                melhor, sobra = r, len(ouvido) > len(esperado) * 1.35 + 6
-            if melhor >= 0.8 and not sobra:
-                break
-        if melhor < 0.8:
-            problemas.append(f"texto reconhecido {melhor:.0%}")
-        elif sobra:
-            problemas.append("sobra texto")
     return problemas
-
-
-def cortar(wav: Path, segs: list[dict]) -> list[dict]:
-    """[{inicio, fim, problemas}] para cada fala do original."""
-    total = alinhar.duration(wav)
-    db, passo = niveis(wav)
-    if len(segs) > 1:
-        sil = [s for s in alinhar.silences(wav, 0.25, -40) if s[0] > 0.05 and s[1] < total - 0.05]
-        cortes = escolher_silencios(sil, posicoes(wav, [s["text"] for s in segs]))
-    else:
-        cortes = []
-    limites, ini = [], 0.0
-    for c in cortes:
-        meio = (c[0] + c[1]) / 2
-        limites.append((ini, min(meio, c[0] + MARGEM)))
-        ini = max(meio, c[1] - MARGEM)
-    limites.append((ini, total))
-    tmp = audio.ORIG / "peca-conferencia.wav"
-    out = []
-    for i, ((a, b), s) in enumerate(zip(limites, segs)):
-        a, b = sem_sopro(db, passo, a, b)
-        out.append({"inicio": round(a, 3), "fim": round(b, 3),
-                    "problemas": conferir(wav, a, b, s, db, passo, i > 0, i < len(segs) - 1, tmp)})
-    tmp.unlink(missing_ok=True)
-    return out
 
 
 def processar(wav: Path, job: dict) -> None:
     cfg = {**audio.load_config(), "model": job["modelo"]}
     segs = job["falas"]
     falas, ruins = [], 0
+    faltam = 0
     for s, c in zip(segs, cortar(wav, segs)):
+        if c is None:  # o modelo pulou a fala: continua faltando e vai no próximo envio
+            faltam += 1
+            continue
         st = audio.stem(s, cfg)
         f = {"key": audio.key(s), "stem": st, "inicio": c["inicio"], "fim": c["fim"], "margem": True}
         if c["problemas"]:
@@ -365,7 +539,7 @@ def processar(wav: Path, job: dict) -> None:
     idx[wav.relative_to(audio.ORIG).as_posix()] = {"modelo": job["modelo"], "vozes": cfg["voices"], "falas": falas,
                      "data": datetime.datetime.now().isoformat(timespec="seconds")}
     audio.save_index(idx)
-    print(f"{job['nome']}: {len(falas) - ruins} publicadas, {ruins} para ouvir")
+    print(f"{job['nome']}: {len(falas) - ruins} publicadas, {ruins} para ouvir, {faltam} faltaram no áudio")
 
 
 def atualizar_manifest() -> None:
@@ -487,6 +661,10 @@ def decidir(stems: list[str], aprovar: bool) -> None:
                 if aprovar:
                     audio.encode(audio.ORIG / orig, f["inicio"], f["fim"], f["stem"], cfg, trim_ends=False)
                     del f["revisar"]
+                    f.pop("anterior", None)
+                elif "anterior" in f:  # recorte de peça já publicada: volta o corte antigo, que continua no ar
+                    f["inicio"], f["fim"] = f.pop("anterior")
+                    del f["revisar"]
                 else:
                     entry["falas"].remove(f)  # o original fica; a fala volta a faltar
                 print(("aprovada " if aprovar else "rejeitada ") + f["stem"])
@@ -494,20 +672,118 @@ def decidir(stems: list[str], aprovar: bool) -> None:
     atualizar_manifest()
 
 
+def recortar(nomes: list[str]) -> None:
+    """
+    Refaz o corte dos originais do lote com o corte guiado pelo texto, sem nenhuma chamada à API.
+    Peça publicada cujo corte não mudou (±0,3 s) fica como está. Peça que muda vai para revisão
+    (a publicada continua no ar até a decisão). Fala que não está no áudio, ou que foi rejeitada
+    com o mesmo corte (o erro é da voz, não do corte), volta a faltar.
+    As decisões da rodada anterior são guardadas em revisar/decisoes-<data>.json.
+    """
+    cfg = audio.load_config()
+    pedidos = {p["nome"]: p["falas"] for j in carregar_jobs() for p in j.get("pedidos", [])}
+    dec_file = audio.ORIG / "revisar" / "decisoes.json"
+    dec = json.loads(dec_file.read_text(encoding="utf-8")) if dec_file.exists() else {}
+    idx = audio.load_index()
+    resumo = []
+    for orig in list(idx):
+        nome = orig.rsplit("-", 1)[0]
+        if nome not in pedidos or (nomes and nome not in nomes):
+            continue
+        ja_recortado = idx[orig].get("corte") == "texto"
+        if ja_recortado and not nomes:
+            continue  # sem nomes: só os que ainda têm o corte antigo
+        wav = audio.ORIG / orig
+        segs = pedidos[nome]
+        velho = {f["stem"]: f for f in idx[orig]["falas"]}
+        # as decisões guardadas valem para o corte antigo; num original já recortado, não
+        decisao = (lambda st: None) if ja_recortado else (lambda st: dec.get(st, {}).get("decisao"))
+        falas, n = [], {"igual": 0, "revisar": 0, "faltou": 0, "refazer": 0, "aprovada": 0}
+        no_ar_antes = lambda o, d: o is not None and (not o.get("revisar") or d == "aprovar")
+        fixas = {}
+        for i, s in enumerate(segs):
+            st = audio.stem(s, cfg)
+            o = velho.get(st)
+            if no_ar_antes(o, decisao(st)):
+                fixas[i] = tuple(o.get("anterior") or (o["inicio"], o["fim"]))
+        for s, c in zip(segs, cortar(wav, segs, fixas)):
+            st = audio.stem(s, cfg)
+            o, d = velho.get(st), decisao(st)
+            no_ar = o is not None and (not o.get("revisar") or d == "aprovar")
+            if c is None:
+                if no_ar:  # o whisper não achou, mas a peça foi ouvida e está boa: fica
+                    falas.append({k: v for k, v in o.items() if k not in ("revisar", "anterior")})
+                    n["igual"] += 1
+                else:
+                    n["faltou"] += 1
+                continue
+            igual = o is not None and abs(c["inicio"] - o["inicio"]) <= 0.3 and abs(c["fim"] - o["fim"]) <= 0.3
+            if igual and no_ar:
+                f = {k: v for k, v in o.items() if k not in ("revisar", "anterior")}
+                if o.get("revisar"):  # aprovada na página: publica agora
+                    audio.encode(wav, f["inicio"], f["fim"], st, cfg, trim_ends=False)
+                    n["aprovada"] += 1
+                else:
+                    n["igual"] += 1
+                falas.append(f)
+                continue
+            if igual and d == "rejeitar":  # mesmo corte e ainda assim ruim: a voz errou; vai no próximo envio
+                n["refazer"] += 1
+                continue
+            f = {"key": audio.key(s), "stem": st, "inicio": c["inicio"], "fim": c["fim"], "margem": True,
+                 "revisar": "; ".join(["recorte"] + c["problemas"])}
+            if o is not None and "anterior" in o:  # recortado de novo: o corte no ar continua o mesmo
+                f["anterior"] = o["anterior"]
+            elif no_ar and o.get("revisar") is None:
+                f["anterior"] = [o["inicio"], o["fim"]]
+            elif no_ar:  # aprovada na página, mas o corte mudou: a aprovada vai ao ar e o novo corte é comparado
+                audio.encode(wav, o["inicio"], o["fim"], st, cfg, trim_ends=False)
+                f["anterior"] = [o["inicio"], o["fim"]]
+            falas.append(f)
+            n["revisar"] += 1
+        idx[orig]["falas"] = falas
+        idx[orig]["corte"] = "texto"
+        audio.save_index(idx)  # a cada original: se parar no meio, o que foi feito fica
+        resumo.append((nome, n))
+        print(f"{nome}: {n['igual']} iguais, {n['aprovada']} aprovadas publicadas, {n['revisar']} para ouvir, "
+              f"{n['faltou']} faltaram no áudio, {n['refazer']} rejeitadas com o mesmo corte", flush=True)
+    if dec and not nomes:
+        dec_file.replace(dec_file.with_name(f"decisoes-{datetime.date.today():%Y%m%d}.json"))
+    atualizar_manifest()
+
+
+def aplicar() -> None:
+    """Aplica as decisões da página de revisão (revisar/decisoes.json); os comentários ficam no arquivo."""
+    f = audio.ORIG / "revisar" / "decisoes.json"
+    dec = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    for acao in ("aprovar", "rejeitar"):
+        stems = [s for s, d in dec.items() if d.get("decisao") == acao and not d.get("aplicada")]
+        if stems:
+            decidir(stems, acao == "aprovar")
+            for s in stems:
+                dec[s]["aplicada"] = True
+    f.write_text(json.dumps(dec, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("acao", choices=["plano", "enviar", "buscar", "revisar", "aprovar", "rejeitar"])
+    p.add_argument("acao", choices=["plano", "enviar", "buscar", "revisar", "aprovar", "rejeitar", "aplicar", "recortar"])
     p.add_argument("args", nargs="*", help="lições (plano, enviar) ou stems (aprovar, rejeitar)")
+    p.add_argument("--uma-por-fala", action="store_true", help="plano/enviar: uma requisição por fala")
     sys.stdout.reconfigure(encoding="utf-8")
     a = p.parse_args()
     if a.acao == "plano":
-        plano(a.args)
+        plano(a.args, a.uma_por_fala)
     elif a.acao == "enviar":
-        enviar(a.args)
+        enviar(a.args, a.uma_por_fala)
     elif a.acao == "buscar":
         buscar()
     elif a.acao == "revisar":
         revisar()
+    elif a.acao == "aplicar":
+        aplicar()
+    elif a.acao == "recortar":
+        recortar(a.args)
     else:
         decidir(a.args, a.acao == "aprovar")
 

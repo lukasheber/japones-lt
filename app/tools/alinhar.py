@@ -74,7 +74,7 @@ def sim(a: str, b: str) -> float:
 
 # ---------- reconhecimento
 
-def recognize(wav: Path, prompt: str) -> list[tuple[str, float, float]]:
+def recognize(wav: Path, prompt: str, language: str | None = None) -> list[tuple[str, float, float]]:
     global _MODEL
     if _MODEL is None:
         from faster_whisper import WhisperModel
@@ -84,7 +84,7 @@ def recognize(wav: Path, prompt: str) -> list[tuple[str, float, float]]:
     pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(wav), "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
                          capture_output=True, check=True).stdout
     samples = np.frombuffer(pcm, dtype=np.float32)
-    segments, _ = _MODEL.transcribe(samples, word_timestamps=True, initial_prompt=prompt[:800],
+    segments, _ = _MODEL.transcribe(samples, word_timestamps=True, initial_prompt=prompt[:800], language=language,
                                     vad_filter=False, beam_size=5, condition_on_previous_text=False)
     out = []
     for seg in segments:
