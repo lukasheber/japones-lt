@@ -287,11 +287,22 @@ def published(seg: dict, cfg: dict) -> bool:
     return (OUT / f"{stem(seg, cfg)}.{formats(cfg)[0]}").exists()
 
 
-def encode(src: Path, start: float | None, end: float | None, out_stem: str, cfg: dict) -> None:
-    """Corta [start, end] do original, tira silêncio das pontas e grava em cada formato."""
+def has_audio(seg: dict, cfg: dict) -> bool:
+    """Já existe áudio utilizável (novo em Opus ou antigo só em m4a): não se gera de novo."""
+    return published(seg, cfg) or (OUT / f"{stem(seg, cfg)}.m4a").exists()
+
+
+def encode(src: Path, start: float | None, end: float | None, out_stem: str, cfg: dict, trim_ends: bool = True) -> None:
+    """
+    Corta [start, end] do original e grava em cada formato. trim_ends tira o silêncio das pontas
+    (peças antigas); as do lote já vêm com a margem certa e só ganham um fade curto.
+    """
     cut = ["-ss", f"{start:.3f}", "-to", f"{end:.3f}"] if start is not None else []
     trim = ("silenceremove=start_periods=1:start_threshold=-50dB,areverse,"
             "silenceremove=start_periods=1:start_threshold=-50dB,areverse")
+    if not trim_ends:
+        dur = end - start
+        trim = f"afade=t=in:d=0.01,afade=t=out:st={max(0.0, dur - 0.01):.3f}:d=0.01"
     codecs = {"webm": ["-c:a", "libopus", "-b:a", "32k", "-ar", "48000"], "m4a": ["-c:a", "aac", "-b:a", "64k"]}
     for fmt in formats(cfg):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), *cut, "-af", trim, "-ac", "1",
@@ -307,8 +318,11 @@ def save_index(idx: dict) -> None:
 
 
 def write_manifest(segs: list[dict], cfg: dict) -> dict:
-    """chave da fala → nome sem extensão (o app escolhe .webm se o navegador tocar Opus, senão .m4a)."""
-    manifest = {key(s): stem(s, cfg) for s in segs if published(s, cfg)}
+    """
+    chave da fala → nome sem extensão (o app escolhe .webm se o navegador tocar Opus, senão .m4a);
+    áudio antigo que só existe em m4a vai com a extensão.
+    """
+    manifest = {key(s): stem(s, cfg) if published(s, cfg) else f"{stem(s, cfg)}.m4a" for s in segs if has_audio(s, cfg)}
     (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return manifest
 
@@ -320,7 +334,9 @@ def recut() -> None:
     n = 0
     for orig, entry in load_index().items():
         for f in entry["falas"]:
-            encode(ORIG / orig, f.get("inicio"), f.get("fim"), f["stem"], cfg)
+            if f.get("revisar"):
+                continue  # peça ainda não aprovada
+            encode(ORIG / orig, f.get("inicio"), f.get("fim"), f["stem"], cfg, trim_ends=not f.get("margem"))
             n += 1
     print(f"{n} peças refeitas a partir dos originais")
 
@@ -341,7 +357,7 @@ def generate_chunks(paths: list[Path], only_chunks: int | None = None) -> None:
     tts_lote.SEP = ""
     segs = all_segments(paths)  # ordem da fala, sem repetidas
     # um arquivo por fala distinta (sem estilo, "slow" e normal são o mesmo arquivo)
-    todo = list({stem(s, cfg): s for s in segs if not published(s, cfg)}.values())
+    todo = list({stem(s, cfg): s for s in segs if not has_audio(s, cfg)}.values())
     print(f"{len(segs)} falas, {len(todo)} para gerar", flush=True)
     review = []
 
