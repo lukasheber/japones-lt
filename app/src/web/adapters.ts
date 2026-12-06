@@ -4,6 +4,8 @@ import type { Evaluation, Segment, Transcript } from "../engine/types";
 
 // ---------- Player: arquivos pré-gerados num único <audio> (desbloqueado no primeiro toque)
 
+const AUDIO_VERSION = "20261206b";
+
 export const OPUS = typeof Audio !== "undefined" && new Audio().canPlayType('audio/webm; codecs="opus"') !== "";
 
 export class WebPlayer implements Player {
@@ -82,7 +84,8 @@ export class WebPlayer implements Player {
     const entry = this.manifest[key];
     // manifest antigo traz a extensão; o novo traz só o nome: Opus (.webm) se o navegador tocar, senão .m4a
     const file = !entry ? undefined : entry.includes(".") ? entry : `${entry}.${OPUS ? "webm" : "m4a"}`;
-    if (file && (await this.playUrl(`audio/${file}`))) return;
+    // ?v= muda quando as peças são refeitas: o navegador não reaproveita a cópia antiga (peças mudas de 06/12/2026)
+    if (file && (await this.playUrl(`audio/${file}?v=${AUDIO_VERSION}`))) return;
     console.warn(file ? "áudio falhou:" : "áudio não gerado:", key);
     return "pt" in seg ? this.live(seg.pt, "pt") : this.live(seg.ja, "ja");
   }

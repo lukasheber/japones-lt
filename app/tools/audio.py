@@ -297,7 +297,10 @@ def encode(src: Path, start: float | None, end: float | None, out_stem: str, cfg
     Corta [start, end] do original e grava em cada formato. trim_ends tira o silêncio das pontas
     (peças antigas); as do lote já vêm com a margem certa e só ganham um fade curto.
     """
-    cut = ["-ss", f"{start:.3f}", "-to", f"{end:.3f}"] if start is not None else []
+    # corte ANTES do -i: a peça começa em 0 e o afade conta a partir dela. Depois do -i, o filtro via o
+    # tempo do original e o fade de saída (st = duração da peça) emudecia tudo depois dos primeiros
+    # segundos do original (bug do primeiro lote, achado em 06/12/2026: 1686 de 1820 peças mudas).
+    cut = ["-ss", f"{start:.3f}", "-t", f"{end - start:.3f}"] if start is not None else []
     trim = ("silenceremove=start_periods=1:start_threshold=-50dB,areverse,"
             "silenceremove=start_periods=1:start_threshold=-50dB,areverse")
     if not trim_ends:
@@ -305,8 +308,19 @@ def encode(src: Path, start: float | None, end: float | None, out_stem: str, cfg
         trim = f"afade=t=in:d=0.01,afade=t=out:st={max(0.0, dur - 0.01):.3f}:d=0.01"
     codecs = {"webm": ["-c:a", "libopus", "-b:a", "32k", "-ar", "48000"], "m4a": ["-c:a", "aac", "-b:a", "64k"]}
     for fmt in formats(cfg):
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), *cut, "-af", trim, "-ac", "1",
-                        *codecs[fmt], str(OUT / f"{out_stem}.{fmt}")], check=True)
+        out = OUT / f"{out_stem}.{fmt}"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", *cut, "-i", str(src), "-af", trim, "-ac", "1",
+                        *codecs[fmt], str(out)], check=True)
+        if pico_db(out) < -45:  # peça muda nunca é publicada (o bug do fade passou despercebido assim)
+            out.unlink()
+            raise RuntimeError(f"peça muda: {out.name} ({src.name} {start}–{end})")
+
+
+def pico_db(f: Path) -> float:
+    err = subprocess.run(["ffmpeg", "-i", str(f), "-af", "volumedetect", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    m = re.search(r"max_volume: (-?[\d.]+|-inf)", err)
+    return -999.0 if not m or m.group(1) == "-inf" else float(m.group(1))
 
 
 def load_index() -> dict:
