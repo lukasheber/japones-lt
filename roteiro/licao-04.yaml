@@ -11,7 +11,7 @@
 # v2 (2026-11-26): correções da revisão roteiro/revisoes/04-2026-11-26.md: C1, C2, C3, C4, S1, S2, S5, S7.
 # v3 (2026-11-26): correções da revisão roteiro/revisoes/04-2026-11-26-r2.md: C1, C2, S1, S2.
 lesson: "04"
-version: 4
+version: 5
 title: "Partículas vêm depois; だれか, どこか, なにか"
 requires: []
 introduces: [particles, to-with, to-and, itta-went, verb-final, dare, dareka, doko, dokoka, nani, nanika]
@@ -55,8 +55,8 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso! Tá frio, aspas, disse."
-        - pt: "Boa, você lembrou da ordem."
+        - pt: "Mandou bem! Tá frio, aspas, disse."
+        - pt: "Lembrou direitinho da ordem."
 
   - id: s02
     type: explain
@@ -112,7 +112,7 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Amigo com. Você pôs a partícula depois, do jeito japonês."
+        - pt: "Palavra por palavra, fica amigo com. Você pôs a partícula depois, do jeito japonês."
         - pt: "Certinho. O と vem atrás, sempre."
 
   - id: s05
@@ -164,7 +164,7 @@ steps:
       echo: true
       affirm:
         - pt: "Isso! O segredo da vida feliz, né?"
-        - pt: "Boa. O mesmo と, agora fazendo o e."
+        - pt: "Exato. O mesmo と, agora fazendo o e."
 
   - id: s07
     type: explain
@@ -227,8 +227,8 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Amigo com, fui. Você segurou o verbo até o fim."
-        - pt: "Boa. E sem o meu, nem o eu."
+        - pt: "Na ordem do japonês, vira amigo com, fui. Você segurou o verbo até o fim."
+        - pt: "Ficou super natural. Sem o meu, nem o eu."
 
   - id: s10
     type: elicit
@@ -336,8 +336,8 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso! Quem com, foi. E a pergunta fica só na voz."
-        - pt: "Boa. O verbo no fim, até na pergunta."
+        - pt: "Acertou em cheio! Quem com, foi. E a pergunta fica só na voz."
+        - pt: "Muito bem. O verbo no fim, até na pergunta."
 
   - id: s13
     type: elicit
@@ -365,7 +365,7 @@ steps:
       echo: true
       affirm:
         - pt: "Quem é, e você lembrou do か no fim."
-        - pt: "Boa. A mesma frase serve pra quem é ele, quem é ela."
+        - pt: "É isso aí. A mesma frase serve pra quem é ele, quem é ela."
 
   - id: s14
     type: explain
@@ -420,7 +420,7 @@ steps:
       echo: true
       affirm:
         - pt: "Isso! Respondeu sem responder."
-        - pt: "Boa. Alguém com, foi."
+        - pt: "Mandou muito bem. Alguém com, foi."
 
   - id: s16
     type: explain
@@ -469,7 +469,7 @@ steps:
       echo: true
       affirm:
         - pt: "Isso. Sem o ele, sem o bufê. O contexto diz."
-        - pt: "Boa. Onde é, e o か no fim."
+        - pt: "Perfeito. Onde é, e o か no fim."
 
   - id: s18
     type: elicit
@@ -544,7 +544,7 @@ steps:
       echo: true
       affirm:
         - pt: "Isso! Onde, mais か, e pronto: algum lugar."
-        - pt: "Boa. E o よ dá o tom de chega de pergunta."
+        - pt: "Na mosca. E o よ dá o tom de chega de pergunta."
 
   - id: s21
     type: elicit
@@ -659,7 +659,7 @@ steps:
       echo: true
       affirm:
         - pt: "Isso. Sem o isso: o petisco tá na sua frente."
-        - pt: "Boa. O quê é, e o か no fim."
+        - pt: "Construiu direitinho. O quê é, e o か no fim."
 
   - id: s24
     type: elicit
@@ -681,7 +681,7 @@ steps:
       echo: true
       affirm:
         - pt: "Isso! Alguma coisa. A resposta que não responde."
-        - pt: "Boa. O mesmo truque, três palavras novas."
+        - pt: "Você pegou o jeito. O mesmo truque, três palavras novas."
 
   - id: s25
     type: elicit

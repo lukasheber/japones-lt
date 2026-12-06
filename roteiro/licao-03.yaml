@@ -14,7 +14,7 @@
 # v3 (2026-11-26): correções da revisão revisoes/03-2026-11-26-r2.md: B1, S1, S3.
 #   Não aplicados: C1 e S2 (curso.yaml e plano da 03: decisão do aluno).
 lesson: "03"
-version: 4
+version: 5
 title: "いった e と, as aspas faladas"
 requires: []
 introduces: [itta-said, sokuon, to-quote, quote-register, tomodachi, omit-possessive]
@@ -61,8 +61,8 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso! Ruim antes da comida, e o よ do aviso no fim."
-        - pt: "Boa, você lembrou de tudo."
+        - pt: "Mandou bem! Ruim antes da comida, e o よ do aviso no fim."
+        - pt: "Lembrou de tudo, direitinho."
 
   - id: s02
     type: explain
@@ -108,7 +108,7 @@ steps:
       echo: true
       affirm:
         - pt: "Isso. Uma palavra só, e sem o ele."
-        - pt: "Boa. Uma palavra, e serve pra ele também."
+        - pt: "Exato. Uma palavra, e serve pra ele também."
 
   - id: s05
     type: elicit
@@ -134,8 +134,8 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso! O よ faz o sim, viu."
-        - pt: "Boa. O mesmo よ do ué, agora com disse."
+        - pt: "Na mosca! O よ faz o sim, viu."
+        - pt: "Muito bem. O mesmo よ do ué, agora com disse."
 
   - id: s06
     type: elicit
@@ -165,7 +165,7 @@ steps:
       echo: true
       affirm:
         - pt: "Isso. E agora o disse é você. O contexto decide."
-        - pt: "Boa. Sem forma nenhuma, igualzinho ao português."
+        - pt: "Ficou super natural. Sem forma nenhuma, igualzinho ao português."
 
   - id: s07
     type: explain
@@ -216,8 +216,8 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso! Tá frio, aspas, disse."
-        - pt: "Boa. O disse lá no fim."
+        - pt: "Acertou em cheio! Tá frio, aspas, disse."
+        - pt: "Construiu direitinho. O disse lá no fim."
 
   - id: s09
     type: elicit
@@ -259,7 +259,7 @@ steps:
       echo: true
       affirm:
         - pt: "Isso! Até o よ dele vai pra dentro das aspas."
-        - pt: "Boa. As aspas guardam o jeito que ele falou."
+        - pt: "Perfeito. As aspas guardam o jeito que ele falou."
 
   - id: s10
     type: explain
@@ -313,8 +313,8 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso! Ele falou com forma, e as aspas guardam a forma."
-        - pt: "Boa. O verbo いった é seu, informal. O です é dele."
+        - pt: "É isso aí! Ele falou com forma, e as aspas guardam a forma."
+        - pt: "Certinho. O verbo いった é seu, informal. O です é dele."
 
   - id: s12
     type: elicit
@@ -418,7 +418,7 @@ steps:
       echo: true
       affirm:
         - pt: "Isso. Sem o meu: o contexto já diz de quem é."
-        - pt: "Boa. Amigo é, e pronto."
+        - pt: "Você pegou o jeito. Amigo é, e pronto."
 
   - id: s18
     type: elicit
@@ -444,8 +444,8 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso! Sem sua, sem forma. Uma palavra só."
-        - pt: "Boa. E a mesma palavra serve pra amigo e pra amiga."
+        - pt: "Muito bom! Sem sua, sem forma. Uma palavra só."
+        - pt: "Isso aí. E a mesma palavra serve pra amigo e pra amiga."
 
   - id: s19
     type: elicit
@@ -479,7 +479,7 @@ steps:
       echo: true
       affirm:
         - pt: "Isso! Sem dela, e com a forma dela nas aspas."
-        - pt: "Boa. Amigo é, aspas, disse."
+        - pt: "Perfeito, é exatamente isso. Amigo é, aspas, disse."
 
   - id: s20
     type: elicit
@@ -590,8 +590,8 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso! Ele falou sem forma, e as palavras dele ficam sem."
-        - pt: "Boa. Repetindo as palavras de quem falou, a forma é a dele."
+        - pt: "Mandou muito bem! Ele falou sem forma, e as palavras dele ficam sem."
+        - pt: "É isso aí. Repetindo as palavras de quem falou, a forma é a dele."
 
   - id: s23
     type: cue

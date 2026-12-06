@@ -10,7 +10,7 @@
 # - Toda pergunta diz a tarefa inteira (o s22 da v2 dependia da frase anterior).
 # - `pause`: silêncio feito pelo app, antes de um exemplo ou depois de uma ideia importante.
 lesson: "01"
-version: 6
+version: 7
 title: "です, か e o que o japonês deixa de fora"
 requires: []
 introduces: [desu, omit-subject, san, ii, long-vowel, ii-refusal, warui, r-tap, ka, samui]
@@ -70,7 +70,7 @@ steps:
     concepts: {new: [omit-subject], uses: [desu]}
     say:
       - pt: "E o です vai sempre no fim da frase."
-      - pt: "Pra dizer sou o Lee, o japonês diz, ao pé da letra, Lee sou."
+      - pt: "Pra dizer sou o Lee, o japonês diz, palavra por palavra, Lee sou."
       - pt: "Sem o eu. Igualzinho ao português, que também diz sou o Lee, sem o eu. Ouça."
       - pause: 0.4
       - ja: "リーです"
@@ -97,8 +97,8 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso! O nome, e depois です."
-        - pt: "Boa. E sem o eu, do jeitinho do português."
+        - pt: "Mandou bem! O nome, e depois です."
+        - pt: "É isso aí. E sem o eu, do jeitinho do português."
 
   - id: s07
     type: elicit
@@ -116,8 +116,8 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso. Sem ele, sem isso. O português também tira."
-        - pt: "Boa. E essa mesma frase serve pra é o Mario e pra ele é o Mario."
+        - pt: "Exato. Sem ele, sem isso. O português também tira."
+        - pt: "Perfeito. E essa mesma frase serve pra é o Mario e pra ele é o Mario."
 
   - id: s08
     type: explain
@@ -155,8 +155,8 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso! Com o さん, com um pouco mais de respeito."
-        - pt: "Boa. A situação mudou, e a frase mudou junto."
+        - pt: "Acertou em cheio! Com o さん, com um pouco mais de respeito."
+        - pt: "Isso mesmo. A situação mudou, e a frase mudou junto."
 
   - id: s10
     type: elicit
@@ -180,8 +180,8 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso!"
-        - pt: "Boa. O senhor vai depois do nome, no さん."
+        - pt: "Isso aí!"
+        - pt: "Certinho. O senhor vai depois do nome, no さん."
 
   - id: s11
     type: explain
@@ -235,8 +235,8 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso. Ao pé da letra, bom é."
-        - pt: "Boa, com o i bem comprido."
+        - pt: "Mandou muito bem! Palavra por palavra, fica bom é."
+        - pt: "Você pegou o jeito. Uma palavra, e o です do formal."
 
   - id: s15
     type: elicit
@@ -320,8 +320,8 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso!"
-        - pt: "Boa, com o r de caro."
+        - pt: "É isso aí!"
+        - pt: "Acertou em cheio. Ruim, e o です do formal."
 
   - id: s21
     type: explain
@@ -361,8 +361,8 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso! O か no fim, e nem precisa subir a voz."
-        - pt: "Boa. Virou pergunta."
+        - pt: "Perfeito! O か no fim, e nem precisa subir a voz."
+        - pt: "Mandou bem. Virou pergunta."
 
   - id: s23
     type: elicit
@@ -376,8 +376,8 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso, com duas batidas."
-        - pt: "Boa."
+        - pt: "Na mosca. Rapidinho mesmo."
+        - pt: "Lembrou direitinho."
 
   - id: s24
     type: elicit
@@ -393,8 +393,8 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso. Sem eles, e com o か no fim."
-        - pt: "Boa. O ponto de interrogação falado, no fim."
+        - pt: "Construiu direitinho. Sem eles, e com o か no fim."
+        - pt: "Muito bom. O ponto de interrogação falado, no fim."
 
   - id: s25
     type: explain
@@ -427,8 +427,8 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso: frio é. Sem o eu, e sem o estar com."
-        - pt: "Boa!"
+        - pt: "Isso mesmo! Na ordem do japonês, vira frio é. Sem o eu, e sem o estar com."
+        - pt: "Ficou super natural!"
 
   - id: s27
     type: elicit
@@ -447,12 +447,12 @@ steps:
         say:
           - pt: "Quase! Isso é estou com frio. Pra perguntar, falta o ponto de interrogação falado, no fim."
     hints:
-      - pt: "Ao pé da letra: frio é. E o か no fim."
+      - pt: "Palavra por palavra, fica frio é. E o か no fim."
     feedback:
       echo: true
       affirm:
-        - pt: "Isso!"
-        - pt: "Boa. A mesma frase pra estou com frio e pra está frio, e o か pra perguntar."
+        - pt: "Exato!"
+        - pt: "Muito bem. A mesma frase pra estou com frio e pra está frio, e o か pra perguntar."
 
   - id: s28
     type: explain

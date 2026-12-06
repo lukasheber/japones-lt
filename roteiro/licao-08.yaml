@@ -20,7 +20,7 @@
 #   "Respiro" no lugar de "pausa", que no curso é o nome do っ.
 # v4 (2026-12-05): correções da revisão do bloco b01-2026-12-05.md: C2, S6.
 lesson: "08"
-version: 5
+version: 6
 title: "が como 'mas'; mudar a ordem para dar ênfase"
 requires: []
 introduces: [ga-but, remonedo, sake, word-order-fronting, think-in-parts]
@@ -162,7 +162,7 @@ steps:
       echo: true
       affirm:
         - pt: "Agora o cliente sabe que é da cerveja que você tá falando."
-        - pt: "Certo. Nomeou, só pra esclarecer."
+        - pt: "Mandou bem. Nomeou, só pra esclarecer."
 
   - id: s05
     type: explain
@@ -237,7 +237,7 @@ steps:
       echo: true
       affirm:
         - pt: "Educação acima de tudo. E o mas no mesmo lugar do português."
-        - pt: "Certo. A が no fim da primeira frase, ligando com a segunda."
+        - pt: "Construiu direitinho. A が no fim da primeira frase, ligando com a segunda."
 
   - id: s08
     type: explain
@@ -414,7 +414,7 @@ steps:
       echo: true
       affirm:
         - pt: "Convite feito. E nem precisou dizer quer."
-        - pt: "Ao pé da letra, bebe saquê. E já soa como convite."
+        - pt: "Traduzindo direto do japonês, seria bebe saquê. E já soa como convite."
 
   - id: s16
     type: elicit

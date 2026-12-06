@@ -15,7 +15,7 @@
 # Nas falas do tutor, は aparece escrito わ, como na 06; nos expect e nas falas nativas, は.
 # v4 (2026-12-05): correções da revisão do bloco b01-2026-12-05.md: C3.
 lesson: "07"
-version: 5
+version: 6
 title: "が: quando quem faz a ação importa"
 requires: []
 introduces: [ga-emphasis, kareshi, sandoicchi, ga-informal-kept, dare-ga, answer-ga]
@@ -64,7 +64,7 @@ steps:
       echo: true
       affirm:
         - pt: "Lembrou direitinho. Ele nomeado, só pra esclarecer."
-        - pt: "Certo. A わ diz de quem você tá falando."
+        - pt: "Isso mesmo. A わ diz de quem você tá falando."
 
   - id: s02
     type: explain
@@ -147,7 +147,7 @@ steps:
       - ja: "かれし"
         slow: true
       - pause: 0.4
-      - pt: "É かれ com um pedacinho a mais no fim. Esse pedacinho é um tratamento formal, parecido com o さん, que ainda aparece em jornal. Ao pé da letra, algo como o senhor ele."
+      - pt: "É かれ com um pedacinho a mais no fim. Esse pedacinho é um tratamento formal, parecido com o さん, que ainda aparece em jornal. Na tradução direta, fica algo como o senhor ele."
 
   - id: s06
     type: model
@@ -462,7 +462,7 @@ steps:
       echo: true
       affirm:
         - pt: "Agora alguém vai ter que confessar."
-        - pt: "Certo. Quem faz, sempre com が."
+        - pt: "Na mosca. Quem faz, sempre com が."
 
   - id: s17
     type: elicit
@@ -565,7 +565,7 @@ steps:
       echo: true
       affirm:
         - pt: "Entregou o rapaz, sem dó."
-        - pt: "Certo. A resposta a quem leva が."
+        - pt: "É isso aí. A resposta a quem leva が."
 
   - id: s20
     type: elicit

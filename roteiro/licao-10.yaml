@@ -18,7 +18,7 @@
 # v2 (2026-12-05): correções da revisão roteiro/revisoes/10-2026-12-05.md: C1, S1, S2, S3, S4, S5.
 # v3 (2026-12-05): correções da revisão do bloco b01-2026-12-05.md: C3.
 lesson: "10"
-version: 4
+version: 5
 title: "おいしい não é いい; a frase longa"
 requires: []
 introduces: [oishii, mizu, daijoubu, o-fronting]
@@ -330,7 +330,7 @@ steps:
       echo: true
       affirm:
         - pt: "Pergunta educada, e a atendente vai dizer que sim, claro."
-        - pt: "Bem montada. Este, o sanduíche, e o gostoso com か."
+        - pt: "Você pegou o jeito. Este, o sanduíche, e o gostoso com か."
 
   - id: s11
     type: explain

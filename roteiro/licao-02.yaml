@@ -8,7 +8,7 @@
 # わるい たべものですよ passa a ser pedido (s21b), para o open da lição 03; saíram s10 e s22.
 # v3 (revisão r2 de 26/11/2026): saiu o s06 (terceiro "tira o です" seguido; duração); open da lição 03 ajustado no plano.
 lesson: "02"
-version: 4
+version: 6
 title: "Informal é menos forma; よ, o ponto de exclamação falado"
 requires: []
 introduces: [informal, ka-informal-nuance, tabemono, adj-before-noun, yo, mazui, tsumetai, ts-sound, byuffe]
@@ -35,12 +35,12 @@ steps:
         say:
           - pt: "Hum, assim é estou com frio. Pra perguntar no formal, falta o ponto de interrogação falado, no fim."
     hints:
-      - pt: "Ao pé da letra: frio é. E o ponto de interrogação falado no fim."
+      - pt: "Na ordem do japonês, vira frio é. E o ponto de interrogação falado no fim."
       - pt: "さむいです, e o か no fim."
     feedback:
       echo: true
       affirm:
-        - pt: "Isso! Ao pé da letra, frio é, e o か no fim."
+        - pt: "Mandou bem! No formal, o か no fim já faz a pergunta."
         - pt: "Exato. Você lembrou de tudo."
 
   - id: s02
@@ -51,7 +51,7 @@ steps:
     concepts: {new: [informal], uses: [samui, desu]}
     say:
       - pt: "Isso que a gente fez até agora é japonês formal. É como você fala com um colega, com um cliente, com o chefe."
-      - pt: "Com amigo e com família, o japonês é informal. E informal, aqui, é quase ao pé da letra: menos forma."
+      - pt: "Com amigo e com família, o japonês é informal. E informal, aqui, quer dizer literalmente isso: menos forma."
       - pt: "Você tira o です. Pra dizer pro seu amigo, tô com frio, fica só frio. Escuta."
       - pause: 0.4
       - ja: "さむい"
@@ -80,7 +80,7 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso! Só frio. Informal é menos forma."
+        - pt: "É isso aí! Só frio. Informal é menos forma."
         - pt: "Sem o です, do jeito que se fala com amigo."
 
   - id: s04
@@ -124,8 +124,8 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso! A mesma palavra de tô com frio. Quem pergunta é a voz."
-        - pt: "É isso aí. Do jeitinho que o português faz."
+        - pt: "Acertou em cheio! A mesma palavra de tô com frio. Quem pergunta é a voz."
+        - pt: "Ficou super natural. Do jeitinho que o português faz."
 
 
   - id: s07
@@ -228,7 +228,7 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso! Boa comida é. O adjetivo antes."
+        - pt: "Mandou muito bem! Palavra por palavra, fica boa comida é. O adjetivo antes."
         - pt: "Ao contrário do português, e você acertou."
 
   - id: s13
@@ -265,7 +265,7 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso! Boa comida, e a voz faz a pergunta."
+        - pt: "Perfeito! Boa comida, e a voz faz a pergunta."
         - pt: "Sem forma, e o adjetivo antes. Exato."
 
   - id: s14
@@ -301,7 +301,7 @@ steps:
       echo: true
       affirm:
         - pt: "O か no informal, e virou ironia."
-        - pt: "É isso aí. Mesma frase, outro tom."
+        - pt: "Exato. Mesma frase, outro tom."
 
   - id: s15
     type: explain
@@ -446,7 +446,7 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso! Ruim de gosto, e o よ do aviso."
+        - pt: "Construiu direitinho. Ruim de gosto, e o よ do aviso."
         - pt: "Um aviso de amigo. Perfeito."
 
   - id: s21b
@@ -546,8 +546,8 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso! Frio ao toque, não frio do tempo."
-        - pt: "Boa, com o t e o s juntinhos."
+        - pt: "Isso mesmo! Frio ao toque, não frio do tempo."
+        - pt: "Você pegou o jeito. Uma palavra nova, e já usou no lugar certo."
 
   - id: s26
     type: elicit
@@ -578,7 +578,7 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso! Fria comida é. O adjetivo antes, e a palavra certa de frio."
+        - pt: "Muito bem! Na ordem do japonês, vira fria comida é. O adjetivo antes, e a palavra certa de frio."
         - pt: "Duas armadilhas do português, e você passou pelas duas."
 
   - id: s27
@@ -621,7 +621,7 @@ steps:
       echo: true
       affirm:
         - pt: "Isso! Frio ao toque, e o よ do aviso."
-        - pt: "Boa. E repara: nem precisou do さん, porque você nem disse o nome dele."
+        - pt: "Muito bom. E repara: nem precisou do さん, porque você nem disse o nome dele."
 
   - id: s29
     type: explain
@@ -664,7 +664,7 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso! Com a pausinha."
+        - pt: "Na mosca! O bufê, no formal."
         - pt: "Essa veio de graça."
 
   - id: s32
@@ -724,7 +724,7 @@ steps:
     feedback:
       echo: true
       affirm:
-        - pt: "Isso! O adjetivo antes, o frio certo, e o よ fazendo o ué."
+        - pt: "Acertou em cheio! O adjetivo antes, o frio certo, e o よ fazendo o ué."
         - pt: "Uma frase inteira, pensada peça por peça. É isso aí!"
 
   - id: s34
@@ -799,7 +799,7 @@ steps:
       echo: true
       affirm:
         - pt: "O よ aqui é contradição: o ué."
-        - pt: "Boa. O mesmo よ do aviso, agora discordando."
+        - pt: "Na mosca. O mesmo よ do aviso, agora discordando."
 
   - id: s37
     type: explain

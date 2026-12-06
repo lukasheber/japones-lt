@@ -16,7 +16,7 @@
 # v5 (2026-12-05): H25 do bloco, decisão do aluno: o pico (s25) pede おともだちは (amigo de outra
 # pessoa, conversa formal); s24b apresenta o prefixo お de gentileza. Hipótese: おともだち aqui (N12).
 lesson: "06"
-version: 6
+version: 7
 title: "Objeto antes do verbo, を opcional, は para esclarecer"
 requires: []
 introduces: [ramen, object-order, o-particle, formality-spectrum, biiru, loanword-epenthesis, kare, wa-clarify]
@@ -146,7 +146,7 @@ steps:
       echo: true
       affirm:
         - pt: "Lámen como. A coisa primeiro, o verbo no fim."
-        - pt: "Certo. E sem o eu, claro."
+        - pt: "Mandou bem. E sem o eu, claro."
 
   - id: s07
     type: elicit
@@ -517,7 +517,7 @@ steps:
       echo: true
       affirm:
         - pt: "Muito bem! Agora não tem dúvida de quem bebe."
-        - pt: "Boa. Ele nomeado, a partícula atrás, o verbo no fim."
+        - pt: "Construiu direitinho. Ele nomeado, a partícula atrás, o verbo no fim."
 
   - id: s22
     type: explain
@@ -616,7 +616,7 @@ steps:
       echo: true
       affirm:
         - pt: "O cliente falou formal, e a citação ficou formal."
-        - pt: "Boa. Você contou pro irmão no informal, mas sem mexer nas palavras do cliente."
+        - pt: "Acertou em cheio. Você contou pro irmão no informal, mas sem mexer nas palavras do cliente."
 
   - id: s24b
     type: explain

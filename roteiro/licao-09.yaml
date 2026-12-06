@@ -16,7 +16,7 @@
 # v2 (2026-12-05): correções da revisão 09-2026-12-05.md: C1, C2 (plano da 10), S1, S2, S3, S4, S5.
 # v3 (2026-12-05): correções da revisão do bloco b01-2026-12-05.md: C1, S7.
 lesson: "09"
-version: 4
+version: 5
 title: "こんにちは, この e a vogal longa que muda a palavra"
 requires: []
 introduces: [konnichiwa, kono, biru]
@@ -93,7 +93,7 @@ steps:
         slow: true
       - pause: 0.4
       - pt: "É o cumprimento do dia. Muita gente traduz como bom dia, ou boa tarde. Mas olha o fim dela: uma わ. A mesma わ de esclarecer, que nomeia do que a gente tá falando."
-      - pt: "O resto quer dizer o dia de hoje. Então, ao pé da letra, fica assim: quanto ao dia de hoje."
+      - pt: "O resto quer dizer o dia de hoje. Então, traduzindo direto do japonês, seria assim: quanto ao dia de hoje."
       - pause: 0.4
       - pt: "E a frase para aí. Antigamente ela continuava, perguntando como a pessoa estava. O resto caiu, e ficou só o começo, com a わ no fim. Por isso não é um desejo, como o nosso bom dia."
 
@@ -360,7 +360,7 @@ steps:
       echo: true
       affirm:
         - pt: "Pergunta feita. E ninguém vai achar que você tá procurando uma cerveja: a situação diz."
-        - pt: "Certo. E sem わ: o isso, que ela nomearia, ficou de fora, como no português."
+        - pt: "Isso mesmo. E sem わ: o isso, que ela nomearia, ficou de fora, como no português."
 
   - id: s17
     type: elicit
@@ -438,7 +438,7 @@ steps:
       echo: true
       affirm:
         - pt: "Pergunta de quem tá com sede. Curta e direta."
-        - pt: "Certo. O gelado antes da cerveja, e o onde no fim."
+        - pt: "Acertou em cheio. O gelado antes da cerveja, e o onde no fim."
 
   - id: s19
     type: elicit
@@ -483,7 +483,7 @@ steps:
       echo: true
       affirm:
         - pt: "Agora o cliente sabe que é da cerveja que você fala, e não do saquê."
-        - pt: "Certo. Esta cerveja, nomeada com わ, e o comentário."
+        - pt: "Mandou bem. Esta cerveja, nomeada com わ, e o comentário."
 
   - id: s20
     type: explain
@@ -669,7 +669,7 @@ steps:
       echo: true
       affirm:
         - pt: "Saquê oferecido. Agora é ver quem levanta a mão."
-        - pt: "Bem montada. Alguém, este saquê, e o beber esperando no fim."
+        - pt: "Construiu direitinho. Alguém, este saquê, e o beber esperando no fim."
 
   - id: s25
     type: elicit
