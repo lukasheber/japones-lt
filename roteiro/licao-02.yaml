@@ -8,7 +8,7 @@
 # わるい たべものですよ passa a ser pedido (s21b), para o open da lição 03; saíram s10 e s22.
 # v3 (revisão r2 de 26/11/2026): saiu o s06 (terceiro "tira o です" seguido; duração); open da lição 03 ajustado no plano.
 lesson: "02"
-version: 3
+version: 4
 title: "Informal é menos forma; よ, o ponto de exclamação falado"
 requires: []
 introduces: [informal, ka-informal-nuance, tabemono, adj-before-noun, yo, mazui, tsumetai, ts-sound, byuffe]
@@ -35,12 +35,12 @@ steps:
         say:
           - pt: "Hum, assim é estou com frio. Pra perguntar no formal, falta o ponto de interrogação falado, no fim."
     hints:
-      - pt: "Frio é, e o ponto de interrogação falado no fim."
+      - pt: "Ao pé da letra: frio é. E o ponto de interrogação falado no fim."
       - pt: "さむいです, e o か no fim."
     feedback:
       echo: true
       affirm:
-        - pt: "Isso! Frio é, e o か no fim."
+        - pt: "Isso! Ao pé da letra, frio é, e o か no fim."
         - pt: "Exato. Você lembrou de tudo."
 
   - id: s02

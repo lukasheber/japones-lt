@@ -10,7 +10,7 @@
 # - Toda pergunta diz a tarefa inteira (o s22 da v2 dependia da frase anterior).
 # - `pause`: silêncio feito pelo app, antes de um exemplo ou depois de uma ideia importante.
 lesson: "01"
-version: 5
+version: 6
 title: "です, か e o que o japonês deixa de fora"
 requires: []
 introduces: [desu, omit-subject, san, ii, long-vowel, ii-refusal, warui, r-tap, ka, samui]
@@ -447,7 +447,7 @@ steps:
         say:
           - pt: "Quase! Isso é estou com frio. Pra perguntar, falta o ponto de interrogação falado, no fim."
     hints:
-      - pt: "Frio é, e o か no fim."
+      - pt: "Ao pé da letra: frio é. E o か no fim."
     feedback:
       echo: true
       affirm:
