@@ -76,10 +76,21 @@ blocks:
       - {id: de-place, summary: "で: onde a ação acontece; com o que se faz"}
       - {id: ni-he-direction, summary: "に/へ: para onde se vai; に para o momento"}
       - {id: kosoado, summary: "こ/そ/あ/ど como um sistema: これ, ここ, この... (perto de mim, de você, longe, qual)"}
+    # Parados no fim do b01 (revisão b01-2026-12-05.md, C5): o b02 retoma nas lições 11–13.
+    revisits: [itta-said, itta-went, to-quote, no-future, dokoka, byuffe, to-with, to-and, san, samui,
+               tomodachi, ramen, kareshi, ii-refusal, ka-informal-nuance, plural-context, quote-register,
+               formality-spectrum, answer-ga, ga-but, oishii, mizu, daijoubu, o-fronting]
     from_pt:
       - "ajuda: o português também nega com uma palavra só e muda o fim do verbo para o passado"
       - "atrapalha: 'estar' e 'ter' viram ある/いる, que dependem de ser vivo ou não"
       - "atrapalha: 'em' vira に ou で conforme é existir ou fazer"
+      - "gancho: o passado retoma いった, no-future e a citação (たべた と いった); no formal, 'disse' e 'foi' se separam: いいました / いきました (hipótese a conferir)"
+      - "gancho: だ informal destrava o que o b01 evitou de propósito (ともだちだ と いった, ビュッフェだよ) e retoma ka-informal-nuance e answer-ga (だれ？ — かれだよ)"
+      - "gancho: a negação retoma ga-but (のみますが、たべません) e ii-refusal (いいです contra いりません)"
+      - "gancho: a conjugação de adjetivos retoma samui, oishii e tsumetai (さむくない, おいしかった)"
+      - "gancho: a lição de に/へ abre com どこか いった → どこかに いった ('a partícula que a fala de amigos deixa cair') e retoma to-with (ともだちと どこかに いった); a de いる liga どこですか a どこに いますか"
+      - "gancho: kosoado parte do この da 09 e apresenta これ (talvez o natural em várias cenas da 09); ビル e みず rendem frase com ある e ない"
+      - "o open da 11 retoma algo de duas ou três lições atrás, não o fim da 10; おいしい, みず, だいじょうぶ e o objeto na frente (o-fronting) estreiam na 10 e precisam voltar nas 11–12"
     peak: "Ontem não tinha ninguém naquele restaurante; a comida estava boa, mas fria."
 
   - id: b03

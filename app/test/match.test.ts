@@ -25,6 +25,15 @@ describe("normalização", () => {
     expect(expandForms("[いい|わるい]です").sort()).toEqual(["いいです", "わるいです"]);
     expect(canonical("みず(を) [ください|おねがいします]")).toBe("みずをください");
   });
+  it("は e わ são a mesma coisa (partícula e こんにちは)", () => {
+    expect(normalize("かれは")).toBe(normalize("かれわ"));
+    expect(normalize("こんにちは")).toBe(normalize("こんにちわ"));
+    const s = { expect: ["かれ は ビール (を) のみます"] } as ElicitStep;
+    expect(matchAttempt(tr("かれわびいるのみます"), s).verdict).toBe("correct");
+    expect(matchAttempt(tr("かれわ びーる お のみます"), s).verdict).toBe("correct");
+    // a partícula continua sendo estrutura: trocar は por が não passa
+    expect(matchAttempt(tr("かれがびいるのみます"), s).verdict).toBe("unknown");
+  });
   it("separa estrutura do fim da palavra", () => {
     expect(tokens("わるいですか")).toEqual(["わるい", "です", "か"]);
     expect(tokens("マリオさんです")).toEqual(["まりお", "さん", "です"]);

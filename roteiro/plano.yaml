@@ -70,7 +70,7 @@ lessons:
     title: "Objeto antes do verbo, を opcional, は para esclarecer"
     source: "faixa 6, primeira metade"
     introduces: [ramen, object-order, o-particle, formality-spectrum, biiru, loanword-epenthesis, kare, wa-clarify]
-    reviews: [masu-form, u-form, taberu, nomu, no-future, plural-context, long-vowel, r-tap, informal, ka, tomodachi, san, quote-register, particles]
+    reviews: [masu-form, u-form, taberu, nomu, no-future, plural-context, long-vowel, r-tap, informal, ka, tomodachi, san, quote-register, particles, doko, dokoka]
     foreshadows: [ga-emphasis]
     peak: {pt: "Seu amigo bebe cerveja? (formal, nomeando o amigo para esclarecer)", ja: "ともだちは ビールを のみますか"}
     from_pt:
@@ -82,7 +82,7 @@ lessons:
     title: "が: quando quem faz a ação importa"
     source: "faixa 6, segunda metade, e início da 7"
     introduces: [ga-emphasis, kareshi, sandoicchi, ga-informal-kept, dare-ga, answer-ga]
-    reviews: [wa-clarify, kare, san, o-particle, object-order, formality-spectrum, ramen, nani, biiru, loanword-epenthesis, yo, informal, dokoka]
+    reviews: [wa-clarify, kare, san, o-particle, object-order, formality-spectrum, ramen, nani, biiru, loanword-epenthesis, yo, informal, dokoka, byuffe]
     foreshadows: [ga-but, word-order-fronting]
     peak: {pt: "Quem é que come sanduíche? (informal)", ja: "だれが サンドイッチ たべる"}
     from_pt:
@@ -119,7 +119,7 @@ lessons:
     title: "おいしい não é いい; a frase longa"
     source: "faixa 8, segunda metade"
     introduces: [oishii, mizu, daijoubu, o-fronting]
-    reviews: [ii, mazui, adj-before-noun, kono, biru, konnichiwa, dare-ga, o-particle, word-order-fronting, think-in-parts, masu-form, u-form, remonedo, sandoicchi, nomimono, mono-derivation, implied-want]
+    reviews: [ii, mazui, warui, adj-before-noun, kono, biru, konnichiwa, dare-ga, o-particle, word-order-fronting, think-in-parts, masu-form, u-form, remonedo, sandoicchi, nomimono, mono-derivation, implied-want, nanika]
     foreshadows: []
     peak: {pt: "Esta limonada gostosa, quem vai beber? (informal, a limonada em destaque)", ja: "この おいしい レモネードを だれが のむ"}
     from_pt:

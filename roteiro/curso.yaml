@@ -25,6 +25,34 @@ terms:                           # nomes fixos que o curso usa (reenquadramentos
   - id: comes-after
     pt: "partícula é uma preposição que vem depois"
     for: "と, を, は, が"
+  # nomes fixos criados no bloco b01 (lições 02–10); usar sempre com estas palavras
+  - id: formality-ladder
+    pt: "escada / degrau mais caprichado"
+    for: "níveis de formalidade: ラーメンを たべますか > ラーメン たべますか > ラーメン たべる？"
+  - id: beat
+    pt: "batida"
+    for: "duração de vogal e do っ ('dura duas batidas', 'uma batida de silêncio')"
+  - id: pause
+    pt: "pausa"
+    for: "só o っ (nunca a quebra de voz entre frases)"
+  - id: breath
+    pt: "respiro"
+    for: "a quebra de voz depois do が de 'mas' ou do と em destaque (a vírgula)"
+  - id: u-sound
+    pt: "som de u"
+    for: "o fim da forma informal do verbo no presente (たべる, のむ)"
+  - id: non-answer
+    pt: "a resposta que não responde"
+    for: "だれか, どこか, なにか"
+  - id: points
+    pt: "aponta: é esse, e não outro"
+    for: "が de ênfase (pessoa ou coisa)"
+  - id: cold-to-touch
+    pt: "frio ao toque"
+    for: "つめたい (contra さむい, frio do tempo)"
+  - id: bad-quality-taste
+    pt: "ruim de qualidade / ruim de gosto"
+    for: "わるい / まずい"
 
 names: [アナ, マリオ, リー, たなか]   # nomes próprios das lições (não são vocabulário)
 
@@ -126,7 +154,7 @@ concepts:
   - id: yo
     kind: grammar
     forms: [よ]
-    summary: "よ no fim dá ênfase, aviso, surpresa ou contradição; vale no formal e no informal"
+    summary: "よ no fim dá ênfase, aviso, surpresa ou contradição; quando o です sai, o よ fica (com nome, no informal, entra だ: b02)"
     requires: [desu]
     imports: ["o português faz isso com a voz ou com 'viu', 'ué', 'olha'"]
     pitfalls: ["achar que よ é pergunta porque vem no fim, como か"]
@@ -178,9 +206,9 @@ concepts:
     status: hypothesis
   - id: quote-register
     kind: grammar
-    summary: "a citação mantém o registro de quem falou: さむいです と いった numa conversa informal"
+    summary: "repetindo as palavras de quem falou, a citação mantém o registro dele (さむいです と いった numa conversa informal); contando com as próprias palavras, a forma informal também serve"
     requires: [to-quote, informal]
-    pitfalls: ["tirar o です da citação porque a conversa é informal"]
+    pitfalls: ["achar que a conversa informal obriga a tirar o です de uma citação literal"]
     status: hypothesis
   - id: tomodachi
     kind: vocab
@@ -214,6 +242,7 @@ concepts:
     forms: [と]
     summary: "と entre dois nomes: e (ともだちと たべもの)"
     requires: [to-with]
+    pitfalls: ["usar と para ligar verbos ou frases, como o 'e' do português"]
     status: hypothesis
   - id: itta-went
     kind: vocab
@@ -255,7 +284,7 @@ concepts:
   - id: nani
     kind: vocab
     forms: [なに, なん]
-    summary: "なに: o quê"
+    summary: "なに: o quê; antes de です vira なん (なんですか)"
     requires: []
     status: hypothesis
   - id: nanika
@@ -269,7 +298,7 @@ concepts:
   - id: masu-form
     kind: grammar
     forms: [ます]
-    summary: "todo verbo tem uma forma formal terminada em ます (o u quase some)"
+    summary: "no presente, todo verbo tem uma forma formal terminada em ます (o u quase some)"
     requires: [verb-final]
     status: hypothesis
   - id: taberu
@@ -279,7 +308,7 @@ concepts:
     status: hypothesis
   - id: u-form
     kind: grammar
-    summary: "a forma informal do verbo termina em -u: たべる, のむ"
+    summary: "no presente, a forma informal (de dicionário) do verbo termina em -u: たべる, のむ; o passado informal (いった) tem outro fim"
     requires: [masu-form, informal]
     pitfalls: ["usar ます com か numa conversa informal"]
     status: hypothesis
@@ -358,8 +387,8 @@ concepts:
     status: hypothesis
   - id: wa-clarify
     kind: grammar
-    forms: [は]
-    summary: "は marca quem faz a ação quando só se quer esclarecer; no informal costuma cair"
+    forms: [は, わ]   # わ: como o tutor menciona は na fala (o TTS leria は sozinho como "ha")
+    summary: "は nomeia de quem ou do que se fala, só para esclarecer (かれは, ビールは); no informal costuma cair"
     requires: [particles, kare]
     pitfalls: ["incluir かれは sem necessidade: repetir o óbvio soa estranho em japonês"]
     status: hypothesis
@@ -368,10 +397,10 @@ concepts:
   - id: ga-emphasis
     kind: grammar
     forms: [が]
-    summary: "が marca quem faz a ação quando isso importa: ênfase, contraste, surpresa (reenquadramento: は + よ)"
+    summary: "が marca quem faz a ação quando ele é o ponto da frase: esse, e não outro (reenquadramento: は + よ); a partir da 09, também uma coisa: この ビールが つめたいです"
     requires: [wa-clarify, yo]
     imports: ["o português faz isso com 'é que' e 'foi ele que'"]
-    pitfalls: ["usar は quando há ênfase ou contraste"]
+    pitfalls: ["usar は quando a pessoa é a informação nova ou a resposta"]
     status: hypothesis
   - id: kareshi
     kind: vocab
@@ -397,7 +426,7 @@ concepts:
     status: hypothesis
   - id: answer-ga
     kind: grammar
-    summary: "a resposta direta a uma pergunta leva が: かれが のむ"
+    summary: "a resposta a uma pergunta com だれが leva が na pessoa respondida: かれが のむ"
     requires: [dare-ga]
     status: hypothesis
 
@@ -405,7 +434,7 @@ concepts:
   - id: ga-but
     kind: grammar
     forms: [が]
-    summary: "が entre duas frases: mas (reenquadramento: o mesmo contraste do が de ênfase)"
+    summary: "が no fim da primeira frase, depois de です/ます: mas; outro trabalho da mesma palavra が (a ligação histórica com o が de ênfase é hipótese: não usar como explicação)"
     requires: [ga-emphasis]
     imports: ["'mas' fica no mesmo lugar do português: entre as frases"]
     status: hypothesis
@@ -421,9 +450,10 @@ concepts:
     status: hypothesis
   - id: word-order-fronting
     kind: grammar
-    summary: "as partículas deixam a ordem flexível: o que vai para a frente ganha destaque"
+    summary: "as partículas deixam a ordem flexível; puxar algo para a frente o destaca (reenquadramento; o verbo fica no fim)"
     requires: [particles]
     imports: ["o português também puxa para a frente o que quer destacar"]
+    pitfalls: ["achar que o verbo também pode sair do fim"]
     status: hypothesis
   - id: think-in-parts
     kind: method
@@ -434,9 +464,10 @@ concepts:
   # ---------- Lição 09
   - id: konnichiwa
     kind: culture
-    forms: [こんにちは]
-    summary: "こんにちは: 'este dia' (今日) + は; こんばんは: 'esta noite' (今晩) + は; não é 'bom dia'. O こん é 今 ('este, atual'), não uma forma curta de この"
+    forms: [こんにちは, こんばんは]
+    summary: "こんにちは: 'o dia de hoje' (今日) + は; こんばんは: 'a noite de hoje' (今晩) + は; começo de uma frase maior cujo resto caiu; não é 'bom dia'. O こん é 今 ('agora, atual'), não uma forma curta de この"
     requires: [wa-clarify]
+    pitfalls: ["traduzir como 'bom dia'/'boa noite' e usar こんばんは para se despedir"]
     status: hypothesis
   - id: kono
     kind: vocab
@@ -447,6 +478,7 @@ concepts:
     status: hypothesis
   - id: biru
     kind: vocab
+    forms: [ビル]
     summary: "ビル: prédio; só a duração do i separa de ビール (cerveja)"
     requires: [biiru]
     status: hypothesis
@@ -454,6 +486,7 @@ concepts:
   # ---------- Lição 10
   - id: oishii
     kind: vocab
+    forms: [おいしい]
     summary: "おいしい: gostoso; いい com comida é 'bom' de qualidade ou saúde"
     requires: [ii]
     pitfalls: ["o português diz 'é bom' para comida gostosa"]
@@ -474,6 +507,8 @@ concepts:
     kind: grammar
     summary: "objeto na frente para destaque, com を de volta: このおいしいレモネードを だれが のむ"
     requires: [o-particle, word-order-fronting]
+    imports: ["o português também diz 'esta comida, quem vai comer?'"]
+    pitfalls: ["deixar a を antes da palavra, como preposição", "trocar as partículas de dono: レモネードが だれを"]
     status: hypothesis
 
 vocab:
@@ -490,6 +525,7 @@ vocab:
   - {id: doko, ja: "どこ", romaji: doko, pt: "onde"}
   - {id: nani, ja: "なに", romaji: nani, pt: "o quê"}
   - {id: taberu, ja: "たべます / たべる", romaji: tabemasu / taberu, pt: "comer", serves: [masu-form, u-form]}
+  - {id: mono, ja: "もの", romaji: mono, pt: "coisa", concept: tabemono, connections: ["fim de たべもの e のみもの"], status: hypothesis}
   - {id: nomimono, ja: "のみもの", romaji: nomimono, pt: "bebida", serves: [mono-derivation]}
   - {id: nomu, ja: "のみます / のむ", romaji: nomimasu / nomu, pt: "beber", serves: [masu-form, u-form]}
   - {id: ramen, ja: "ラーメン", romaji: raamen, pt: "lámen", serves: [r-tap, long-vowel]}

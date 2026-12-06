@@ -1,0 +1,714 @@
+# Lição 08 — が como "mas"; mudar a ordem para dar ênfase.
+# Base: faixa 7 da aula-teste de japonês (つめたいです sem nomear a cerveja, が como "but", レモネード, さけ,
+# "split up the ideas", かれと だれが ビールを のみますか), refeita para quem fala português.
+# Hipóteses (tudo sem revisão nativa):
+# - が "mas" apresentado como outro trabalho da mesma forma が (palavra igual, trabalho diferente; a posição
+#   diz qual). Não se afirma que vem do contraste do が de ênfase: a ligação histórica é hipótese.
+# - が "mas" só no formal (depois de です/ます). No informal o comum seria けど, que o curso ainda não ensinou;
+#   a aula-teste usa つめたいが no informal, que parece escrito/rígido. Evitado de propósito.
+# - Frases com dois assuntos nomeados (かれは さけ… が ともだちは ビール…) usam は, como "nomear pra deixar
+#   claro quem bebe o quê"; が nesses lugares fica em accept_with_note.
+# - ビールは つめたいです × ビールが つめたいです ao comentar uma cerveja que acabou de chegar (s04): talvez
+#   o natural seja が (descrição do que se vê) ou この ビール; aqui は, pela moldura de esclarecer.
+# - かれと だれが ビールを のみますか: "com ele" na frente ganha destaque; pode ser lido também como
+#   "ele e quem bebem cerveja?" (と de "e"). Ordem natural: だれが かれと ビールを のみますか.
+# - さけ: saquê e, pelo contexto, bebida alcoólica em geral; a palavra portuguesa saquê vem dela.
+# Nas falas do tutor, は aparece escrito わ, como na 06 e na 07; nos expect e nas falas nativas, は.
+# v2 (2026-12-05): correções da revisão roteiro/revisoes/08-2026-12-05.md: C1, C2, C3, C4, S1, S2, S3, S4, S5.
+#   Hipóteses novas: o respiro vem depois do が de mas (s05) e depois do と em destaque (s19, com vírgula na fala nativa).
+# v3 (2026-12-05): correções da revisão roteiro/revisoes/08-2026-12-05-r2.md: C1, S1, S2, S3, S4 (só o fecho da s24).
+#   "Respiro" no lugar de "pausa", que no curso é o nome do っ.
+# v4 (2026-12-05): correções da revisão do bloco b01-2026-12-05.md: C2, S6.
+lesson: "08"
+version: 4
+title: "が como 'mas'; mudar a ordem para dar ênfase"
+requires: []
+introduces: [ga-but, remonedo, sake, word-order-fronting, think-in-parts]
+reviews: [ga-emphasis, ga-informal-kept, wa-clarify, dare-ga, answer-ga, to-with, to-and, kare, kareshi, tsumetai, biiru, nomu, masu-form, omit-subject, samui, mazui, implied-want, o-particle, object-order]
+foreshadows: [konnichiwa]
+
+steps:
+  - id: s01
+    type: elicit
+    mode: recall
+    purpose: [weave]
+    load: 3
+    concepts: {uses: [dare-ga, ga-informal-kept, biiru, nomu, u-form, informal, object-order]}
+    register: informal
+    focus: [dare-ga]
+    context: "Bora esquentar: um churrasco com a turma. Você vai passar no mercado e precisa saber quanta cerveja levar."
+    prompt:
+      - pt: "Pergunta pra turma, no informal: quem é que bebe cerveja?"
+    literal: "quem が cerveja bebe?"
+    expect: ["だれ が ビール のむ？"]
+    accept_with_note:
+      - form: "だれ が ビール を のむ？"
+        note: "Certo, um degrau mais caprichado. Entre amigos, a を costuma cair."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: quem, com a partícula que não cai."
+        expect: ["だれ が"]
+      - prompt:
+          - pt: "Agora a cerveja, e o beber informal."
+        expect: ["だれ が ビール のむ"]
+    known_errors:
+      - heard: ["だれ は ビール のむ？", "だれはビールのむ"]
+        diagnosis: "palavra interrogativa com は"
+        respond: hint
+        say:
+          - pt: "O quem é justamente o que você quer saber. Ele não vai com わ."
+      - heard: ["だれ ビール のむ？", "だれビールのむ"]
+        diagnosis: "tirou が do quem no informal"
+        respond: hint
+        say:
+          - pt: "No informal, muita coisa cai. Mas a partícula do quem fica, logo depois do だれ."
+      - heard: ["だれ が ビール (を) のみますか"]
+        diagnosis: "usou a forma formal com a turma"
+        respond: hint
+        say:
+          - pt: "Assim sai educado demais pra turma do churrasco. Tira o ます e o か."
+    hints:
+      - pt: "Quem, a partícula が, cerveja, e o beber sem forma."
+      - pt: "だれ が, depois ビール, depois のむ."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Lembrou. Agora é contar quantos levantam a mão."
+        - pt: "Certinho. Informal, e o quem segurando a が."
+
+  - id: s02
+    type: explain
+    info: support
+    purpose: [weave, import]
+    load: 2
+    concepts: {uses: [tsumetai, omit-subject]}
+    say:
+      - pt: "Agora uma palavra que andava sumida. Lembra de つめたい? Frio ao toque, como uma lata que acabou de sair da geladeira. Ouça."
+      - pause: 0.4
+      - ja: "つめたい"
+      - pause: 0.4
+      - pt: "E se todo mundo já sabe do que você tá falando, não precisa nomear. O português faz igual: você pega a lata e diz só, tá gelada."
+      - pt: "E quando precisa nomear, a わ faz com coisa o mesmo que fazia com gente: diz do que você tá falando."
+
+  - id: s03
+    type: elicit
+    mode: build
+    purpose: [weave, import]
+    load: 2
+    concepts: {uses: [tsumetai, omit-subject, desu]}
+    register: formal
+    focus: [tsumetai]
+    context: "Um colega de trabalho tira uma lata de cerveja da geladeira e te passa. Vocês dois tão olhando pra ela."
+    prompt:
+      - pt: "Comenta com ele, no formal: tá gelada."
+    literal: "fria ao toque é"
+    expect: ["つめたいです"]
+    accept_with_note:
+      - form: "ビール は つめたいです"
+        note: "Dá pra entender. Mas a cerveja tá ali, na sua mão: nomear de novo soa estranho em japonês."
+    known_errors:
+      - heard: ["さむいです"]
+        diagnosis: "usou o frio do tempo, não o frio ao toque"
+        respond: hint
+        say:
+          - pt: "Esse é o frio do tempo, de dia de inverno. A lata é fria ao toque."
+    hints:
+      - pt: "O frio de lata de geladeira, e o です."
+      - pt: "つめたい, e depois です."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Pronto, e sem nomear a cerveja. Ela tá bem ali."
+        - pt: "Exato. O contexto já diz do que é."
+
+  - id: s04
+    type: elicit
+    mode: build
+    purpose: [weave, mask-repetition]
+    load: 3
+    concepts: {uses: [tsumetai, wa-clarify, biiru, desu, particles]}
+    register: formal
+    focus: [wa-clarify]
+    context: "Num jantar com um cliente. Vocês falavam da comida, e o garçom acabou de deixar as cervejas na mesa. Você quer comentar."
+    prompt:
+      - pt: "Diz pro cliente, no formal, nomeando a cerveja pra deixar claro: a cerveja está gelada."
+    literal: "cerveja わ fria ao toque é"
+    expect: ["ビール は つめたいです"]
+    accept_with_note:
+      - form: "ビール が つめたいです"
+        note: "Dá pra dizer. Com が soa mais como é a cerveja que tá gelada. Aqui você só queria dizer do que tá falando."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: a cerveja, com a partícula de esclarecer."
+        expect: ["ビール は"]
+      - prompt:
+          - pt: "Agora: está gelada, no formal."
+        expect: ["ビール は つめたいです"]
+    known_errors:
+      - heard: ["つめたいです"]
+        diagnosis: "não nomeou a cerveja; a conversa era sobre a comida"
+        respond: hint
+        say:
+          - pt: "Vocês tavam falando da comida. Assim o cliente vai achar que é a comida que tá fria."
+      - heard: ["は ビール つめたいです"]
+        diagnosis: "pôs a partícula antes da palavra, como preposição"
+        respond: hint
+        say:
+          - pt: "A partícula foi pra frente, como uma preposição nossa. Ela vem depois da cerveja."
+    hints:
+      - pt: "A cerveja, a partícula わ, e o gelada no formal."
+      - pt: "ビール は, depois つめたいです."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Agora o cliente sabe que é da cerveja que você tá falando."
+        - pt: "Certo. Nomeou, só pra esclarecer."
+
+  - id: s05
+    type: explain
+    info: key
+    purpose: [introduce, import, preventive-correction]
+    load: 2
+    concepts: {new: [ga-but], uses: [ga-emphasis, samui, desu, biiru, nomu, masu-form, o-particle]}
+    say:
+      - pt: "Agora uma peça que você já conhece, com um trabalho novo."
+      - pt: "Até aqui, a が vinha grudada numa palavra, apontando: é esse que. Só que ela também aparece no fim de uma frase, depois do です ou do ます. Ali, ela quer dizer mas."
+      - pt: "E fica entre as duas frases, como o nosso mas. Ouça. Está frio, mas eu bebo cerveja."
+      - pause: 0.4
+      - ja: "さむいですが、ビールを のみます"
+      - pause: 0.4
+      - pt: "Só que o nosso mas puxa a segunda frase. A が gruda no fim da primeira, e a voz respira depois dela."
+      - pt: "Mesma palavra, outro trabalho. Pra saber qual, olha onde ela tá."
+      - pt: "E esse mas com が é do formal. Entre amigos o japonês usa outro, que chega mais pra frente."
+
+  - id: s06
+    type: model
+    purpose: [introduce]
+    load: 2
+    concepts: {uses: [ga-but, samui, biiru, nomu]}
+    say:
+      - pt: "Repete comigo."
+      - ja: "さむいですが、ビールを のみます"
+    expect: ["さむいです が ビール を のみます"]
+
+  - id: s07
+    type: elicit
+    mode: build
+    purpose: [introduce, friction]
+    load: 3
+    concepts: {uses: [ga-but, mazui, taberu, masu-form, desu, omit-subject]}
+    register: formal
+    focus: [ga-but]
+    context: "Almoço de trabalho num bufê. A comida tá horrível, mas você não quer fazer desfeita. Um colega cochicha, querendo saber se você vai comer."
+    prompt:
+      - pt: "Responde pra ele, no formal: é ruim, mas eu como."
+    literal: "ruim de sabor é, が, como"
+    expect: ["まずいです が たべます"]
+    accept_with_note:
+      - form: "たべもの は まずいです が たべます"
+        note: "Certo. Só que vocês já tavam falando da comida, nem precisava nomear."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro só a primeira frase: é ruim de sabor, no formal."
+        expect: ["まずいです"]
+      - prompt:
+          - pt: "Agora o mas, e o comer formal."
+        expect: ["まずいです が たべます"]
+    known_errors:
+      - heard: ["まずいです たべます", "まずいですたべます"]
+        diagnosis: "juntou as duas frases sem o mas"
+        respond: hint
+        say:
+          - pt: "As duas frases tão aí, mas sem nada ligando. Falta o mas entre elas."
+      - heard: ["たべます が まずいです", "たべますがまずいです"]
+        diagnosis: "trocou a ordem das frases: virou 'como, mas é ruim'"
+        respond: hint
+        say:
+          - pt: "Assim virou como, mas é ruim. Começa pelo ruim, e o mas vem logo depois dele."
+      - heard: ["わるいです が たべます", "わるいですがたべます"]
+        diagnosis: "usou o ruim de qualidade, não o ruim de sabor"
+        respond: hint
+        say:
+          - pt: "Esse é o ruim de qualidade, de caráter. Pra comida sem gosto bom, tem outra palavra."
+    hints:
+      - pt: "Ruim de sabor com です, a が de mas, e o comer formal."
+      - pt: "まずいです, depois が, depois たべます."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Educação acima de tudo. E o mas no mesmo lugar do português."
+        - pt: "Certo. A が no fim da primeira frase, ligando com a segunda."
+
+  - id: s08
+    type: explain
+    info: key
+    purpose: [introduce, import]
+    load: 2
+    concepts: {new: [remonedo], uses: [r-tap, loanword-epenthesis, warui]}
+    say:
+      - pt: "Agora uma bebida nova, que o japonês pegou do inglês. Limonada. Ouça."
+      - pause: 0.4
+      - ja: "レモネード"
+        slow: true
+      - pause: 0.4
+      - pt: "O japonês não tem o l. No lugar dele entra o r de caro, o mesmo de わるい. E tem uma vogal comprida perto do fim, como em ビール."
+
+  - id: s09
+    type: model
+    purpose: [introduce]
+    load: 1
+    concepts: {uses: [remonedo]}
+    say:
+      - pt: "Repete."
+      - ja: "レモネード"
+    expect: ["レモネード"]
+
+  - id: s10
+    type: elicit
+    mode: build
+    purpose: [introduce, weave]
+    load: 4
+    concepts: {uses: [ga-but, remonedo, tsumetai, wa-clarify, biiru, nomu, masu-form, o-particle, object-order, omit-subject]}
+    register: formal
+    focus: [ga-but]
+    context: "Num bar, com colegas de trabalho. O garçom avisa que a cerveja chegou bem gelada. Um colega estranha o seu copo de limonada, e você explica."
+    prompt:
+      - pt: "Diz pra ele, no formal, nomeando a cerveja pra deixar claro de que bebida você fala: a cerveja está gelada, mas eu bebo limonada."
+    literal: "cerveja わ fria é, が, limonada を bebo"
+    expect: ["ビール は つめたいです が レモネード (を) のみます"]
+    accept_with_note:
+      - form: "つめたいです が レモネード (を) のみます"
+        note: "Certo, o garçom já tinha falado dela. Mas com a limonada na outra metade, nomear a cerveja deixa claro de que bebida é o gelado."
+      - form: "ビール が つめたいです が レモネード (を) のみます"
+        note: "Dá pra entender. Mas aqui a cerveja só tá sendo nomeada, pra esclarecer: わ. A が fica pro mas."
+    scaffold:
+      - prompt:
+          - pt: "Vai por partes. Primeiro: a cerveja, nomeada, e está gelada."
+        expect: ["ビール は つめたいです"]
+      - prompt:
+          - pt: "Agora o mas."
+        expect: ["ビール は つめたいです が"]
+      - prompt:
+          - pt: "E a limonada, com o beber formal."
+        expect: ["ビール は つめたいです が レモネード (を) のみます"]
+    known_errors:
+      - heard: ["ビール は つめたいです レモネード (を) のみます"]
+        diagnosis: "juntou as duas frases sem o mas"
+        respond: hint
+        say:
+          - pt: "As duas ideias tão certas, só falta a ponte entre elas. Depois do です, o mas."
+      - heard: ["ビール は つめたいです が のみます レモネード"]
+        diagnosis: "ordem do português na segunda frase: o verbo antes da limonada"
+        respond: hint
+        say:
+          - pt: "Na segunda frase, a limonada vem antes do beber. O verbo espera o fim."
+      - heard: ["ビール は さむいです が レモネード (を) のみます"]
+        diagnosis: "usou o frio do tempo para a cerveja"
+        respond: hint
+        say:
+          - pt: "Esse é o frio do tempo. Cerveja é fria ao toque."
+    hints:
+      - pt: "Cerveja com わ, gelada com です, a が de mas, limonada, e o beber formal."
+      - pt: "ビール は つめたいです, depois が, depois レモネード を のみます."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Explicado, e sem ofender a cerveja."
+        - pt: "Duas frases, e a が bem no meio, onde fica o nosso mas."
+
+  - id: s11
+    type: explain
+    info: support
+    purpose: [reset-load, import]
+    load: 1
+    concepts: {uses: [omit-subject, ga-but]}
+    say:
+      - pt: "Pode largar essa frase. Só uma coisa pra reparar."
+      - pause: 0.4
+      - pt: "Na segunda parte, ninguém disse eu. Nem precisava: cerveja não bebe limonada. O português também diz só, mas bebo limonada."
+
+  - id: s12
+    type: elicit
+    mode: build
+    purpose: [weave, mask-repetition]
+    load: 2
+    concepts: {uses: [to-and, biiru, remonedo, informal]}
+    register: informal
+    context: "Você e um amigo chegam na casa de uma amiga. Você quer cerveja, e ele, que vai dirigir, quer limonada. Ela pergunta."
+    prompt:
+      - ja: "なに のむ？"
+      - pt: "Responde pra ela, no informal, só com as bebidas: cerveja e limonada."
+    literal: "cerveja と limonada"
+    expect: ["ビール と レモネード"]
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: cerveja, e a partícula de e."
+        expect: ["ビール と"]
+      - prompt:
+          - pt: "Agora a limonada."
+        expect: ["ビール と レモネード"]
+    accept_with_note:
+      - form: "ビール と レモネード (を) のむ"
+        note: "Certo. Mas só as bebidas já respondiam."
+      - form: "レモネード と ビール"
+        note: "Certo, a ordem aqui não muda nada."
+    hints:
+      - pt: "Cerveja, o と de e, e limonada."
+      - pt: "ビール, depois と, depois レモネード."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Pedido feito. Bem simples, e a dona da casa já sabe o que servir."
+        - pt: "Perfeito. Cerveja と limonada: aqui o と faz o papel do e."
+
+  - id: s13
+    type: explain
+    info: key
+    purpose: [introduce, import]
+    load: 2
+    concepts: {new: [sake], uses: [nomu]}
+    say:
+      - pt: "Mais uma bebida. Ouça."
+      - pause: 0.4
+      - ja: "さけ"
+        slow: true
+      - pause: 0.4
+      - pt: "É o saquê, a bebida de arroz. A nossa palavra saquê vem justamente daí."
+      - pt: "E, dependendo da conversa, さけ é qualquer bebida alcoólica. Lembra que o のむ sozinho já podia sugerir álcool? Aqui também, quem decide é a situação."
+
+  - id: s14
+    type: model
+    purpose: [introduce]
+    load: 1
+    concepts: {uses: [sake]}
+    say:
+      - pt: "Repete comigo."
+      - ja: "さけ"
+    expect: ["さけ"]
+
+  - id: s15
+    type: elicit
+    mode: build
+    purpose: [introduce, weave]
+    load: 2
+    concepts: {uses: [sake, nomu, u-form, informal, implied-want, omit-subject]}
+    register: informal
+    context: "Um amigo veio jantar na sua casa, e você acabou de abrir uma garrafa de saquê."
+    prompt:
+      - pt: "Oferece pra ele, no informal: bebe saquê?"
+    literal: "saquê bebe?"
+    expect: ["さけ のむ？"]
+    accept_with_note:
+      - form: "さけ を のむ？"
+        note: "Certo. Entre amigos, a を costuma cair."
+    known_errors:
+      - heard: ["さけ (を) のみますか"]
+        diagnosis: "usou a forma formal com o amigo em casa"
+        respond: hint
+        say:
+          - pt: "Educado demais pra um amigo na sua cozinha. Sem ます, sem か."
+    hints:
+      - pt: "Saquê, e o beber sem forma."
+      - pt: "さけ, depois のむ."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Convite feito. E nem precisou dizer quer."
+        - pt: "Ao pé da letra, bebe saquê. E já soa como convite."
+
+  - id: s16
+    type: elicit
+    mode: build
+    purpose: [weave, mask-repetition]
+    load: 4
+    concepts: {uses: [ga-but, sake, kare, tomodachi, wa-clarify, biiru, nomu, masu-form, o-particle, object-order, omit-possessive]}
+    register: formal
+    focus: [ga-but]
+    context: "Você levou dois amigos a um jantar na casa de um cliente. O cliente quer saber o que servir. A sua amiga bebe cerveja. O rapaz que veio com ela, saquê."
+    prompt:
+      - pt: "Explica pro cliente, no formal, nomeando cada um pra deixar claro: ele bebe saquê, mas a minha amiga bebe cerveja."
+    literal: "ele わ saquê を bebe, が, amiga わ cerveja を bebe"
+    expect: ["かれ は さけ (を) のみます が ともだち は ビール (を) のみます"]
+    accept_with_note:
+      - form: "かれ が さけ (を) のみます が ともだち は ビール (を) のみます"
+        note: "Dá pra dizer, mas com が soa como é ele que bebe saquê. Aqui você só nomeia cada um: わ."
+    scaffold:
+      - prompt:
+          - pt: "Uma ideia por vez. Primeiro: ele, nomeado, bebe saquê."
+        expect: ["かれ は さけ (を) のみます"]
+      - prompt:
+          - pt: "Agora o mas."
+        expect: ["かれ は さけ (を) のみます が"]
+      - prompt:
+          - pt: "E a amiga, nomeada, bebe cerveja."
+        expect: ["かれ は さけ (を) のみます が ともだち は ビール (を) のみます"]
+    known_errors:
+      - heard: ["かれ は さけ (を) のみます ともだち は ビール (を) のみます"]
+        diagnosis: "juntou as duas frases sem o mas"
+        respond: hint
+        say:
+          - pt: "Cada um com a sua bebida, certinho. Mas faltou o mas entre eles, logo depois do primeiro ます."
+      - heard: ["かれ は さけ (を) のみます が ともだち さん は ビール (を) のみます"]
+        diagnosis: "pôs さん na própria amiga, falando com alguém de fora"
+        respond: hint
+        say:
+          - pt: "A amiga é sua, do seu grupo. Falando com o cliente, ela fica sem さん."
+    hints:
+      - pt: "Ele com わ, saquê, beber formal, a が de mas. Depois a amiga com わ, cerveja, beber formal."
+      - pt: "かれ は さけ を のみます, depois が, depois ともだち は ビール を のみます."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "O cliente já sabe o que comprar."
+        - pt: "Muito bem. Cada um nomeado com わ, e a が fazendo o mas no meio."
+
+  - id: s17
+    type: explain
+    info: key
+    purpose: [cue, reset-load]
+    load: 1
+    concepts: {new: [think-in-parts]}
+    say:
+      - pt: "Pode soltar essa. E agora um conselho de método, pras frases que crescem."
+      - pt: "Quando a frase fica longa, dá vontade de segurar ela inteira na cabeça e soltar de uma vez. Aí as peças saem todas, mas fora do lugar. Vira uma salada."
+      - pause: 0.4
+      - pt: "O jeito é ir devagar. Pensa só no primeiro pedaço, e diz. Depois, só no próximo. Uma ideia por vez. Ninguém tá cronometrando."
+
+  - id: s18
+    type: elicit
+    mode: build
+    purpose: [weave]
+    load: 4
+    concepts: {uses: [think-in-parts, dare-ga, to-with, kare, biiru, nomu, masu-form, object-order, ka]}
+    register: formal
+    focus: [to-with, dare-ga]
+    context: "Você tá organizando o happy hour da firma com um colega de outro setor. O estagiário novo confirmou presença, e vai precisar de companhia."
+    prompt:
+      - pt: "Pergunta pro colega, no formal: quem vai beber cerveja com ele?"
+    literal: "quem が ele と cerveja bebe?"
+    expect: ["だれ が かれ と ビール (を) のみますか"]
+    accept_with_note:
+      - form: "かれ と だれ が ビール (を) のみますか"
+        note: "Certo também. Com o com ele lá na frente, ele ganha destaque. Já já a gente vê isso."
+    scaffold:
+      - prompt:
+          - pt: "Uma ideia por vez. Primeiro: quem, com a partícula."
+        expect: ["だれ が"]
+      - prompt:
+          - pt: "Agora: com ele."
+        expect: ["だれ が かれ と"]
+      - prompt:
+          - pt: "E a cerveja, o beber formal, e o ponto de interrogação falado."
+        expect: ["だれ が かれ と ビール (を) のみますか"]
+    known_errors:
+      - heard: ["だれ が と かれ ビール (を) のみますか"]
+        diagnosis: "pôs と antes de かれ, como a preposição com"
+        respond: hint
+        say:
+          - pt: "O com foi pra frente do ele, como em português. No japonês, a partícula vem depois: ele, e aí o と."
+      - heard: ["だれ は かれ と ビール (を) のみますか"]
+        diagnosis: "palavra interrogativa com は"
+        respond: hint
+        say:
+          - pt: "O quem é o ponto da pergunta. Ele vai com が, não com わ."
+      - heard: ["だれ が ビール (を) のみますか かれ と"]
+        diagnosis: "ordem do português: o com ele no fim"
+        respond: hint
+        say:
+          - pt: "O com ele ficou pra depois do verbo, como no português. Põe ele antes da cerveja."
+    hints:
+      - pt: "Quem com が. Depois ele, com と. Depois cerveja, e o beber formal com か."
+      - pt: "だれ が, depois かれ と, depois ビール を のみますか."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Peça por peça, cada uma no lugar."
+        - pt: "E o com ficou depois do ele, do jeito japonês."
+
+  - id: s19
+    type: explain
+    info: key
+    purpose: [introduce, import]
+    load: 2
+    concepts: {new: [word-order-fronting], uses: [particles, dare-ga, to-with, o-particle, san, ramen, taberu, masu-form]}
+    say:
+      - pt: "Repara: cada peça dessa frase vem com a sua partícula. A が diz quem, o と diz com quem, a を diz o quê."
+      - pt: "Por isso o japonês pode mexer na ordem sem perder o sentido. E o que vai pra frente ganha destaque. O português faz igual: com ele, ninguém bebe."
+      - pt: "Ouça. Com o Tanaka, quem vai comer lámen?"
+      - pause: 0.4
+      - ja: "たなかさんと、だれが ラーメンを たべますか"
+      - pause: 0.4
+      - pt: "O com o Tanaka veio pra frente. O resto ficou na ordem de sempre. E o verbo, esse não sai do fim."
+      - pt: "Repara que ficou um nome, と, outro nome. Isso também podia ser o Tanaka e quem. Quem decide é a situação, e um respiro depois do と ajuda."
+
+  - id: s20
+    type: elicit
+    mode: transform
+    purpose: [introduce, weave]
+    load: 5
+    concepts: {uses: [word-order-fronting, think-in-parts, to-with, dare-ga, kare, biiru, nomu, masu-form, object-order, ka]}
+    register: formal
+    focus: [word-order-fronting, dare-ga]
+    emphasis: "com ele"
+    context: "De volta ao happy hour. O estagiário novo só fala de planilha, e ninguém aguenta. Você quer saber quem vai ter coragem."
+    prompt:
+      - pt: "Pergunta pro colega, no formal, pondo o com ele em destaque: com ele, quem vai beber cerveja?"
+    literal: "ele と quem が cerveja bebe?"
+    expect: ["かれ と だれ が ビール (を) のみますか"]
+    accept_with_note:
+      - form: "だれ が かれ と ビール (を) のみますか"
+        note: "Certo, na ordem de sempre. Pra pôr o com ele em destaque, ele vai pra frente."
+    scaffold:
+      - prompt:
+          - pt: "Vai devagar. Primeiro só o que você quer destacar: com ele."
+        expect: ["かれ と"]
+      - prompt:
+          - pt: "Agora: quem, com a partícula."
+        expect: ["かれ と だれ が"]
+      - prompt:
+          - pt: "E a cerveja, o beber formal, e o ponto de interrogação falado."
+        expect: ["かれ と だれ が ビール (を) のみますか"]
+    known_errors:
+      - heard: ["だれ と かれ が ビール (を) のみますか"]
+        diagnosis: "salad: as partículas trocaram de dono"
+        respond: scaffold
+        say:
+          - pt: "As peças tão todas aí, mas as partículas trocaram de dono. Vamos por partes."
+      - heard: ["かれ と だれ は ビール (を) のみますか"]
+        diagnosis: "palavra interrogativa com は"
+        respond: hint
+        say:
+          - pt: "O com ele foi pra frente direitinho. Mas o quem continua sendo o ponto da pergunta: が."
+      - heard: ["と かれ だれ が ビール (を) のみますか"]
+        diagnosis: "pôs と antes de かれ, como preposição"
+        respond: hint
+        say:
+          - pt: "O com veio antes do ele, como em português. No japonês: ele, e depois o と."
+    hints:
+      - pt: "Começa por ele com と. Depois quem com が, a cerveja, e o beber formal com か."
+      - pt: "かれ と, depois だれ が, depois ビール を のみますか."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Coitado do estagiário. Mas a frase ficou impecável."
+        - pt: "Redondinha. O com ele na frente, e cada partícula com o seu dono."
+
+  - id: s21
+    type: explain
+    info: support
+    purpose: [reset-load, cue]
+    load: 1
+    concepts: {uses: [think-in-parts]}
+    say:
+      - pt: "Agora solta tudo. Não tenta guardar essa frase."
+      - pause: 0.6
+      - pt: "Quanto menos você segura, mais livre a cabeça fica pra próxima. O que importa volta quando for útil."
+
+  - id: s22
+    type: elicit
+    mode: build
+    purpose: [weave, mask-repetition]
+    load: 4
+    concepts: {uses: [word-order-fronting, think-in-parts, kareshi, to-with, dare-ga, ga-informal-kept, sake, nomu, u-form, informal, omit-possessive]}
+    register: informal
+    focus: [word-order-fronting, dare-ga]
+    emphasis: "com o namorado"
+    context: "Sua amiga vai levar o namorado num churrasco da turma. Ele só bebe saquê, e mais ninguém na turma gosta. Você provoca ela."
+    prompt:
+      - pt: "Pergunta pra ela, no informal, com o namorado em destaque: com o seu namorado, quem vai beber saquê?"
+    literal: "namorado と quem が saquê bebe?"
+    expect: ["かれし と だれ が さけ のむ？"]
+    accept_with_note:
+      - form: "かれし と だれ が さけ を のむ？"
+        note: "Certo, um degrau mais caprichado. Entre amigas, a を costuma cair."
+      - form: "だれ が かれし と さけ (を) のむ？"
+        note: "Certo, na ordem de sempre. Pra provocar com o namorado em destaque, ele vai pra frente."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro só o destaque: com o namorado."
+        expect: ["かれし と"]
+      - prompt:
+          - pt: "Agora: quem, com a partícula que não cai."
+        expect: ["かれし と だれ が"]
+      - prompt:
+          - pt: "E o saquê, e o beber informal."
+        expect: ["かれし と だれ が さけ のむ"]
+    known_errors:
+      - heard: ["かれし と だれ さけ のむ？", "かれしとだれさけのむ"]
+        diagnosis: "tirou が do quem no informal"
+        respond: hint
+        say:
+          - pt: "No informal a わ costuma cair, mas a partícula do quem fica. Põe ela depois do だれ."
+      - heard: ["だれ と かれし が さけ のむ？", "だれとかれしがさけのむ"]
+        diagnosis: "salad: as partículas trocaram de dono"
+        respond: scaffold
+        say:
+          - pt: "Tá tudo aí, mas o と e a が trocaram de lugar. Uma peça por vez."
+      - heard: ["かれし と だれ が さけ (を) のみますか"]
+        diagnosis: "usou a forma formal com a amiga"
+        respond: hint
+        say:
+          - pt: "Formal demais pra provocar uma amiga. Deixa o beber sem forma."
+    hints:
+      - pt: "Namorado com と, quem com が, saquê, e o beber sem forma."
+      - pt: "かれし と, depois だれ が, depois さけ のむ."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Provocação entregue, e no lugar certo da frase."
+        - pt: "Muito bom. O destaque na frente, e a が do quem firme no informal."
+
+  - id: s23
+    type: elicit
+    mode: build
+    purpose: [weave]
+    load: 2
+    concepts: {uses: [answer-ga, kare, remonedo, nomu, u-form, informal]}
+    register: informal
+    focus: [answer-ga]
+    context: "No mesmo churrasco, sobrou uma jarra de limonada. O rapaz do seu lado, que vai dirigir, levanta a mão. Sua amiga pergunta."
+    prompt:
+      - ja: "だれが レモネード のむ？"
+      - pt: "Responde pra ela, no informal, apontando o rapaz: ele bebe."
+    literal: "ele が bebe"
+    expect: ["かれ が のむ"]
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: ele, com a partícula da resposta."
+        expect: ["かれ が"]
+      - prompt:
+          - pt: "Agora o beber, sem forma."
+        expect: ["かれ が のむ"]
+    accept_with_note:
+      - form: "かれ"
+        note: "Certo, e bem natural: só ele já responde. Aqui eu pedi a frase, com が e o beber."
+      - form: "かれ が レモネード (を) のむ"
+        note: "Certo. A limonada já tava na pergunta, dá pra deixar de fora."
+    known_errors:
+      - heard: ["かれ は のむ", "かれはのむ"]
+        diagnosis: "respondeu a uma pergunta com だれが usando は"
+        respond: hint
+        say:
+          - pt: "Ela perguntou quem. Ele é a resposta, a informação pedida: vai com が."
+      - heard: ["かれ のむ", "かれのむ"]
+        diagnosis: "tirou が da resposta no informal"
+        respond: hint
+        say:
+          - pt: "A わ costumaria cair. Mas a resposta a um quem segura a が."
+    hints:
+      - pt: "Ele, a partícula が, e o beber sem forma."
+      - pt: "かれ が, depois のむ."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Limonada resolvida, e o motorista feliz."
+        - pt: "Pergunta com quem, resposta com が."
+
+  - id: s24
+    type: cue
+    purpose: [cue, weave]
+    load: 1
+    say:
+      - pt: "Por hoje é isso. A が tem dois trabalhos. Grudada numa palavra, ela aponta: é esse, e não outro. No fim de uma frase, depois do です ou do ます, ela é o mas."
+      - pt: "E as partículas deixam você puxar pra frente o que quer destacar."
+      - pt: "Na próxima, uma saudação que você talvez já conheça: こんにちは. Tem uma わ escondida no fim dela. Até lá."

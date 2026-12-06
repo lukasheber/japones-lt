@@ -1,0 +1,743 @@
+# Lição 07 — が: quando quem faz a ação importa.
+# Base: faixa 6 da aula-teste de japonês (segunda metade, de かれが ビール のみますか a かれし が サンドイッチ)
+# e início da faixa 7 (だれが, resposta com が), refeita para quem fala português.
+# Hipóteses (tudo sem revisão nativa): が apresentado como "é ele que" (foco: esse, e não outro), não como
+# contraste; a lição evita de propósito cenas de contraste ("eu não, ele sim"), em que o japonês costuma usar は.
+# Reenquadramento didático, não descrição padrão: "が é como uma わ com um よ dentro" (s02), vindo da aula-teste.
+# Também hipótese: が fica no informal (かれしが サンドイッチ たべる？); だれ sempre com が, inclusive no informal
+# (s16, s22: だれ sem が é tratado como erro, mas na fala solta talvez caia); resposta direta com が
+# (かれが いった, たなかさんが たべます, かれしが たべる); かれし sozinho entre amigas; o し de かれし como
+# tratamento formal parecido com さん (s05).
+# v2 (2026-11-26): correções da revisão 07-2026-11-26.md: B1, C1, C3, C5, S1, S2, S3, S4, S5, S6.
+# v3 (2026-12-05): correções da revisão 07-2026-11-26-r2.md: C1, C2, S1, S2, S3.
+# Hipótese (s10): かれ para apontar ao garçom alguém presente na mesa (talvez o natural seja こちら).
+# A cena do café (s10) evita a surpresa do "menino de doze anos" da aula-teste: só o foco em quem come.
+# Nas falas do tutor, は aparece escrito わ, como na 06; nos expect e nas falas nativas, は.
+# v4 (2026-12-05): correções da revisão do bloco b01-2026-12-05.md: C3.
+lesson: "07"
+version: 4
+title: "が: quando quem faz a ação importa"
+requires: []
+introduces: [ga-emphasis, kareshi, sandoicchi, ga-informal-kept, dare-ga, answer-ga]
+reviews: [wa-clarify, kare, san, o-particle, object-order, formality-spectrum, ramen, nani, biiru, loanword-epenthesis, yo, informal, dokoka, byuffe, mazui, dare, itta-said, to-quote, implied-want]
+foreshadows: [ga-but, word-order-fronting]
+
+steps:
+  - id: s01
+    type: elicit
+    mode: recall
+    purpose: [weave]
+    load: 3
+    concepts: {uses: [wa-clarify, kare, biiru, nomu, masu-form, o-particle, object-order, particles]}
+    register: formal
+    focus: [wa-clarify]
+    context: "Oi! Pra começar, um jantar de trabalho. Você e uma colega falavam do estagiário novo, a conversa mudou de assunto, e agora você volta a falar dele."
+    prompt:
+      - pt: "Diz pra ela, no formal, nomeando ele pra deixar claro: ele bebe cerveja."
+    literal: "ele わ cerveja bebe"
+    expect: ["かれ は ビール (を) のみます"]
+    accept_with_note:
+      - form: "かれ ビール (を) のみます"
+        note: "Dá pra entender. Mas no formal, quando você nomeia pra esclarecer, a わ costuma ficar depois do ele."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: ele, e a partícula de esclarecer."
+        expect: ["かれ は"]
+      - prompt:
+          - pt: "Agora a cerveja, e o beber formal."
+        expect: ["かれ は ビール (を) のみます"]
+    known_errors:
+      - heard: ["ビール (を) のみます"]
+        diagnosis: "não nomeou a pessoa; o contexto não basta"
+        respond: hint
+        say:
+          - pt: "Assim ela pode achar que é você que bebe. Nomeia ele primeiro."
+      - heard: ["は かれ ビール (を) のみます"]
+        diagnosis: "pôs a partícula antes da palavra, como preposição"
+        respond: hint
+        say:
+          - pt: "A partícula foi pra frente, como uma preposição nossa. Ela vem depois do ele."
+    hints:
+      - pt: "Ele, a partícula わ, cerveja, e o beber formal no fim."
+      - pt: "かれ は, depois ビール, depois のみます."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Lembrou direitinho. Ele nomeado, só pra esclarecer."
+        - pt: "Certo. A わ diz de quem você tá falando."
+
+  - id: s02
+    type: explain
+    info: key
+    purpose: [introduce, import, reframe]
+    load: 3
+    concepts: {new: [ga-emphasis], uses: [wa-clarify, yo, kare, biiru, nomu, masu-form, o-particle]}
+    say:
+      - pt: "Agora muda a cena. Na festa da firma, todo mundo acha que a cerveja da geladeira é do chefe. Mas você sabe que não. É o estagiário. É ele que bebe cerveja."
+      - pt: "Repara nesse é ele que. A gente usa quando a pessoa é o ponto da frase: ela, e não outra. O japonês faz isso trocando a わ por が. Ouça."
+      - pause: 0.4
+      - ja: "かれが ビールを のみます"
+      - pause: 0.4
+      - pt: "Pensa assim: a が é como uma わ com um よ dentro. O よ, o ponto de exclamação falado, dá ênfase à frase. A が põe essa ênfase na pessoa."
+
+  - id: s03
+    type: model
+    purpose: [introduce]
+    load: 1
+    concepts: {uses: [ga-emphasis, kare, biiru, nomu, o-particle]}
+    say:
+      - pt: "Repete comigo."
+      - ja: "かれが ビールを のみます"
+    expect: ["かれ が ビール を のみます"]
+
+  - id: s04
+    type: elicit
+    mode: build
+    purpose: [introduce, friction]
+    load: 3
+    concepts: {uses: [ga-emphasis, kare, ramen, taberu, masu-form, object-order, ka]}
+    register: formal
+    focus: [ga-emphasis]
+    context: "No escritório, alguém sempre come o lámen que fica na copa. Você desconfia do estagiário novo, e comenta com uma colega."
+    prompt:
+      - pt: "Pergunta pra ela, no formal, com a ênfase nele: é ele que come o lámen?"
+    literal: "ele が lámen come?"
+    expect: ["かれ が ラーメン (を) たべますか"]
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: ele, com a partícula da ênfase."
+        expect: ["かれ が"]
+      - prompt:
+          - pt: "Agora o lámen, o comer formal, e o ponto de interrogação falado."
+        expect: ["かれ が ラーメン (を) たべますか"]
+    known_errors:
+      - heard: ["かれ は ラーメン (を) たべますか"]
+        diagnosis: "usou は, de esclarecer, onde a pessoa é o ponto da pergunta"
+        respond: hint
+        say:
+          - pt: "Com わ, você só diz de quem tá falando. Aqui ele é o ponto: é ele que. Troca pela が."
+      - heard: ["ラーメン (を) たべますか"]
+        diagnosis: "não nomeou a pessoa; sem ela não há ênfase"
+        respond: hint
+        say:
+          - pt: "Assim parece que você tá perguntando dela. E a pergunta é justamente sobre ele."
+      - heard: ["かれ が ラーメン (を) たべます"]
+        diagnosis: "pergunta formal sem か"
+        respond: hint
+        say:
+          - pt: "Desse jeito você acusa o estagiário. Pra perguntar, falta o か no fim."
+    hints:
+      - pt: "Ele, a partícula が, lámen, o comer formal e o か."
+      - pt: "かれ が, depois ラーメン, depois たべますか."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso, a desconfiança toda tá na が."
+        - pt: "Muito bem. Não é qualquer um: é ele."
+
+  - id: s05
+    type: explain
+    info: key
+    purpose: [introduce, import]
+    load: 2
+    concepts: {new: [kareshi], uses: [kare, san]}
+    say:
+      - pt: "Uma palavra nova, que sai de かれ. Namorado, em japonês, é assim. Ouça."
+      - pause: 0.4
+      - ja: "かれし"
+        slow: true
+      - pause: 0.4
+      - pt: "É かれ com um pedacinho a mais no fim. Esse pedacinho é um tratamento formal, parecido com o さん, que ainda aparece em jornal. Ao pé da letra, algo como o senhor ele."
+
+  - id: s06
+    type: model
+    purpose: [introduce]
+    load: 1
+    concepts: {uses: [kareshi]}
+    say:
+      - pt: "Repete."
+      - ja: "かれし"
+    expect: ["かれし"]
+
+  - id: s07
+    type: elicit
+    mode: build
+    purpose: [introduce, weave]
+    load: 3
+    concepts: {uses: [kareshi, nani, taberu, u-form, informal, wa-clarify, object-order, omit-possessive]}
+    register: informal
+    focus: [kareshi]
+    context: "Sua melhor amiga vai trazer o namorado pra jantar na sua casa. Vocês tavam falando de outra coisa, e agora você tá montando o cardápio."
+    prompt:
+      - pt: "Pergunta pra ela, no informal, nomeando o namorado: o que seu namorado come?"
+    literal: "namorado o que come?"
+    expect: ["かれし なに たべる？"]
+    accept_with_note:
+      - form: "かれし は なに (を) たべる？"
+        note: "Certo. Só que entre amigas a わ costuma cair, e a を também."
+      - form: "かれし なに を たべる？"
+        note: "Certo, um degrau mais caprichado. Entre amigas, a を costuma cair."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: o namorado. No informal, sem partícula."
+        expect: ["かれし"]
+      - prompt:
+          - pt: "Agora: o quê, e o comer informal."
+        expect: ["かれし なに たべる"]
+    known_errors:
+      - heard: ["かれ なに たべる？", "かれなにたべる"]
+        diagnosis: "disse ele no lugar de namorado"
+        respond: hint
+        say:
+          - pt: "Esse é o ele. Namorado tem um pedacinho a mais no fim."
+      - heard: ["なに たべる？", "なにたべる"]
+        diagnosis: "não nomeou o namorado; a amiga vai achar que a pergunta é pra ela"
+        respond: hint
+        say:
+          - pt: "Ela vai achar que você quer saber o que ela come. Nomeia o namorado primeiro."
+      - heard: ["かれし なに たべますか", "かれし は なに (を) たべますか"]
+        diagnosis: "usou a forma formal com a melhor amiga"
+        respond: hint
+        say:
+          - pt: "Isso é pra colega de trabalho. Com a melhor amiga, sem ます e sem か."
+    hints:
+      - pt: "Namorado, a palavra o quê, e o comer informal. A voz sobe no fim."
+      - pt: "かれし, depois なに, depois たべる."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Pergunta de amiga, bem solta."
+        - pt: "Certinho. E sem o seu, o contexto já diz de quem é o namorado."
+
+  - id: s08
+    type: explain
+    info: key
+    purpose: [introduce, import]
+    load: 2
+    concepts: {new: [sandoicchi], uses: [loanword-epenthesis, biiru, sokuon, itta-went]}
+    say:
+      - pt: "Agora uma comida que o japonês pegou do inglês: sandwich. Lembra da ビール, que ganhou uma vogal no fim? Essa ganhou vogais no meio também. Ouça."
+      - pause: 0.4
+      - ja: "サンドイッチ"
+        slow: true
+      - pause: 0.4
+      - pt: "Onde o inglês junta consoantes, o japonês costuma pôr uma vogal entre elas. É o pineu de novo."
+      - pt: "E repara na batida de silêncio antes do fim, a mesma do いった."
+
+  - id: s09
+    type: model
+    purpose: [introduce]
+    load: 1
+    concepts: {uses: [sandoicchi]}
+    say:
+      - pt: "Repete comigo."
+      - ja: "サンドイッチ"
+    expect: ["サンドイッチ"]
+
+  - id: s10
+    type: elicit
+    mode: build
+    purpose: [weave, import]
+    load: 4
+    concepts: {uses: [ga-emphasis, kare, sandoicchi, taberu, masu-form, object-order, omit-subject]}
+    register: formal
+    focus: [ga-emphasis]
+    context: "Num café, você, sua irmã e o namorado dela pedem um suco e um sanduíche. O garçom põe o sanduíche na sua frente. Mas não é pra você, é pro namorado dela."
+    prompt:
+      - pt: "Diz pro garçom, no formal, apontando o rapaz, com a ênfase em quem come: é ele que come o sanduíche."
+    literal: "ele が sanduíche come"
+    expect: ["かれ が サンドイッチ (を) たべます"]
+    accept_with_note:
+      - form: "かれ が たべます"
+        note: "Certo, e bem natural: o sanduíche tá ali na mesa, nem precisa dizer."
+      - form: "かれし が サンドイッチ (を) たべます"
+        note: "Dá pra entender. Mas pro garçom, namorado sem o dela soa como o seu. Apontando o rapaz, o ele resolve."
+    scaffold:
+      - prompt:
+          - pt: "Vai por partes. Primeiro: ele, com a partícula da ênfase."
+        expect: ["かれ が"]
+      - prompt:
+          - pt: "Agora o sanduíche."
+        expect: ["かれ が サンドイッチ"]
+      - prompt:
+          - pt: "E o comer, no formal."
+        expect: ["かれ が サンドイッチ (を) たべます"]
+    known_errors:
+      - heard: ["かれ は サンドイッチ (を) たべます"]
+        diagnosis: "usou は, de esclarecer, onde a pessoa é o ponto"
+        respond: hint
+        say:
+          - pt: "A わ só diz de quem você tá falando. Aqui o ponto é quem come: ele, e não você. Isso é が."
+      - heard: ["サンドイッチ (を) たべます"]
+        diagnosis: "não apontou o rapaz; o garçom vai achar que é você que come"
+        respond: hint
+        say:
+          - pt: "O garçom vai continuar achando que é seu. Começa por ele."
+      - heard: ["かれ が たべます サンドイッチ"]
+        diagnosis: "ordem do português: o verbo antes do sanduíche"
+        respond: hint
+        say:
+          - pt: "Faltou só a ordem: o sanduíche vem antes do comer."
+    hints:
+      - pt: "Ele, a partícula が, sanduíche, e o comer formal."
+      - pt: "かれ が, depois サンドイッチ, depois たべます."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Pronto, o garçom já sabe pra quem levar."
+        - pt: "Muito bom. A が apontou ele, e não você."
+
+  - id: s11
+    type: explain
+    info: support
+    purpose: [reset-load, import]
+    load: 1
+    concepts: {uses: [ga-emphasis]}
+    say:
+      - pt: "Solta essa. Pode descansar um pouco."
+      - pause: 0.6
+      - pt: "Repara: em português, essa ênfase sai com é que, ou só apertando a voz na pessoa."
+      - pt: "O japonês não depende da voz. Ele põe a ênfase numa peça da frase, logo depois da pessoa."
+
+  - id: s12
+    type: explain
+    info: key
+    purpose: [introduce, preventive-correction]
+    load: 2
+    concepts: {new: [ga-informal-kept], uses: [ga-emphasis, wa-clarify, informal, formality-spectrum, kare, biiru, nomu, u-form]}
+    say:
+      - pt: "E no informal? Você já sabe: a わ costuma cair, porque ela só esclarece."
+      - pt: "A が, não. Ela carrega a ênfase. Se tirar a が, a ênfase vai embora junto. Ouça a frase da cerveja, no informal."
+      - pause: 0.4
+      - ja: "かれが ビール のむ"
+      - pause: 0.4
+      - pt: "Caiu a を, caiu o ます. A が ficou."
+
+  - id: s13
+    type: elicit
+    mode: build
+    purpose: [weave, consciousness]
+    load: 2
+    concepts: {uses: [kareshi, ga-informal-kept, wa-clarify, dokoka, itta-went, informal, omit-possessive]}
+    register: informal
+    context: "Sua amiga tava contando da família e do trabalho. Aí comenta que o namorado apareceu todo bronzeado na segunda. Você só quer saber se ele viajou, sem ênfase nenhuma."
+    prompt:
+      - pt: "Pergunta pra ela, no informal, nomeando o namorado: seu namorado foi a algum lugar?"
+    literal: "namorado algum lugar foi?"
+    expect: ["かれし どこか いった？"]
+    accept_with_note:
+      - form: "かれし は どこか いった？"
+        note: "Certo. Só que no informal a わ costuma cair. Sem ela, fica mais solto."
+      - form: "かれし が どこか いった？"
+        note: "Dá pra dizer, mas com が soa como foi o namorado que viajou, e não outra pessoa. Aqui você só queria saber, sem partícula nenhuma."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: o namorado. Sem partícula."
+        expect: ["かれし"]
+      - prompt:
+          - pt: "Agora: algum lugar, e o foi."
+        expect: ["かれし どこか いった"]
+    known_errors:
+      - heard: ["かれし どこ いった？", "かれしどこいった"]
+        diagnosis: "usou onde no lugar de algum lugar"
+        respond: hint
+        say:
+          - pt: "Assim é aonde ele foi. Pra algum lugar, o どこ ganha um か."
+      - heard: ["どこか いった？", "どこかいった"]
+        diagnosis: "não nomeou o namorado; com a família e o trabalho na conversa, o contexto não basta"
+        respond: hint
+        say:
+          - pt: "Ela falou da família e do trabalho. Nomeia o namorado, pra ela saber de quem é."
+    hints:
+      - pt: "Namorado, algum lugar, e o foi. A voz sobe no fim."
+      - pt: "かれし, depois どこか, depois いった."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Pergunta tranquila, sem destaque em ninguém."
+        - pt: "Exato. Sem ênfase, sem partícula."
+
+  - id: s14
+    type: elicit
+    mode: build
+    purpose: [introduce, mask-repetition]
+    load: 4
+    concepts: {uses: [ga-informal-kept, ga-emphasis, kareshi, sandoicchi, taberu, u-form, informal, object-order, omit-possessive]}
+    register: informal
+    focus: [ga-informal-kept]
+    context: "Outra cena. Sua amiga, que tá de dieta, comprou um sanduíche na padaria. Você desconfia que não é pra ela."
+    prompt:
+      - pt: "Pergunta pra ela, no informal, com a ênfase no namorado: é o seu namorado que vai comer o sanduíche?"
+    literal: "namorado が sanduíche come?"
+    expect: ["かれし が サンドイッチ たべる？"]
+    accept_with_note:
+      - form: "かれし が サンドイッチ を たべる？"
+        note: "Certo, um degrau mais caprichado. Entre amigas, a を costuma cair."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: o namorado, com a partícula da ênfase. Essa fica."
+        expect: ["かれし が"]
+      - prompt:
+          - pt: "Agora o sanduíche, e o comer informal."
+        expect: ["かれし が サンドイッチ たべる"]
+    known_errors:
+      - heard: ["かれし サンドイッチ たべる？", "かれしサンドイッチたべる"]
+        diagnosis: "tirou が no informal; a ênfase sumiu"
+        respond: hint
+        say:
+          - pt: "Desse jeito vira uma pergunta neutra. A ênfase mora na が, e no informal ela fica."
+      - heard: ["かれし は サンドイッチ たべる？", "かれしはサンドイッチたべる"]
+        diagnosis: "usou は, de esclarecer, onde a pessoa é o ponto"
+        respond: hint
+        say:
+          - pt: "A わ só esclarece. Pra dizer é o namorado que, vai a が."
+      - heard: ["かれし が サンドイッチ (を) たべますか"]
+        diagnosis: "usou a forma formal com a amiga"
+        respond: hint
+        say:
+          - pt: "Isso é pra colega de trabalho. Com a amiga, sem ます e sem か. Mas a が, essa fica."
+    hints:
+      - pt: "Namorado, a partícula が, sanduíche, e o comer informal."
+      - pt: "かれし が, depois サンドイッチ, depois たべる."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "A forma caiu toda, e a desconfiança ficou. Por causa da が."
+        - pt: "Perfeito. Informal, e com a ênfase no lugar."
+
+  - id: s15
+    type: explain
+    info: key
+    purpose: [introduce, import, preventive-correction]
+    load: 2
+    concepts: {new: [dare-ga], uses: [dare, ga-emphasis, wa-clarify, ramen, taberu, u-form, informal]}
+    say:
+      - pt: "Lembra de だれ, quem? Quando você pergunta quem, a pessoa é justamente o que você quer saber. Não dá pra tirar, e não é só esclarecer."
+      - pt: "Por isso, quando o quem é quem faz a ação, ele leva sempre が. Nunca わ. Pra dizer com quem, continua だれと, como antes. O português faz parecido: quem é que vai? Ouça."
+      - pause: 0.4
+      - ja: "だれが ラーメン たべる？"
+      - pause: 0.4
+      - pt: "Mesmo no informal, a が fica."
+
+  - id: s16
+    type: elicit
+    mode: build
+    purpose: [introduce, weave]
+    load: 4
+    concepts: {uses: [dare-ga, byuffe, to-quote, itta-said, informal, verb-final]}
+    register: informal
+    focus: [dare-ga]
+    context: "Você e uns amigos tão escolhendo onde jantar. Alguém sugeriu o bufê, mas você não viu quem."
+    prompt:
+      - pt: "Pergunta pra eles, no informal: quem disse bufê?"
+    literal: "quem が bufê と disse?"
+    expect: ["だれ が ビュッフェ と いった？"]
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: quem, com a partícula."
+        expect: ["だれ が"]
+      - prompt:
+          - pt: "Agora: bufê, as aspas faladas, e o disse."
+        expect: ["だれ が ビュッフェ と いった"]
+    known_errors:
+      - heard: ["だれ は ビュッフェ と いった？", "だれはビュッフェといった"]
+        diagnosis: "palavra interrogativa com は; quem leva sempre が"
+        respond: hint
+        say:
+          - pt: "Quem nunca vai com わ. Quem é o ponto da pergunta: vai com が."
+      - heard: ["だれ ビュッフェ と いった？", "だれビュッフェといった"]
+        diagnosis: "tirou が do quem no informal"
+        respond: hint
+        say:
+          - pt: "No informal a わ cai, mas a が do quem fica. Põe ela logo depois do だれ."
+      - heard: ["ビュッフェ と いった だれ", "だれ が いった ビュッフェ"]
+        diagnosis: "ordem do português: o disse antes da citação"
+        respond: hint
+        say:
+          - pt: "A citação vem antes, e o disse fecha a frase."
+    hints:
+      - pt: "Quem, a partícula が, bufê, as aspas faladas, e o disse."
+      - pt: "だれ が, depois ビュッフェ, depois と いった."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Agora alguém vai ter que confessar."
+        - pt: "Certo. Quem faz, sempre com が."
+
+  - id: s17
+    type: elicit
+    mode: build
+    purpose: [weave, mask-repetition]
+    load: 3
+    concepts: {uses: [dare-ga, biiru, nomu, masu-form, object-order, ka]}
+    register: formal
+    focus: [dare-ga]
+    context: "Você tá organizando a festa da firma com um colega de outro setor, e precisa saber quantas cervejas comprar."
+    prompt:
+      - pt: "Pergunta pra ele, no formal: quem bebe cerveja?"
+    literal: "quem が cerveja bebe?"
+    expect: ["だれ が ビール (を) のみますか"]
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: quem, com a partícula."
+        expect: ["だれ が"]
+      - prompt:
+          - pt: "Agora a cerveja, o beber formal, e o ponto de interrogação falado."
+        expect: ["だれ が ビール (を) のみますか"]
+    known_errors:
+      - heard: ["だれ は ビール (を) のみますか"]
+        diagnosis: "palavra interrogativa com は"
+        respond: hint
+        say:
+          - pt: "Com o だれ, a わ não serve. Ele leva a partícula da ênfase."
+      - heard: ["だれ が のみますか ビール", "だれがのみますかビール"]
+        diagnosis: "ordem do português: o verbo antes da cerveja"
+        respond: hint
+        say:
+          - pt: "Tá quase tudo no lugar. A cerveja vem antes do beber."
+    hints:
+      - pt: "Quem, a partícula が, cerveja, o beber formal e か."
+      - pt: "だれ が, depois ビール, depois のみますか."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Agora é só contar as mãos levantadas."
+        - pt: "No formal, com o か no fim, e a が continua lá."
+
+  - id: s18
+    type: explain
+    info: key
+    purpose: [introduce, consciousness]
+    load: 2
+    concepts: {new: [answer-ga], uses: [dare-ga, ga-emphasis, san, biiru, nomu, masu-form, o-particle]}
+    say:
+      - pt: "E a resposta? Se alguém pergunta quem, a pessoa que você responde é a informação pedida. Também não é só esclarecer."
+      - pt: "Por isso, a resposta também leva が. Ouça a pergunta, e a resposta."
+      - pause: 0.4
+      - ja: "だれが ビールを のみますか"
+      - pause: 0.4
+      - ja: "マリオさんが のみます"
+      - pause: 0.4
+      - pt: "E a cerveja nem precisa voltar. Já tava na pergunta."
+
+  - id: s19
+    type: elicit
+    mode: build
+    purpose: [introduce, weave]
+    load: 3
+    concepts: {uses: [answer-ga, kare, itta-said, mazui, to-quote, informal]}
+    register: informal
+    focus: [answer-ga]
+    context: "Vocês jantaram no bufê, e alguém disse que a comida era ruim. Agora um amigo quer saber quem foi. Foi o rapaz do seu lado."
+    prompt:
+      - pt: "Seu amigo pergunta."
+      - ja: "だれが まずい と いった？"
+      - pt: "Responde pra ele, no informal, com a ênfase no rapaz: foi ele que disse."
+    literal: "ele が disse"
+    expect: ["かれ が いった"]
+    accept_with_note:
+      - form: "かれ"
+        note: "Certo, e bem natural: só ele já responde. Aqui eu pedi a frase inteira, com が e o disse."
+      - form: "かれ が まずい と いった"
+        note: "Certo. Só que o まずい já tava na pergunta, dá pra deixar de fora."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: ele, com a partícula da resposta."
+        expect: ["かれ が"]
+      - prompt:
+          - pt: "Agora o disse."
+        expect: ["かれ が いった"]
+    known_errors:
+      - heard: ["かれ は いった", "かれはいった"]
+        diagnosis: "respondeu a uma pergunta com だれ usando は"
+        respond: hint
+        say:
+          - pt: "A わ só esclarece. Na resposta, ele é a informação pedida. Vai com が."
+      - heard: ["かれ いった", "かれいった"]
+        diagnosis: "tirou が da resposta no informal"
+        respond: hint
+        say:
+          - pt: "No informal a わ cai, mas essa não. A resposta segura a が."
+    hints:
+      - pt: "Ele, a partícula が, e o disse."
+      - pt: "かれ が, depois いった."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Entregou o rapaz, sem dó."
+        - pt: "Certo. A resposta a quem leva が."
+
+  - id: s20
+    type: elicit
+    mode: build
+    purpose: [weave, mask-repetition]
+    load: 3
+    concepts: {uses: [answer-ga, san, taberu, masu-form, dare-ga]}
+    register: formal
+    focus: [answer-ga, san]
+    context: "No trabalho, o seu chefe vai pedir o almoço da equipe. Ele fala informal com a equipe, como chefe faz. Quem vai comer lámen é o Tanaka, seu colega."
+    prompt:
+      - pt: "O chefe pergunta."
+      - ja: "だれが ラーメン たべる？"
+      - pt: "Responde pro chefe, no formal: o Tanaka come."
+    literal: "Tanaka さん が come"
+    expect: ["たなかさん が たべます"]
+    accept_with_note:
+      - form: "たなかさん が ラーメン (を) たべます"
+        note: "Certo. Só que o lámen já tava na pergunta, dá pra tirar."
+      - form: "たなかさん です"
+        note: "Certo, e é bem comum responder assim. Aqui eu pedi a frase com o verbo."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: o Tanaka, com o さん e a partícula da resposta."
+        expect: ["たなかさん が"]
+      - prompt:
+          - pt: "Agora o comer, no formal."
+        expect: ["たなかさん が たべます"]
+    known_errors:
+      - heard: ["たなかさん は たべます", "たなかさんはたべます"]
+        diagnosis: "respondeu a uma pergunta com だれ usando は"
+        respond: hint
+        say:
+          - pt: "O chefe perguntou quem. O nome que você responde é a informação pedida: が, não わ."
+      - heard: ["たなか が たべます", "たなかがたべます"]
+        diagnosis: "sem さん para o colega, falando com o chefe"
+        respond: hint
+        say:
+          - pt: "Falando com o chefe sobre um colega da firma, o nome dele leva さん."
+      - heard: ["たなかさん が たべる", "たなかさんがたべる"]
+        diagnosis: "respondeu ao chefe no informal"
+        respond: hint
+        say:
+          - pt: "O chefe pode falar informal com você. Você responde no formal, com ます."
+    hints:
+      - pt: "Tanaka com さん, a partícula が, e o comer formal."
+      - pt: "たなかさん が, depois たべます."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Resposta direta, do jeito que o chefe precisa."
+        - pt: "Bem pensado. O chefe informal, você formal, e o nome com が."
+
+  - id: s21
+    type: explain
+    info: support
+    purpose: [reset-load, consciousness]
+    load: 1
+    concepts: {uses: [wa-clarify, ga-emphasis, ga-informal-kept, dare-ga, answer-ga]}
+    say:
+      - pt: "Pode respirar. Olha o que você já separa."
+      - pause: 0.4
+      - pt: "A わ esclarece de quem você fala, e no informal costuma cair. A が aponta: é esse, e não outro. Essa fica até no informal."
+      - pt: "E quando você pergunta quem faz, o だれ vai sempre com が. E a resposta também."
+
+  - id: s22
+    type: elicit
+    mode: build
+    purpose: [weave]
+    load: 4
+    concepts: {uses: [dare-ga, ga-informal-kept, sandoicchi, taberu, u-form, informal, implied-want, object-order]}
+    register: informal
+    focus: [dare-ga]
+    context: "Última pergunta difícil de hoje. Piquenique com os amigos. Sobrou um sanduíche na cesta, e você quer saber quem vai querer."
+    prompt:
+      - pt: "Pergunta pra eles, no informal: quem é que come o sanduíche?"
+    literal: "quem が sanduíche come?"
+    expect: ["だれ が サンドイッチ たべる？"]
+    accept_with_note:
+      - form: "だれ が サンドイッチ を たべる？"
+        note: "Certo, um degrau mais caprichado. Entre amigos, a を costuma cair."
+    scaffold:
+      - prompt:
+          - pt: "Vai por partes. Primeiro: quem, com a partícula que nunca cai."
+        expect: ["だれ が"]
+      - prompt:
+          - pt: "Agora o sanduíche."
+        expect: ["だれ が サンドイッチ"]
+      - prompt:
+          - pt: "E o comer, no informal."
+        expect: ["だれ が サンドイッチ たべる"]
+    known_errors:
+      - heard: ["だれ は サンドイッチ たべる？", "だれはサンドイッチたべる"]
+        diagnosis: "palavra interrogativa com は"
+        respond: hint
+        say:
+          - pt: "Quem nunca vai com わ. Ele é o ponto da pergunta."
+      - heard: ["だれ サンドイッチ たべる？", "だれサンドイッチたべる"]
+        diagnosis: "tirou が do quem no informal"
+        respond: hint
+        say:
+          - pt: "Caiu a partícula errada. No informal sai a わ, mas a が do quem fica."
+      - heard: ["だれ が たべる サンドイッチ", "だれがたべるサンドイッチ"]
+        diagnosis: "ordem do português: o verbo antes do sanduíche"
+        respond: hint
+        say:
+          - pt: "O comer é verbo: espera até o fim. O sanduíche vem antes."
+      - heard: ["だれ が サンドイッチ (を) たべますか"]
+        diagnosis: "usou a forma formal no piquenique com amigos"
+        respond: hint
+        say:
+          - pt: "Com os amigos, desce a escada: sem ます, sem か. A が fica."
+    hints:
+      - pt: "Quem, a partícula が, sanduíche, e o comer informal. A voz sobe no fim."
+      - pt: "だれ が, depois サンドイッチ, depois たべる."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Saiu inteira! Quem com が, o sanduíche antes do verbo, e nada de forma sobrando."
+        - pt: "Excelente. Pergunta de piquenique, com a ênfase no lugar certo."
+
+  - id: s23
+    type: elicit
+    mode: build
+    purpose: [weave, mask-repetition]
+    load: 2
+    concepts: {uses: [answer-ga, kareshi, taberu, u-form, informal, omit-possessive]}
+    register: informal
+    focus: [answer-ga]
+    context: "No mesmo piquenique, uma amiga faz a pergunta do sanduíche. E o namorado dela tá morrendo de fome."
+    prompt:
+      - pt: "Sua amiga pergunta."
+      - ja: "だれが サンドイッチ たべる？"
+      - pt: "Responde pra ela, no informal: o seu namorado come."
+    literal: "namorado が come"
+    expect: ["かれし が たべる"]
+    accept_with_note:
+      - form: "かれし"
+        note: "Certo, e bem natural: o namorado sozinho já responde. Aqui eu pedi a frase, com が e o comer."
+      - form: "かれし が サンドイッチ (を) たべる"
+        note: "Certo. O sanduíche já tava na pergunta, dá pra deixar de fora."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: o namorado, com a partícula da resposta."
+        expect: ["かれし が"]
+      - prompt:
+          - pt: "Agora o comer, informal."
+        expect: ["かれし が たべる"]
+    known_errors:
+      - heard: ["かれし は たべる", "かれしはたべる"]
+        diagnosis: "respondeu a uma pergunta com だれ usando は"
+        respond: hint
+        say:
+          - pt: "Ela perguntou quem. O namorado é a resposta: vai com が."
+      - heard: ["かれし たべる", "かれしたべる"]
+        diagnosis: "tirou が da resposta no informal"
+        respond: hint
+        say:
+          - pt: "A わ cairia, mas essa partícula segura a resposta. Põe a が depois do namorado."
+    hints:
+      - pt: "Namorado, a partícula が, e o comer informal."
+      - pt: "かれし が, depois たべる."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Sanduíche garantido pro namorado."
+        - pt: "Exato. Pergunta com quem, resposta com が."
+
+  - id: s24
+    type: cue
+    purpose: [cue, weave]
+    load: 1
+    say:
+      - pt: "Por hoje é isso. A わ esclarece. A が aponta quem é o ponto da frase, como o é que do português. E o quem que faz a ação, e a resposta a ele, sempre com が."
+      - pt: "Pra próxima: a が também aparece entre duas frases, com um sentido bem perto de um mas. E as partículas deixam você mexer na ordem das palavras. Até lá."

@@ -1,0 +1,706 @@
+# Lição 09 — こんにちは, この e a vogal longa que muda a palavra.
+# Base: faixa 8 da aula-teste, primeira metade (こんにちは/こんばんは, この, ビル × ビール,
+# この ビルですか sem は, この ビールは/が つめたいです), refeita para quem fala português.
+# Hipóteses (tudo sem revisão nativa):
+# - こんにちは = "o dia de hoje" + わ, "quanto ao dia de hoje": começo de uma frase maior (今日は + pergunta sobre
+#   como a pessoa está) cujo resto caiu. Origem que se costuma citar; confirmar com nativo.
+#   O こん é 今 ("agora, atual"), NÃO uma forma curta de この (erro da aula-teste): a lição diz que são
+#   palavras diferentes e não liga uma à outra.
+# - が com uma coisa e um adjetivo (この ビールが つめたいです, "é esta que tá gelada, e não as outras"):
+#   extensão explícita do "aponta: esse, e não outro" da 07/08. Não se fala em contraste.
+# - この ビールが つめたいよ no informal (s23): が mantido e よ de aviso. Natural?
+# - ビル × ビール só em model e explicação. Nos elicits com ビル (s16, s17) o contexto decide a palavra;
+#   a comparação do app apaga a vogal longa, então ビール transcrito no lugar de ビル conta como certo.
+# - だれか この さけ のむ？ sem partícula depois de だれか (fala informal, como na lição 04).
+# Nas falas do tutor, は aparece escrito わ; nos expect e nas falas nativas, は.
+# v2 (2026-12-05): correções da revisão 09-2026-12-05.md: C1, C2 (plano da 10), S1, S2, S3, S4, S5.
+# v3 (2026-12-05): correções da revisão do bloco b01-2026-12-05.md: C1, S7.
+lesson: "09"
+version: 3
+title: "こんにちは, この e a vogal longa que muda a palavra"
+requires: []
+introduces: [konnichiwa, kono, biru]
+reviews: [adj-before-noun, wa-clarify, ga-emphasis, ga-but, long-vowel, biiru, tsumetai, sake, desu, ka, informal, doko, omit-subject, remonedo, nomimono, dareka]
+foreshadows: [oishii]
+
+steps:
+  - id: s01
+    type: elicit
+    mode: recall
+    purpose: [weave]
+    load: 4
+    concepts: {uses: [ga-but, wa-clarify, biiru, tsumetai, remonedo, nomu, masu-form, o-particle, object-order, omit-subject, desu]}
+    register: formal
+    focus: [ga-but]
+    context: "Pra começar, um happy hour com o pessoal do trabalho. O garçom serve a cerveja trincando de gelada, e um colega estranha você ter pedido outra coisa."
+    prompt:
+      - pt: "Explica pra ele, no formal, nomeando a cerveja pra deixar claro: a cerveja está gelada, mas eu bebo limonada."
+    literal: "cerveja わ fria é, が, limonada を bebo"
+    expect: ["ビール は つめたいです が レモネード (を) のみます"]
+    accept_with_note:
+      - form: "つめたいです が レモネード (を) のみます"
+        note: "Certo, o garçom acabou de servir. Mas com a limonada na outra metade, nomear a cerveja deixa claro de que bebida é o gelado."
+    scaffold:
+      - prompt:
+          - pt: "Por partes. Primeiro: a cerveja, nomeada, está gelada."
+        expect: ["ビール は つめたいです"]
+      - prompt:
+          - pt: "Agora a ponte do mas."
+        expect: ["ビール は つめたいです が"]
+      - prompt:
+          - pt: "E a limonada, com o beber formal."
+        expect: ["ビール は つめたいです が レモネード (を) のみます"]
+    known_errors:
+      - heard: ["ビール は つめたいです レモネード (を) のみます"]
+        diagnosis: "juntou as duas frases sem o mas"
+        respond: hint
+        say:
+          - pt: "As duas metades tão certas. Só ficou faltando o mas, logo depois do です."
+      - heard: ["ビール は つめたいです が のみます レモネード"]
+        diagnosis: "ordem do português na segunda frase: o verbo antes da limonada"
+        respond: hint
+        say:
+          - pt: "Na segunda metade, o beber escapou pro meio. Ele espera a limonada, e fecha a frase."
+    hints:
+      - pt: "Cerveja com わ, o gelado com です, a が de mas, e a limonada com o beber formal."
+      - pt: "ビール は つめたいです, depois が, depois レモネード を のみます."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Voltou inteirinha. E o colega entendeu a limonada."
+        - pt: "Lembrou tudo: a わ nomeando, a が no meio fazendo o mas."
+
+  - id: s02
+    type: explain
+    info: support
+    purpose: [reset-load]
+    load: 1
+    say:
+      - pt: "Essa frase já cumpriu o papel, deixa ela ir. Hoje a cerveja vai aparecer bastante, e aquela わ de esclarecer também."
+      - pause: 0.4
+      - pt: "Mas a gente começa por uma coisa que você talvez já tenha ouvido num filme, ou num desenho japonês."
+
+  - id: s03
+    type: explain
+    info: key
+    purpose: [introduce, reframe, consciousness]
+    load: 2
+    concepts: {new: [konnichiwa], uses: [wa-clarify]}
+    say:
+      - pt: "Ouça."
+      - pause: 0.4
+      - ja: "こんにちは"
+        slow: true
+      - pause: 0.4
+      - pt: "É o cumprimento do dia. Muita gente traduz como bom dia, ou boa tarde. Mas olha o fim dela: uma わ. A mesma わ de esclarecer, que nomeia do que a gente tá falando."
+      - pt: "O resto quer dizer o dia de hoje. Então, ao pé da letra, fica assim: quanto ao dia de hoje."
+      - pause: 0.4
+      - pt: "E a frase para aí. Antigamente ela continuava, perguntando como a pessoa estava. O resto caiu, e ficou só o começo, com a わ no fim. Por isso não é um desejo, como o nosso bom dia."
+
+  - id: s04
+    type: model
+    purpose: [introduce]
+    load: 1
+    concepts: {uses: [konnichiwa]}
+    say:
+      - pt: "Repete."
+      - ja: "こんにちは"
+    expect: ["こんにちは"]
+
+  - id: s05
+    type: elicit
+    mode: build
+    purpose: [introduce]
+    load: 1
+    concepts: {uses: [konnichiwa]}
+    register: formal
+    context: "Duas da tarde. Você entra no elevador do seu prédio, e uma vizinha já tá lá dentro."
+    prompt:
+      - pt: "Como você cumprimenta ela, em japonês?"
+    expect: ["こんにちは"]
+    hints:
+      - pt: "O cumprimento do dia, com a わ no fim."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Vizinha cumprimentada. O dia de hoje, e a わ."
+        - pt: "Pronto. O começo de uma frase que perdeu o resto."
+
+  - id: s06
+    type: explain
+    info: support
+    purpose: [introduce, consciousness]
+    load: 2
+    concepts: {uses: [konnichiwa, wa-clarify]}
+    say:
+      - pt: "Quando escurece, o japonês troca o dia pela noite. Ouça."
+      - pause: 0.4
+      - ja: "こんばんは"
+        slow: true
+      - pause: 0.4
+      - pt: "A noite de hoje, e de novo a わ no fim. É o nosso boa noite de quando você chega num lugar. Pra ir embora, não serve."
+      - pt: "Repara que as duas começam igual. Esse começo quer dizer agora, atual: o dia de agora, a noite de agora."
+
+  - id: s07
+    type: model
+    purpose: [introduce]
+    load: 1
+    concepts: {uses: [konnichiwa]}
+    say:
+      - pt: "Repete comigo."
+      - ja: "こんばんは"
+    expect: ["こんばんは"]
+
+  - id: s08
+    type: elicit
+    mode: build
+    purpose: [introduce, mask-repetition]
+    load: 2
+    concepts: {uses: [konnichiwa]}
+    register: formal
+    focus: [konnichiwa]
+    context: "Oito da noite. Você chega pra jantar na casa de um cliente, e ele abre a porta."
+    prompt:
+      - pt: "Como você cumprimenta ele, em japonês?"
+    expect: ["こんばんは"]
+    known_errors:
+      - heard: ["こんにちは"]
+        diagnosis: "usou o cumprimento do dia à noite"
+        respond: hint
+        say:
+          - pt: "Esse é o do dia. Lá fora já escureceu."
+    hints:
+      - pt: "O cumprimento de quem chega à noite, com a わ no fim."
+      - pt: "O da noite: こんばんは."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "A noite de hoje, e a わ. O cliente já pode te convidar pra entrar."
+        - pt: "Perfeito. Escureceu, mudou o começo; a わ continua."
+
+  - id: s09
+    type: explain
+    info: key
+    purpose: [introduce, import]
+    load: 2
+    concepts: {new: [kono], uses: [biiru]}
+    say:
+      - pt: "Agora, uma palavra pra apontar uma coisa que tá na sua frente. Este, esta. Ouça."
+      - pause: 0.4
+      - ja: "この"
+        slow: true
+      - pause: 0.4
+      - pt: "E ela vem antes do nome, igualzinho ao português. Esta cerveja."
+      - pause: 0.4
+      - ja: "この ビール"
+      - pause: 0.4
+      - pt: "Parece o começo de こんにちは, né? Mas é outra palavra, sem ligação com ela."
+
+  - id: s10
+    type: model
+    purpose: [introduce]
+    load: 1
+    concepts: {uses: [kono, biiru]}
+    say:
+      - pt: "Repete comigo."
+      - ja: "この ビール"
+    expect: ["この ビール"]
+
+  - id: s11
+    type: elicit
+    mode: build
+    purpose: [introduce, import]
+    load: 2
+    concepts: {uses: [kono, biiru, desu, ka, omit-subject]}
+    register: formal
+    focus: [kono]
+    context: "Num restaurante, o garçom deixa uma garrafa de cerveja na mesa, e você não sabe se foi essa que você pediu."
+    prompt:
+      - pt: "Pergunta pra ele, no formal: é esta cerveja?"
+    literal: "esta cerveja é?"
+    expect: ["この ビールですか"]
+    known_errors:
+      - heard: ["ビールですか"]
+        diagnosis: "sem この; virou só 'é cerveja?'"
+        respond: hint
+        say:
+          - pt: "Assim fica é cerveja? Você quer saber se é esta garrafa aqui. Aponta pra ela."
+      - heard: ["ビール この ですか", "ビールこのですか"]
+        diagnosis: "pôs この depois do nome"
+        respond: hint
+        say:
+          - pt: "O este foi parar depois da cerveja. Aqui é como no português: este, e depois o nome."
+      - heard: ["この ビールです"]
+        diagnosis: "pergunta formal sem か"
+        respond: hint
+        say:
+          - pt: "Saiu uma afirmação. Pro garçom entender que é pergunta, falta o ponto de interrogação falado."
+    hints:
+      - pt: "Esta cerveja, e depois です com か."
+      - pt: "この ビール, depois ですか."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "O garçom vai conferir. Este, antes do nome, como em português."
+        - pt: "Pronto. Sem dizer isso: a garrafa tá ali, e o contexto diz."
+
+  - id: s12
+    type: elicit
+    mode: build
+    purpose: [weave, mask-repetition]
+    load: 3
+    concepts: {uses: [kono, nomimono, nani, informal]}
+    register: informal
+    focus: [kono]
+    context: "Na casa de uma amiga, tem uma jarra com uma bebida roxa em cima da mesa. Você fica curioso."
+    prompt:
+      - pt: "Pergunta pra ela, no informal: o que é esta bebida?"
+    literal: "esta bebida, o quê?"
+    expect: ["この のみもの なに？"]
+    accept_with_note:
+      - form: "この のみもの は なに？"
+        note: "Certo. Entre amigas, a わ costuma cair."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro só: esta bebida."
+        expect: ["この のみもの"]
+      - prompt:
+          - pt: "Agora o o quê, perguntando."
+        expect: ["この のみもの なに"]
+    known_errors:
+      - heard: ["のみもの なに？", "のみものなに"]
+        diagnosis: "sem この; virou 'o que é a bebida?'"
+        respond: hint
+        say:
+          - pt: "Faltou apontar pra jarra. É esta bebida, a que tá ali."
+      - heard: ["この のみもの なにですか", "この のみもの は なにですか"]
+        diagnosis: "usou a forma formal com a amiga"
+        respond: hint
+        say:
+          - pt: "Formal demais pra uma amiga na casa dela. Deixa sem です e sem か."
+    hints:
+      - pt: "Esta bebida, e no fim o quê, sem forma."
+      - pt: "この のみもの, depois なに."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Curiosidade bem perguntada. Agora é torcer pra ser suco de uva."
+        - pt: "Certinho. Este antes da bebida, e o o quê no fim."
+
+  - id: s13
+    type: explain
+    info: key
+    purpose: [introduce, preventive-correction]
+    load: 2
+    concepts: {new: [biru], uses: [biiru, long-vowel]}
+    say:
+      - pt: "Agora, uma armadilha de som. Prédio, em japonês, vem do inglês building, cortado pela metade. Ouça."
+      - pause: 0.4
+      - ja: "ビル"
+        slow: true
+      - pause: 0.4
+      - pt: "E a cerveja você já conhece."
+      - pause: 0.4
+      - ja: "ビール"
+        slow: true
+      - pause: 0.4
+      - pt: "A diferença é só quanto dura o i. Em português, esticar a vogal não muda nada. Aqui muda a palavra: ou é um prédio, ou é uma cerveja."
+
+  - id: s14
+    type: model
+    purpose: [introduce]
+    load: 1
+    concepts: {uses: [biru, long-vowel]}
+    say:
+      - pt: "Repete."
+      - ja: "ビル"
+    expect: ["ビル"]
+
+  - id: s15
+    type: model
+    purpose: [consciousness]
+    load: 1
+    concepts: {uses: [biru, biiru, long-vowel]}
+    say:
+      - pt: "Agora as duas, uma depois da outra. Repete."
+      - ja: "ビール、ビル"
+    expect: ["ビール ビル"]
+    note:
+      - pt: "Compara: a cerveja segura o i uma batida a mais."
+
+  - id: s16
+    type: elicit
+    mode: build
+    purpose: [introduce, consciousness]
+    load: 2
+    concepts: {uses: [biru, kono, desu, ka, omit-subject]}
+    register: formal
+    focus: [ka]
+    # O contexto decide a palavra; a comparação apaga a vogal longa (ビール transcrito conta como certo).
+    context: "Você e um colega de trabalho vão visitar um cliente. Vocês param na frente de um prédio de vidro, e você não tem certeza se é ali."
+    prompt:
+      - pt: "Pergunta pro colega, no formal: é este prédio?"
+    literal: "este prédio é?"
+    expect: ["この ビルですか"]
+    known_errors:
+      - heard: ["この ビルです"]
+        diagnosis: "pergunta formal sem か"
+        respond: hint
+        say:
+          - pt: "Assim você afirma que é este. Você tá na dúvida: falta o ponto de interrogação falado."
+      - heard: ["この ビル は ですか", "このビルはですか"]
+        diagnosis: "pôs わ sem nada depois para esclarecer"
+        respond: hint
+        say:
+          - pt: "A わ ficou sozinha, sem nada depois dela. Aqui é só este prédio, e o です com か."
+    hints:
+      - pt: "Este prédio, e depois です com か."
+      - pt: "この ビル, depois ですか."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Pergunta feita. E ninguém vai achar que você tá procurando uma cerveja: a situação diz."
+        - pt: "Certo. E sem わ: o isso, que ela nomearia, ficou de fora, como no português."
+
+  - id: s17
+    type: elicit
+    mode: transform
+    purpose: [mask-repetition, weave]
+    load: 2
+    concepts: {uses: [biru, kono, informal, omit-subject]}
+    register: informal
+    focus: [informal]
+    context: "Agora é sábado. Você e um amigo vão numa festa no apartamento de outro amigo, e param na frente de um prédio."
+    prompt:
+      - pt: "Pergunta pra ele, no informal: é este prédio?"
+    literal: "este prédio?"
+    expect: ["この ビル？"]
+    known_errors:
+      - heard: ["この ビルですか"]
+        diagnosis: "usou a forma formal com o amigo"
+        respond: hint
+        say:
+          - pt: "Isso é jeito de falar com colega de trabalho. Com o amigo, menos forma: some o です, some o か."
+    hints:
+      - pt: "Só este prédio, perguntando."
+      - pt: "この ビル, e mais nada."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Duas palavras, e a pergunta tá feita."
+        - pt: "Menos forma, e o amigo entende igual."
+
+  - id: s18
+    type: elicit
+    mode: build
+    purpose: [weave]
+    load: 3
+    concepts: {uses: [doko, biiru, informal, adj-before-noun, tsumetai]}
+    register: informal
+    focus: [adj-before-noun, doko]
+    context: "Churrasco na casa de um amigo. Ele disse que tinha cerveja gelada, mas você abriu a geladeira e não achou nenhuma."
+    prompt:
+      - pt: "Pergunta pra ele, no informal: cadê a cerveja gelada?"
+    literal: "gelada cerveja, onde?"
+    expect: ["つめたい ビール どこ？"]
+    accept_with_note:
+      - form: "ビール どこ？"
+        note: "Certo. Só que ele tinha prometido a gelada: com o gelado antes da cerveja, fica claro qual você procura."
+      - form: "つめたい ビール は どこ？"
+        note: "Certo. Entre amigos, a わ costuma cair."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: a cerveja gelada."
+        expect: ["つめたい ビール"]
+      - prompt:
+          - pt: "Agora: onde, perguntando pro amigo."
+        expect: ["つめたい ビール どこ？"]
+    known_errors:
+      - heard: ["ビール つめたい どこ？", "ビールつめたいどこ"]
+        diagnosis: "adjetivo depois do nome, como no português"
+        respond: hint
+        say:
+          - pt: "O gelado ficou depois da cerveja, como no português. Quem descreve vem antes do nome."
+      - heard: ["どこ つめたい ビール", "どこつめたいビール"]
+        diagnosis: "ordem do português: onde antes da cerveja"
+        respond: hint
+        say:
+          - pt: "Começou pelo onde, como em português. No japonês, primeiro do que você fala, a cerveja gelada. A pergunta vem depois."
+      - heard: ["(つめたい) ビール (は) どこですか"]
+        diagnosis: "usou a forma formal com o amigo"
+        respond: hint
+        say:
+          - pt: "Educado demais pra quem tá na casa do amigo. Deixa sem です e sem か."
+    hints:
+      - pt: "Primeiro o gelado, depois a cerveja, e o onde perguntando."
+      - pt: "つめたい ビール, depois どこ."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Pergunta de quem tá com sede. Curta e direta."
+        - pt: "Certo. O gelado antes da cerveja, e o onde no fim."
+
+  - id: s19
+    type: elicit
+    mode: build
+    purpose: [weave]
+    load: 3
+    concepts: {uses: [kono, wa-clarify, biiru, tsumetai, desu, particles]}
+    register: formal
+    focus: [wa-clarify]
+    context: "Jantar com um cliente. Na mesa tem cerveja e saquê, e a conversa tava no saquê. Você pega a garrafa de cerveja e quer comentar dela."
+    prompt:
+      - pt: "Comenta com ele, no formal, nomeando pra deixar claro: esta cerveja está gelada."
+    literal: "esta cerveja わ fria é"
+    expect: ["この ビール は つめたいです"]
+    accept_with_note:
+      - form: "ビール は つめたいです"
+        note: "Certo. Com o este, fica claro que é a garrafa da sua mão."
+      - form: "この ビール が つめたいです"
+        note: "Dá pra dizer, mas soa como apontar: é esta que tá gelada. Aqui você só queria nomear do que fala: わ."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: esta cerveja, com a partícula de esclarecer."
+        expect: ["この ビール は"]
+      - prompt:
+          - pt: "Agora: está gelada, no formal."
+        expect: ["この ビール は つめたいです"]
+    known_errors:
+      - heard: ["この は ビール (は) つめたいです", "このはビールつめたいです"]
+        diagnosis: "pôs わ entre この e o nome"
+        respond: hint
+        say:
+          - pt: "A わ entrou no meio. Ela vai depois do nome inteiro: esta cerveja, e aí a わ."
+      - heard: ["は この ビール つめたいです"]
+        diagnosis: "pôs a partícula antes, como preposição"
+        respond: hint
+        say:
+          - pt: "A わ veio na frente, como uma preposição nossa. Ela vem depois de esta cerveja."
+    hints:
+      - pt: "Esta cerveja, a わ, e o gelado no formal."
+      - pt: "この ビール は, depois つめたいです."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Agora o cliente sabe que é da cerveja que você fala, e não do saquê."
+        - pt: "Certo. Esta cerveja, nomeada com わ, e o comentário."
+
+  - id: s20
+    type: explain
+    info: key
+    purpose: [reframe, weave]
+    load: 2
+    concepts: {uses: [ga-emphasis, wa-clarify, kono, remonedo, tsumetai, desu]}
+    say:
+      - pt: "Agora, a outra partícula. Lembra da が grudada numa palavra? Ela aponta: é esse, e não outro. Até aqui ela apontava quase sempre gente: é ele que bebe."
+      - pt: "Ela faz o mesmo com uma coisa. Imagina várias jarras de limonada, todas mornas, e você acha a única gelada. Ouça."
+      - pause: 0.4
+      - ja: "この レモネードが つめたいです"
+      - pause: 0.4
+      - pt: "Com わ, você só comentaria esta limonada. Com が, você aponta: é esta que tá gelada, e não as outras."
+      - pt: "O português precisou de é esta que. O japonês só trocou a partícula."
+
+  - id: s21
+    type: elicit
+    mode: build
+    purpose: [weave, consciousness]
+    load: 4
+    concepts: {uses: [ga-emphasis, kono, biiru, tsumetai, desu, particles]}
+    register: formal
+    focus: [ga-emphasis]
+    emphasis: "esta cerveja"
+    context: "Festa da firma. O isopor tá cheio de cerveja, mas quase todas tão quentes. Seu chefe pega uma e faz careta. Você mexe lá no fundo e acha uma bem gelada."
+    prompt:
+      - pt: "Mostra pro seu chefe, no formal, apontando que é esta, e não as outras: esta é a que está gelada."
+    literal: "esta cerveja が fria é"
+    expect: ["この ビール が つめたいです"]
+    accept_with_note:
+      - form: "ビール が つめたいです"
+        note: "Dá pra entender. Mas com várias cervejas no isopor, o este aponta a garrafa certa."
+    scaffold:
+      - prompt:
+          - pt: "Vai devagar. Primeiro: esta cerveja."
+        expect: ["この ビール"]
+      - prompt:
+          - pt: "Agora a partícula que aponta: é esta, e não outra."
+        expect: ["この ビール が"]
+      - prompt:
+          - pt: "E o está gelada, no formal."
+        expect: ["この ビール が つめたいです"]
+    known_errors:
+      - heard: ["この ビール は つめたいです"]
+        diagnosis: "usou わ: comentou a cerveja em vez de apontar"
+        respond: hint
+        say:
+          - pt: "Com わ você só comenta esta cerveja. Você quer apontar: é esta, e não as outras."
+      - heard: ["この ビール つめたいです", "このビールつめたいです"]
+        diagnosis: "sem partícula; o apontar sumiu"
+        respond: hint
+        say:
+          - pt: "Faltou a partícula que aponta, logo depois da cerveja."
+      - heard: ["この ビール が さむいです"]
+        diagnosis: "usou o frio do tempo para a cerveja"
+        respond: hint
+        say:
+          - pt: "Esse é o frio de dia de inverno. Cerveja é fria ao toque."
+    hints:
+      - pt: "Esta cerveja, a partícula que aponta, e o gelado no formal."
+      - pt: "この ビール が, depois つめたいです."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Achou a gelada, e o chefe agradece. A が apontou a garrafa certa."
+        - pt: "Exato. Esta, e não as outras: tudo isso numa partícula."
+
+  - id: s22
+    type: explain
+    info: interest
+    purpose: [reset-load]
+    load: 1
+    concepts: {uses: [ii]}
+    say:
+      - pt: "Chefe satisfeito, frase entregue. Agora uma curiosidade, pra descansar a cabeça."
+      - pause: 0.4
+      - pt: "E se a cerveja, além de gelada, for gostosa? Em português a gente diz, tá boa. Em japonês, aquele bom que você já conhece é de qualidade, de saúde. Ouça."
+      - pause: 0.4
+      - ja: "いいです"
+      - pause: 0.4
+      - pt: "Pra comida e bebida gostosa, tem uma palavra só pra isso: おいしい. Ela fica pra próxima."
+
+  - id: s23
+    type: elicit
+    mode: transform
+    purpose: [weave, mask-repetition]
+    load: 3
+    concepts: {uses: [ga-emphasis, ga-informal-kept, kono, biiru, tsumetai, yo, informal]}
+    register: informal
+    focus: [ga-emphasis]
+    emphasis: "esta cerveja"
+    context: "De volta ao churrasco do seu amigo. Ele reclama que as cervejas do isopor tão todas quentes. Você mexe lá no fundo e acha uma gelada."
+    prompt:
+      - pt: "Avisa ele, no informal, com o ponto de exclamação falado, apontando que é esta, e não as outras: esta tá gelada!"
+    literal: "esta cerveja が fria よ"
+    expect: ["この ビール が つめたいよ"]
+    accept_with_note:
+      - form: "この ビール が つめたい"
+        note: "Certo. Com o よ no fim, vira aviso, que era o que eu tinha pedido."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: esta cerveja, com a partícula que aponta."
+        expect: ["この ビール が"]
+      - prompt:
+          - pt: "Agora o gelada, sem forma, e o ponto de exclamação falado."
+        expect: ["この ビール が つめたいよ"]
+    known_errors:
+      - heard: ["この ビール つめたいよ", "このビールつめたいよ"]
+        diagnosis: "tirou が no informal"
+        respond: hint
+        say:
+          - pt: "No informal a わ costuma cair. Mas a が que aponta fica, logo depois da cerveja."
+      - heard: ["この ビール が つめたいですよ"]
+        diagnosis: "usou です com o amigo"
+        respond: hint
+        say:
+          - pt: "Esse です é pra chefe. Com o amigo, sem ele: o gelada, e o よ direto."
+      - heard: ["この ビール は つめたいよ"]
+        diagnosis: "usou わ: comentou em vez de apontar"
+        respond: hint
+        say:
+          - pt: "Com わ, você só comenta. Pra apontar a única gelada do isopor, é a が."
+    hints:
+      - pt: "Esta cerveja, a が, o gelada sem forma, e o よ."
+      - pt: "この ビール が, depois つめたいよ."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Churrasco salvo. A forma caiu, e a が ficou apontando."
+        - pt: "Certinho. Sem です, com よ, e a が no lugar."
+
+  - id: s24
+    type: elicit
+    mode: build
+    purpose: [weave]
+    load: 3
+    concepts: {uses: [kono, dareka, sake, nomu, u-form, informal, implied-want, object-order]}
+    register: informal
+    focus: [kono]
+    context: "Fim do churrasco. Sobrou meia garrafa de saquê, e você quer saber se alguém da turma vai querer."
+    prompt:
+      - pt: "Pergunta pra turma, no informal: alguém bebe este saquê?"
+    literal: "alguém, este saquê bebe?"
+    expect: ["だれか この さけ のむ？"]
+    accept_with_note:
+      - form: "だれか この さけ を のむ？"
+        note: "Certo. Na turma, a を costuma cair."
+      - form: "この さけ だれか のむ？"
+        note: "Certo, com o saquê na frente, em destaque."
+      - form: "だれ が この さけ (を) のむ？"
+        note: "Certo também: quem vai beber este saquê? Pra perguntar se tem alguém, é だれか."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro só: alguém."
+        expect: ["だれか"]
+      - prompt:
+          - pt: "Agora: este saquê."
+        expect: ["だれか この さけ"]
+      - prompt:
+          - pt: "E o beber, sem forma, perguntando."
+        expect: ["だれか この さけ のむ"]
+    known_errors:
+      - heard: ["だれか さけ のむ？", "だれかさけのむ"]
+        diagnosis: "sem この; virou qualquer saquê"
+        respond: hint
+        say:
+          - pt: "Assim é qualquer saquê. Você quer falar dessa garrafa que sobrou: este."
+      - heard: ["だれか さけ この のむ？", "だれかさけこののむ"]
+        diagnosis: "pôs この depois do nome"
+        respond: hint
+        say:
+          - pt: "O este escorregou pra depois do saquê. Ele vem antes, como no português."
+      - heard: ["だれか この さけ (を) のみますか"]
+        diagnosis: "usou a forma formal com a turma"
+        respond: hint
+        say:
+          - pt: "Na roda de churrasco ninguém fala assim. Tira o ます: o beber com som de u."
+    hints:
+      - pt: "Alguém, este saquê, e o beber sem forma."
+      - pt: "だれか, depois この さけ, depois のむ."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Saquê oferecido. Agora é ver quem levanta a mão."
+        - pt: "Bem montada. Alguém, este saquê, e o beber esperando no fim."
+
+  - id: s25
+    type: elicit
+    mode: recall
+    purpose: [weave]
+    load: 1
+    concepts: {uses: [konnichiwa]}
+    register: formal
+    context: "Segunda-feira, depois do almoço. Você chega no escritório de um cliente, e a recepcionista levanta os olhos pra você."
+    prompt:
+      - pt: "Como você cumprimenta ela, em japonês?"
+    expect: ["こんにちは"]
+    known_errors:
+      - heard: ["こんばんは"]
+        diagnosis: "usou o cumprimento da noite de dia"
+        respond: hint
+        say:
+          - pt: "Esse é o de quem chega à noite. Ainda é dia."
+    hints:
+      - pt: "O cumprimento do dia, com a わ no fim."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Hoje, e a わ. Educado e simples."
+        - pt: "Cumprimento certo pra hora certa."
+
+  - id: s26
+    type: cue
+    purpose: [cue, weave]
+    load: 1
+    say:
+      - pt: "Por hoje é isso. こんにちは e こんばんは: o dia de agora, a noite de agora, e a わ no fim."
+      - pt: "この aponta uma coisa, antes do nome, como o nosso este. E a が, grudada na coisa, diz: é esta, e não outra."
+      - pt: "E o i comprido separa a cerveja do prédio, mas na conversa quem desempata é a situação. Na próxima, a cerveja fica gostosa. Até lá."

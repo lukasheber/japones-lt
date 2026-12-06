@@ -33,11 +33,15 @@ export function toHiragana(s: string): string {
   return [...s].map((c) => (c >= "ァ" && c <= "ヶ" ? String.fromCharCode(c.charCodeAt(0) - 0x60) : c)).join("");
 }
 
-/** Hiragana, sem espaços nem pontuação, を = お, ー = vogal anterior. */
+/** Hiragana, sem espaços nem pontuação, を = お, は = わ, ー = vogal anterior.
+ *  は = わ: a partícula (かれは) e こんにちは/こんばんは saem escritas com わ na transcrição.
+ *  Vale também para は dentro de palavra (はし = わし): os dois lados passam pela mesma troca,
+ *  e confundir uma palavra com は com outra com わ custa menos que acusar a partícula certa. */
 export function normalize(s: string): string {
   const h = toHiragana(s)
     .replace(/[\s、。，,.．・？?！!「」…~〜\-[\]]/g, "")
-    .replace(/を/g, "お");
+    .replace(/を/g, "お")
+    .replace(/は/g, "わ");
   let out = "";
   for (const c of h) out += c === "ー" ? VOWEL[out.at(-1) ?? ""] ?? "" : c;
   return out;
@@ -82,7 +86,7 @@ export function canonical(pattern: string): string {
 // precisam de espaço no expect (ともだち と いった).
 export const STRUCTURE = new Set([
   "ですか", "です", "ますか", "ます", "ません", "ました", "でした", "さん",
-  "か", "よ", "ね", "と", "お", "は", "が", "に", "で", "も", "の", "だ",
+  "か", "よ", "ね", "と", "お", "は", "わ", "が", "に", "で", "も", "の", "だ",
 ]);
 const PEEL = ["ですか", "でした", "ですよ", "です", "ますか", "ません", "ました", "ます", "さん", "か", "よ", "ね"];
 

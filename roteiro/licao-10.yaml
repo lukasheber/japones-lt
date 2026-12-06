@@ -1,0 +1,755 @@
+# Lição 10 — おいしい não é いい; a frase longa. Fecha o bloco b01.
+# Base: faixa 8 da aula-teste, segunda metade (いい × おいしい, みず, だいじょうぶ, この おいしい みず,
+# だれが この おいしい レモネードを のみますか, e a limonada puxada pra frente com を), refeita para quem fala português.
+# Hipóteses (tudo sem revisão nativa):
+# - いい com comida e bebida = bom de qualidade ou de saúde; gostoso = おいしい. いい no lugar de おいしい fica em
+#   accept_with_note quando a pergunta é sobre a bebida em si (s10); vira known_error só no s05, em que o elogio
+#   é ao sabor e いいです na mesa pode soar como recusa (ligação com a lição 01).
+# - わるいよ para o caráter do Wario (s08): わるい sozinho, no informal, também é "foi mal"; aqui o jogo decide.
+#   Talvez o natural fosse わるい やつ; confirmar.
+# - まずいよ dito ao amigo sobre o sanduíche dele (s07): direto, de propósito, entre amigos.
+# - この みず (は) だいじょうぶですか = "dá pra beber?" (s16); いいですか em accept_with_note.
+# - この おいしい たべもの (s21): talvez soe genérico; um nativo talvez dissesse outra palavra para "prato".
+# - おいしい この のみもの (adjetivo antes de この) aceito com nota: possível, mas o comum é この primeiro.
+# - Objeto na frente com を de volta (s22, s23, s25): a ordem já dá o destaque; a を marca o que se bebe.
+#   Sem を também é certo (accept_with_note). Com を não há a dupla leitura do と da lição 08.
+# - が = "aponta: é esse, e não outro"; だれ leva が. Nas falas do tutor, は aparece escrito わ; nos expect e nas
+#   falas nativas, は.
+# v2 (2026-12-05): correções da revisão roteiro/revisoes/10-2026-12-05.md: C1, S1, S2, S3, S4, S5.
+# v3 (2026-12-05): correções da revisão do bloco b01-2026-12-05.md: C3.
+lesson: "10"
+version: 3
+title: "おいしい não é いい; a frase longa"
+requires: []
+introduces: [oishii, mizu, daijoubu, o-fronting]
+reviews: [ii, mazui, warui, adj-before-noun, kono, biru, konnichiwa, dare-ga, o-particle, word-order-fronting, think-in-parts, masu-form, u-form, remonedo, sandoicchi, nomimono, mono-derivation, implied-want, nanika]
+foreshadows: []
+
+steps:
+  - id: s01
+    type: elicit
+    mode: recall
+    purpose: [weave]
+    load: 1
+    concepts: {uses: [konnichiwa]}
+    register: formal
+    focus: [konnichiwa]
+    context: "Pra começar, oito da noite. Você chega pra jantar na casa de uma colega do trabalho, e a mãe dela abre a porta."
+    prompt:
+      - pt: "Como era o boa noite de quem chega? Cumprimenta a mãe dela, em japonês."
+    expect: ["こんばんは"]
+    known_errors:
+      - heard: ["こんにちは"]
+        diagnosis: "usou o cumprimento do dia à noite"
+        respond: hint
+        say:
+          - pt: "Esse serve de dia. Já são oito da noite."
+    hints:
+      - pt: "O cumprimento da noite, com a わ no fim."
+      - pt: "É こんばんは."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Lembrou de primeira. A noite de agora, e a わ."
+        - pt: "A porta tá aberta, pode entrar."
+
+  - id: s02
+    type: elicit
+    mode: recall
+    purpose: [weave, mask-repetition]
+    load: 2
+    concepts: {uses: [nanika, implied-want, nomu, u-form, informal]}
+    register: informal
+    focus: [informal]
+    context: "Agora é você quem recebe. Um amigo chega na sua casa e se joga no sofá."
+    prompt:
+      - pt: "Oferece pra ele, no informal: bebe alguma coisa?"
+    literal: "alguma coisa bebe?"
+    expect: ["なにか のむ？"]
+    known_errors:
+      - heard: ["なにか のみますか"]
+        diagnosis: "usou a forma formal com o amigo"
+        respond: hint
+        say:
+          - pt: "Com esse ます, parece que você tá servindo um cliente. Pro amigo, o beber com som de u."
+      - heard: ["のむ なにか", "のむなにか"]
+        diagnosis: "ordem do português: o verbo antes de alguma coisa"
+        respond: hint
+        say:
+          - pt: "O beber pulou pra frente. Ele espera o alguma coisa e fecha a frase."
+    hints:
+      - pt: "Alguma coisa, e o beber sem forma."
+      - pt: "なにか, depois のむ."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Anfitrião de primeira. E ele entende: quer beber alguma coisa?"
+        - pt: "Duas palavras, e a oferta tá feita."
+
+  - id: s03
+    type: explain
+    info: key
+    purpose: [introduce, preventive-correction]
+    load: 2
+    concepts: {new: [oishii], uses: [ii, remonedo]}
+    say:
+      - pt: "Ele aceita uma limonada. Prova, e quer dizer que tá boa. Em português, a gente diz bom pra tudo: o filme é bom, a limonada tá boa."
+      - pt: "Em japonês, aquele いい que você conhece é bom de qualidade, de saúde. Pra sabor, tem uma palavra só dele. Ouça."
+      - pause: 0.4
+      - ja: "おいしい"
+        slow: true
+      - pause: 0.4
+      - pt: "Gostoso. É o que se diz de comida e de bebida."
+
+  - id: s04
+    type: model
+    purpose: [introduce]
+    load: 1
+    concepts: {uses: [oishii]}
+    say:
+      - pt: "Repete comigo."
+      - ja: "おいしい"
+    expect: ["おいしい"]
+    note:
+      - pt: "Escuta o fim: o mesmo i comprido de いい."
+
+  - id: s05
+    type: elicit
+    mode: build
+    purpose: [introduce, preventive-correction]
+    load: 2
+    concepts: {uses: [oishii, desu, omit-subject]}
+    register: formal
+    focus: [oishii]
+    context: "De volta ao jantar na casa da sua colega. A mãe dela serve um lámen feito em casa, e fica olhando você provar."
+    prompt:
+      - pt: "Diz pra ela, no formal: está gostoso."
+    literal: "gostoso é"
+    expect: ["おいしいです"]
+    accept_with_note:
+      - form: "おいしい"
+        note: "Certo. Escapar um おいしい logo na primeira garfada é bem natural. Pra comentar com ela, o です deixa mais educado."
+    known_errors:
+      - heard: ["いいです"]
+        diagnosis: "usou いい, bom de qualidade, para o sabor"
+        respond: hint
+        say:
+          - pt: "Esse bom é de qualidade. E na mesa, いいです ainda pode soar como não, obrigado. Pra sabor, é a palavra nova."
+      - heard: ["まずいです"]
+        diagnosis: "usou o contrário: ruim de sabor"
+        respond: hint
+        say:
+          - pt: "Opa, isso é ruim de sabor. A mãe dela não merecia. O contrário."
+    hints:
+      - pt: "Gostoso, e o です no fim."
+      - pt: "おいしい, depois です."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Ela vai ficar feliz. Sabor é おいしい, não いい."
+        - pt: "Elogio certo pra comida certa."
+
+  - id: s06
+    type: explain
+    info: support
+    purpose: [consciousness, weave]
+    load: 2
+    concepts: {uses: [ii, warui, oishii, mazui]}
+    say:
+      - pt: "Então são dois pares. Um de qualidade, de caráter: bom, いい, e ruim, que é o do Wario."
+      - pause: 0.4
+      - ja: "わるい"
+      - pause: 0.4
+      - pt: "E um de sabor: gostoso, おいしい, e ruim de gosto, ruim de sabor."
+      - pause: 0.4
+      - ja: "まずい"
+      - pause: 0.4
+      - pt: "O português usa bom e ruim pros dois. O japonês pergunta: você tá falando do sabor?"
+
+  - id: s07
+    type: elicit
+    mode: build
+    purpose: [weave, preventive-correction]
+    load: 2
+    concepts: {uses: [mazui, yo, informal, omit-subject]}
+    register: informal
+    focus: [mazui]
+    context: "Seu amigo inventou um sanduíche de atum com banana e insiste que você prove. Você prova, e faz careta."
+    prompt:
+      - pt: "Avisa ele, no informal, com o ponto de exclamação falado: é ruim!"
+    literal: "ruim de sabor よ"
+    expect: ["まずいよ"]
+    accept_with_note:
+      - form: "まずい"
+        note: "Certo. Com o よ no fim, vira aviso, que era o que eu tinha pedido."
+      - form: "この サンドイッチ まずいよ"
+        note: "Certo, e apontando o sanduíche. Com ele na mão do amigo, nem precisava."
+    known_errors:
+      - heard: ["わるいよ", "わるい"]
+        diagnosis: "usou わるい, ruim de qualidade, para o sabor"
+        respond: hint
+        say:
+          - pt: "Esse ruim é de qualidade, de caráter. O problema aqui é o gosto."
+      - heard: ["まずいですよ"]
+        diagnosis: "usou です com o amigo"
+        respond: hint
+        say:
+          - pt: "Com です, parece que você tá reclamando pro garçom. Com o amigo, sem ele."
+    hints:
+      - pt: "Ruim de sabor, e o よ."
+      - pt: "まずい, depois よ."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Sincero. O amigo que coma sozinho."
+        - pt: "Ruim de sabor, com aviso. Nada de わるい aqui."
+
+  - id: s08
+    type: elicit
+    mode: transform
+    purpose: [weave, mask-repetition]
+    load: 2
+    concepts: {uses: [warui, yo, informal, omit-subject]}
+    register: informal
+    focus: [warui]
+    context: "Sua sobrinha tá jogando videogame. Ela aponta pro Wario na tela e pergunta se ele é do bem."
+    prompt:
+      - pt: "Responde pra ela, no informal, com o ponto de exclamação falado: ele é mau!"
+    literal: "ruim よ"
+    expect: ["わるいよ"]
+    accept_with_note:
+      - form: "わるい"
+        note: "Certo. Com o よ, vira um aviso pra ela tomar cuidado com ele."
+      - form: "かれ (は) わるいよ"
+        note: "Certo. Mas ela acabou de apontar pra ele: o ele pode ficar de fora."
+    known_errors:
+      - heard: ["まずいよ", "まずい"]
+        diagnosis: "usou まずい, ruim de sabor, para caráter"
+        respond: hint
+        say:
+          - pt: "Esse é o ruim de sabor. Ninguém vai provar o Wario. É o ruim de caráter."
+      - heard: ["いいよ", "いい"]
+        diagnosis: "disse o contrário: bom"
+        respond: hint
+        say:
+          - pt: "Assim ele vira do bem. Lembra da origem do nome dele."
+    hints:
+      - pt: "O ruim de caráter, que deu nome ao Wario, e o よ."
+      - pt: "わるい, depois よ."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Sobrinha avisada. O ruim de caráter, o mesmo do nome dele."
+        - pt: "Certinho. わるい pra caráter, まずい pra sabor."
+
+  - id: s09
+    type: elicit
+    mode: build
+    purpose: [weave]
+    load: 2
+    concepts: {uses: [oishii, kono, biiru, informal, omit-subject]}
+    register: informal
+    focus: [oishii]
+    context: "No bar, seu amigo pede uma cerveja de uma marca que você nunca viu. Ele dá o primeiro gole."
+    prompt:
+      - pt: "Pergunta pra ele, no informal: esta cerveja é gostosa?"
+    literal: "esta cerveja gostosa?"
+    expect: ["この ビール おいしい？"]
+    accept_with_note:
+      - form: "この ビール は おいしい？"
+        note: "Certo. No bar, quase ninguém põe a わ."
+      - form: "この ビール いい？"
+        note: "Dá pra entender: é uma cerveja boa? Pra perguntar do gosto, é おいしい."
+      - form: "おいしい？"
+        note: "Certo, ele tá com o copo na mão. Com o este, fica claro que é dessa marca nova que você fala."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro só: esta cerveja."
+        expect: ["この ビール"]
+      - prompt:
+          - pt: "Agora o gostoso, perguntando, sem forma."
+        expect: ["この ビール おいしい"]
+    known_errors:
+      - heard: ["この ビール おいしいですか", "この ビール は おいしいですか"]
+        diagnosis: "usou a forma formal com o amigo"
+        respond: hint
+        say:
+          - pt: "No bar, com o amigo, não precisa de です nem de か."
+      - heard: ["この ビール まずい？"]
+        diagnosis: "perguntou se é ruim"
+        respond: hint
+        say:
+          - pt: "Assim você já desconfia que é ruim. Pergunta pelo lado bom."
+    hints:
+      - pt: "Esta cerveja, e o gostoso, perguntando."
+      - pt: "この ビール, depois おいしい."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Pergunta de bar, curtinha: este, a cerveja, e o gostoso."
+        - pt: "Agora é ver a cara dele no segundo gole."
+
+  - id: s10
+    type: elicit
+    mode: transform
+    purpose: [weave, mask-repetition]
+    load: 3
+    concepts: {uses: [oishii, kono, sandoicchi, desu, ka, omit-subject]}
+    register: formal
+    focus: [ka, kono]
+    context: "Numa padaria japonesa perto do trabalho, tem um sanduíche diferente na vitrine. Você aponta pra ele e chama a atendente."
+    prompt:
+      - pt: "Pergunta pra ela, no formal: este sanduíche é gostoso?"
+    literal: "este sanduíche gostoso é?"
+    expect: ["この サンドイッチ (は) おいしいですか"]
+    accept_with_note:
+      - form: "サンドイッチ (は) おいしいですか"
+        note: "Dá pra entender. Mas com a vitrine cheia, o este aponta o sanduíche certo."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: este sanduíche."
+        expect: ["この サンドイッチ"]
+      - prompt:
+          - pt: "Agora o gostoso, com です e o ponto de interrogação falado."
+        expect: ["この サンドイッチ (は) おいしいですか"]
+    known_errors:
+      - heard: ["この サンドイッチ (は) おいしいです"]
+        diagnosis: "pergunta formal sem か"
+        respond: hint
+        say:
+          - pt: "Saiu uma afirmação, como se você já tivesse provado. Falta o ponto de interrogação falado."
+      - heard: ["サンドイッチ この (は) おいしいですか"]
+        diagnosis: "pôs この depois do nome"
+        respond: hint
+        say:
+          - pt: "O este ficou atrás do sanduíche. Ele vem antes, como no português."
+    hints:
+      - pt: "Este sanduíche, o gostoso, e ですか."
+      - pt: "この サンドイッチ, depois おいしいですか."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Pergunta educada, e a atendente vai dizer que sim, claro."
+        - pt: "Bem montada. Este, o sanduíche, e o gostoso com か."
+
+  - id: s11
+    type: explain
+    info: interest
+    purpose: [reset-load, consciousness]
+    load: 1
+    concepts: {uses: [biru, biiru, kono, oishii]}
+    say:
+      - pt: "Uma curiosidade pra descansar. Lembra que só o i comprido separa a cerveja do prédio?"
+      - pt: "Então, se o i sair curto nessa pergunta aqui, você tá querendo saber se o prédio é gostoso. Ouça."
+      - pause: 0.4
+      - ja: "この ビル おいしい？"
+      - pause: 0.4
+      - pt: "Mas relaxa: na mesa de bar, ninguém vai achar que você quer morder um prédio. A situação desempata."
+
+  - id: s12
+    type: explain
+    info: key
+    purpose: [introduce]
+    load: 1
+    concepts: {new: [mizu]}
+    say:
+      - pt: "Agora uma palavra bem útil. Água. Ouça."
+      - pause: 0.4
+      - ja: "みず"
+        slow: true
+      - pause: 0.4
+      - pt: "Curtinha, duas sílabas."
+
+  - id: s13
+    type: model
+    purpose: [introduce]
+    load: 1
+    concepts: {uses: [mizu]}
+    say:
+      - pt: "Repete."
+      - ja: "みず"
+    expect: ["みず"]
+
+  - id: s14
+    type: explain
+    info: key
+    purpose: [introduce, consciousness]
+    load: 2
+    concepts: {new: [daijoubu], uses: [mizu, desu, ka]}
+    say:
+      - pt: "Imagina que você tá num lugar novo e não sabe se a água da torneira dá pra beber. O japonês nem fala em beber. Pergunta só: tá tudo bem? tá ok? Ouça."
+      - pause: 0.4
+      - ja: "だいじょうぶ"
+        slow: true
+      - pause: 0.4
+      - pt: "Tudo bem, ok. Com です e か, vira pergunta."
+      - pause: 0.4
+      - ja: "だいじょうぶですか"
+      - pause: 0.4
+      - pt: "Serve pra muita coisa: se a pessoa tá bem, se dá pra beber, se tá tudo certo. A situação diz qual."
+
+  - id: s15
+    type: model
+    purpose: [introduce]
+    load: 1
+    concepts: {uses: [daijoubu]}
+    say:
+      - pt: "Repete comigo."
+      - ja: "だいじょうぶ"
+    expect: ["だいじょうぶ"]
+
+  - id: s16
+    type: elicit
+    mode: build
+    purpose: [introduce, consciousness]
+    load: 3
+    concepts: {uses: [daijoubu, mizu, kono, desu, ka, omit-subject]}
+    register: formal
+    focus: [daijoubu]
+    context: "Num hotel do interior, você enche um copo na pia do quarto e fica na dúvida se dá pra beber. Você desce e mostra o copo pra recepcionista."
+    prompt:
+      - pt: "Pergunta pra ela, no formal: esta água está ok?"
+    literal: "esta água ok é?"
+    expect: ["この みず (は) だいじょうぶですか"]
+    accept_with_note:
+      - form: "この みず (は) いいですか"
+        note: "Dá pra entender. O だいじょうぶ deixa mais claro que você quer saber se dá pra beber."
+      - form: "みず (は) だいじょうぶですか"
+        note: "Certo. Com o este, ela sabe que é a água desse copo."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: esta água."
+        expect: ["この みず"]
+      - prompt:
+          - pt: "Agora o tudo bem, no formal, perguntando."
+        expect: ["この みず (は) だいじょうぶですか"]
+    known_errors:
+      - heard: ["この みず (は) おいしいですか"]
+        diagnosis: "perguntou do sabor, não se dá pra beber"
+        respond: hint
+        say:
+          - pt: "Assim você quer saber se ela é gostosa. A dúvida é outra: se tá tudo bem com ela."
+      - heard: ["この みず (は) だいじょうぶです"]
+        diagnosis: "pergunta formal sem か"
+        respond: hint
+        say:
+          - pt: "Assim você garante que tá ok, e você nem sabe. Falta o ponto de interrogação falado."
+    hints:
+      - pt: "Esta água, o ok, e ですか."
+      - pt: "この みず, depois だいじょうぶですか."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Ela entendeu na hora: dá pra beber?"
+        - pt: "Perfeito. Ninguém falou em beber, e a pergunta tá inteira."
+
+  - id: s17
+    type: elicit
+    mode: transform
+    purpose: [mask-repetition, weave]
+    load: 2
+    concepts: {uses: [daijoubu, mizu, kono, informal, omit-subject]}
+    register: informal
+    focus: [informal]
+    context: "Acampamento com um amigo. Ele enche a garrafa direto no riacho e te oferece."
+    prompt:
+      - pt: "Pergunta pra ele, no informal: esta água tá ok?"
+    literal: "esta água ok?"
+    expect: ["この みず だいじょうぶ？"]
+    accept_with_note:
+      - form: "この みず は だいじょうぶ？"
+        note: "Certo. Sem a わ, soa mais de acampamento."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: esta água."
+        expect: ["この みず"]
+      - prompt:
+          - pt: "E o ok, sem forma, perguntando."
+        expect: ["この みず だいじょうぶ"]
+    known_errors:
+      - heard: ["この みず (は) だいじょうぶですか"]
+        diagnosis: "usou a forma formal com o amigo"
+        respond: hint
+        say:
+          - pt: "Isso é pra recepcionista do hotel. No riacho, com o amigo, some o です e some o か."
+    hints:
+      - pt: "Esta água, e o ok, perguntando."
+      - pt: "この みず, depois だいじょうぶ."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Pergunta prudente. Antes perguntar do que passar a noite mal."
+        - pt: "A mesma dúvida do hotel, com menos forma."
+
+  - id: s18
+    type: explain
+    info: support
+    purpose: [preventive-correction, weave]
+    load: 2
+    concepts: {uses: [adj-before-noun, kono, oishii, mizu]}
+    say:
+      - pt: "E se a água for gostosa? Em português, a gente diz esta água gostosa: o gostoso vem depois."
+      - pt: "No japonês, ele vai antes do nome, como em いい たべもの. E o este vai na frente de tudo. Este, gostosa, água. Ouça."
+      - pause: 0.4
+      - ja: "この おいしい みず"
+      - pause: 0.4
+      - pt: "Quem descreve o nome fica antes dele. Sempre."
+
+  - id: s19
+    type: elicit
+    mode: build
+    purpose: [weave]
+    load: 4
+    concepts: {uses: [adj-before-noun, kono, oishii, nomimono, nani, informal]}
+    register: informal
+    focus: [adj-before-noun]
+    context: "Na casa de uma amiga, ela te serve uma bebida cor-de-rosa. Você prova e adora."
+    prompt:
+      - pt: "Pergunta pra ela, no informal: o que é esta bebida gostosa?"
+    literal: "esta gostosa bebida, o quê?"
+    expect: ["この おいしい のみもの なに？"]
+    accept_with_note:
+      - form: "この おいしい のみもの は なに？"
+        note: "Certo, só um pouco mais caprichado do que o normal entre amigas."
+      - form: "おいしい この のみもの なに？"
+        note: "Dá pra entender. O mais comum é o este primeiro, e o gostoso colado no nome."
+    scaffold:
+      - prompt:
+          - pt: "Uma peça por vez. Primeiro: este, e o gostoso."
+        expect: ["この おいしい"]
+      - prompt:
+          - pt: "Agora o nome: bebida."
+        expect: ["この おいしい のみもの"]
+      - prompt:
+          - pt: "E o o quê, perguntando."
+        expect: ["この おいしい のみもの なに"]
+    known_errors:
+      - heard: ["この のみもの おいしい なに？", "こののみものおいしいなに"]
+        diagnosis: "ordem do português: o gostoso depois do nome"
+        respond: hint
+        say:
+          - pt: "O gostoso ficou depois da bebida, como no português. Ele vem antes do nome."
+      - heard: ["この おいしい のみもの (は) なにですか"]
+        diagnosis: "usou a forma formal com a amiga"
+        respond: hint
+        say:
+          - pt: "Na casa dela, pode tirar o です e o か. O o quê fica sozinho no fim."
+    hints:
+      - pt: "Este, gostosa, bebida. E o o quê no fim."
+      - pt: "この おいしい のみもの, depois なに."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Agora ela vai ter que passar a receita."
+        - pt: "Tudo no lugar. Quem descreve, antes do nome; a pergunta, no fim."
+
+  - id: s20
+    type: explain
+    info: support
+    purpose: [reset-load, cue]
+    load: 1
+    concepts: {uses: [think-in-parts]}
+    say:
+      - pt: "Pode deixar essa frase ir embora. As próximas vão crescer mais um pouco."
+      - pause: 0.6
+      - pt: "Lembra do jeito: um pedaço, diz. O próximo, diz. Ninguém tá com pressa, e o japonês espera o verbo no fim."
+
+  - id: s21
+    type: elicit
+    mode: build
+    purpose: [weave]
+    load: 4
+    concepts: {uses: [think-in-parts, dare-ga, adj-before-noun, kono, oishii, tabemono, taberu, mono-derivation, masu-form, o-particle, ka]}
+    register: formal
+    focus: [dare-ga, adj-before-noun]
+    context: "Almoço de fim de ano da firma. Sobrou uma travessa inteira, e a comida tá ótima. Você chama os colegas."
+    prompt:
+      - pt: "Pergunta pros colegas, no formal: quem vai comer esta comida gostosa?"
+    literal: "quem が esta gostosa comida を come?"
+    expect: ["だれ が この おいしい たべもの (を) たべますか"]
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: quem, com a partícula."
+        expect: ["だれ が"]
+      - prompt:
+          - pt: "Agora: esta comida gostosa."
+        expect: ["だれ が この おいしい たべもの"]
+      - prompt:
+          - pt: "E o comer formal, com o ponto de interrogação falado."
+        expect: ["だれ が この おいしい たべもの (を) たべますか"]
+    known_errors:
+      - heard: ["だれ は この おいしい たべもの (を) たべますか"]
+        diagnosis: "palavra interrogativa com は"
+        respond: hint
+        say:
+          - pt: "O quem é justamente o que você quer descobrir. Ele vai com が, nunca com わ."
+      - heard: ["だれ が この たべもの おいしい (を) たべますか"]
+        diagnosis: "ordem do português: o gostoso depois do nome"
+        respond: hint
+        say:
+          - pt: "O gostoso escorregou pra depois da comida. Ele vem antes: este, gostosa, comida."
+      - heard: ["だれ が たべますか この おいしい たべもの"]
+        diagnosis: "ordem do português: o verbo antes do objeto"
+        respond: hint
+        say:
+          - pt: "O comer saiu no meio. Ele espera a comida inteira, e fecha a frase."
+    hints:
+      - pt: "Quem com が. Depois este, gostosa, comida. E o comer formal com か."
+      - pt: "だれ が, depois この おいしい たべもの を, depois たべますか."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Repara: a comida e o comer, たべもの e たべます. Troca o もの pelo ます."
+        - pt: "Montada sem pressa. A travessa não vai sobrar."
+
+  - id: s22
+    type: explain
+    info: key
+    purpose: [introduce, import]
+    load: 2
+    concepts: {new: [o-fronting], uses: [word-order-fronting, o-particle, dare-ga, kono, oishii, tabemono, taberu, masu-form]}
+    say:
+      - pt: "Agora, o destaque. Você já viu que dá pra puxar pra frente o que você quer destacar. O português faz igual: esta comida gostosa, quem vai comer?"
+      - pt: "Em japonês, você puxa o bloco inteiro, e a を vem junto, marcando: é isso que vai ser comido. Ouça."
+      - pause: 0.4
+      - ja: "この おいしい たべものを、だれが たべますか"
+      - pause: 0.4
+      - pt: "A comida veio pra frente, com a を. O quem ficou com a が. E o verbo, esse não sai do fim."
+      - pt: "Com a を, não tem como confundir: cada peça diz o seu papel. No informal ela ainda pode cair, como sempre; com ela, fica mais claro quem come o quê."
+
+  - id: s23
+    type: elicit
+    mode: transform
+    purpose: [introduce, weave]
+    load: 5
+    concepts: {uses: [o-fronting, think-in-parts, word-order-fronting, o-particle, dare-ga, adj-before-noun, kono, oishii, remonedo, nomu, u-form, informal]}
+    register: informal
+    focus: [o-fronting, dare-ga]
+    emphasis: "esta limonada gostosa"
+    context: "Você acabou de fazer uma jarra de limonada com limão siciliano, fresquinha, e tá orgulhoso dela. A turma tá na sala, conversando."
+    prompt:
+      - pt: "Pergunta pra turma, no informal, com a limonada em destaque: esta limonada gostosa, quem vai beber?"
+    literal: "esta gostosa limonada を, quem が bebe?"
+    expect: ["この おいしい レモネード を だれ が のむ？"]
+    accept_with_note:
+      - form: "この おいしい レモネード だれ が のむ？"
+        note: "Certo. No informal a を pode cair; na frente, a limonada já tá em destaque."
+      - form: "だれ が この おいしい レモネード (を) のむ？"
+        note: "Certo, na ordem de sempre. Pra limonada ficar em destaque, ela vai pra frente."
+    scaffold:
+      - prompt:
+          - pt: "Uma ideia por vez. Primeiro só o destaque: esta limonada gostosa."
+        expect: ["この おいしい レモネード"]
+      - prompt:
+          - pt: "Agora a partícula que marca o que se bebe."
+        expect: ["この おいしい レモネード を"]
+      - prompt:
+          - pt: "Agora: quem, com a partícula."
+        expect: ["この おいしい レモネード を だれ が"]
+      - prompt:
+          - pt: "E o beber, sem forma."
+        expect: ["この おいしい レモネード を だれ が のむ"]
+    known_errors:
+      - heard: ["この おいしい レモネード を だれ は のむ？"]
+        diagnosis: "palavra interrogativa com は"
+        respond: hint
+        say:
+          - pt: "A limonada foi pra frente direitinho. O quem continua sendo o que você pergunta: が."
+      - heard: ["この おいしい レモネード が だれ を のむ？", "このおいしいレモネードがだれをのむ"]
+        diagnosis: "salada: as partículas trocaram de dono"
+        respond: scaffold
+        say:
+          - pt: "Desse jeito, a limonada é que bebe alguém. As partículas trocaram de dono. Vamos por partes."
+      - heard: ["この レモネード おいしい を だれ が のむ？", "このレモネードおいしいをだれがのむ"]
+        diagnosis: "ordem do português: o gostoso depois do nome"
+        respond: hint
+        say:
+          - pt: "O gostoso ficou depois da limonada. Ele vem antes do nome."
+      - heard: ["この おいしい レモネード (を) だれ が のみますか"]
+        diagnosis: "usou a forma formal com a turma"
+        respond: hint
+        say:
+          - pt: "Na sala, com a turma, o ます fica sobrando. O beber com som de u."
+    hints:
+      - pt: "Esta limonada gostosa com を. Depois quem com が. E o beber sem forma."
+      - pt: "この おいしい レモネード を, depois だれ が, depois のむ."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Limonada de respeito, e a frase tão caprichada quanto ela."
+        - pt: "O destaque na frente, cada partícula com o seu dono, o verbo no fim."
+
+  - id: s24
+    type: explain
+    info: support
+    purpose: [reset-load, cue]
+    load: 1
+    concepts: {uses: [think-in-parts]}
+    say:
+      - pt: "Solta tudo. Essa frase não precisa ficar guardada."
+      - pause: 0.6
+      - pt: "O que fica é o jeito: o destaque na frente, a partícula dizendo o papel, o verbo esperando no fim."
+
+  - id: s25
+    type: elicit
+    mode: build
+    purpose: [weave, mask-repetition]
+    load: 3
+    concepts: {uses: [o-fronting, word-order-fronting, o-particle, dare-ga, kono, biiru, nomu, masu-form, ka]}
+    register: formal
+    focus: [o-fronting]
+    emphasis: "esta cerveja"
+    context: "Happy hour da firma. Sobrou uma garrafa de cerveja fechada na mesa, e ela tá esquentando."
+    prompt:
+      - pt: "Pergunta pros colegas, no formal, com a cerveja em destaque: esta cerveja, quem vai beber?"
+    literal: "esta cerveja を, quem が bebe?"
+    expect: ["この ビール を だれ が のみますか"]
+    accept_with_note:
+      - form: "この ビール だれ が のみますか"
+        note: "Certo, a cerveja na frente já ganha destaque. No formal, a を costuma ficar: ela diz que é o que se bebe."
+      - form: "だれ が この ビール (を) のみますか"
+        note: "Certo, na ordem de sempre. Pra cerveja ficar em destaque, ela vai pra frente."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro o destaque: esta cerveja, com a partícula do que se bebe."
+        expect: ["この ビール を"]
+      - prompt:
+          - pt: "Agora: quem, com a partícula."
+        expect: ["この ビール を だれ が"]
+      - prompt:
+          - pt: "E o beber formal, perguntando."
+        expect: ["この ビール を だれ が のみますか"]
+    known_errors:
+      - heard: ["この ビール を だれ は のみますか"]
+        diagnosis: "palavra interrogativa com は"
+        respond: hint
+        say:
+          - pt: "A cerveja tá na frente, certinho. Mas o quem pede a が."
+      - heard: ["を この ビール だれ が のみますか"]
+        diagnosis: "pôs を antes, como preposição"
+        respond: hint
+        say:
+          - pt: "A を veio antes da cerveja. Partícula é uma preposição que vem depois: esta cerveja, e aí a を."
+      - heard: ["この ビール を だれ が のみます"]
+        diagnosis: "pergunta formal sem か"
+        respond: hint
+        say:
+          - pt: "Tá tudo no lugar, só faltou o ponto de interrogação falado no fim."
+    hints:
+      - pt: "Esta cerveja com を, quem com が, e o beber formal com か."
+      - pt: "この ビール を, depois だれ が, depois のみますか."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Antes que esquente. A cerveja na frente, e a を dizendo o papel dela."
+        - pt: "Sem salada: cada peça com a sua partícula."
+
+  - id: s26
+    type: cue
+    purpose: [cue, weave]
+    load: 1
+    say:
+      - pt: "E com isso, você fechou a primeira parte do curso."
+      - pt: "Olha o que já cabe numa frase: o です e o か, o informal só com a voz, e o que o contexto deixa de fora."
+      - pt: "O gostoso antes do nome, as partículas depois da palavra, e o verbo esperando no fim."
+      - pt: "E hoje, mais duas: pra sabor, おいしい; e dá pra puxar pra frente um bloco inteiro, com a partícula junto. Na próxima parte, as frases vão pro passado e pro não. Até lá."

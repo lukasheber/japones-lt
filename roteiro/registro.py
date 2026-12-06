@@ -9,7 +9,10 @@ O validador confere o que a lição DECLARA (concepts.uses). O registro confere 
 cada palavra japonesa que aparece nas respostas (expect), nas falas da voz nativa e nas menções
 do tutor é reconhecida pelo vocabulário (`vocab`), pelas formas dos conceitos (`forms`) e pelos
 nomes próprios (`names`) do curso.yaml, e ganha uma data de estreia (a lição que o plano diz que
-a introduz). Daí saem as regras 18–20 do validador:
+a introduz). Também contam como uso: os conceitos que o passo declara (concepts.new/uses), para
+que conceitos sem `forms` não fiquem invisíveis; e peças de 2+ kana no fim de uma palavra maior
+(ます em たべます, もの em のみもの). Forma compartilhada por vários conceitos (と, が, いった)
+conta só para os que o passo declara. Daí saem as regras 18–20 do validador:
 
   18 (erro)  palavra usada numa resposta ou fala nativa antes da lição que a introduz
   19 (aviso) trecho em kana que o curso não conhece (falta no vocab, nas forms ou nos names)
@@ -78,8 +81,17 @@ class Lexicon:
             add(n, "name")
         self.maxlen = max((len(f) for f in self.forms), default=1)
 
-    def segment(self, text: str) -> tuple[list[set[str]], list[str]]:
-        """Casamento guloso pelo mais longo. Devolve (itens achados, trechos desconhecidos)."""
+    def inner(self, matched: str) -> set[str]:
+        """Itens cuja forma (2+ kana) termina uma forma maior: ます em たべます, もの em のみもの.
+        O casamento guloso engole essas peças; aqui elas contam como uso (nunca como estreia)."""
+        out = set()
+        for L in range(2, len(matched)):
+            out |= self.forms.get(matched[-L:], set())
+        return out - self.forms.get(matched, set())
+
+    def segment(self, text: str, with_match: bool = False):
+        """Casamento guloso pelo mais longo. Devolve (itens achados, trechos desconhecidos);
+        com with_match, cada item achado vem como (itens, trecho casado)."""
         found, unknown = [], []
         for run in KANA.findall(text):
             s, i, buf = hira(run), 0, ""
@@ -89,7 +101,7 @@ class Lexicon:
                         if buf:
                             unknown.append(buf)
                             buf = ""
-                        found.append(self.forms[s[i:i + L]])
+                        found.append((self.forms[s[i:i + L]], s[i:i + L]) if with_match else self.forms[s[i:i + L]])
                         i += L
                         break
                 else:
@@ -152,15 +164,35 @@ def build(course: dict, plan: dict, lessons: list[dict]) -> dict:
         n = int(les["lesson"])
         order = [s["id"] for s in les["steps"]]
         for st in les["steps"]:
+            declared = {f"concept:{c}" for k in ("new", "uses") for c in st.get("concepts", {}).get(k, [])}
+
+            def use(it, where):
+                rec = items.setdefault(it, {"intro": lex.intro.get(it), "uses": []})
+                if [n, st["id"], where] not in rec["uses"]:
+                    rec["uses"].append([n, st["id"], where])
+
+            # O que o passo declara conta como uso: assim conceitos sem `forms` (adj-before-noun,
+            # no-future...) também aparecem no registro e na regra 20.
+            for it in sorted(declared):
+                use(it, "declared")
             for where, text in texts_of(st):
-                found, unknown = lex.segment(text)
-                for its in found:
+                found, unknown = lex.segment(text, with_match=True)
+                for its, matched in found:
                     if its == {"name"}:
                         continue
                     debut = lex.debut(its)
-                    for it in its:
-                        rec = items.setdefault(it, {"intro": lex.intro.get(it), "uses": []})
-                        rec["uses"].append([n, st["id"], where])
+                    # Forma compartilhada (と = com, e, aspas; が = ênfase, mas): conta só os conceitos
+                    # que o passo declara. Se não declara nenhum deles, conta todos (como antes).
+                    concepts = {i for i in its if i.startswith("concept:")}
+                    if len(concepts) > 1 and concepts & declared:
+                        counted = (its - concepts) | (concepts & declared)
+                    else:
+                        counted = its
+                    for it in counted:
+                        use(it, where)
+                    if not where.endswith(":mention"):
+                        for it in lex.inner(matched):
+                            use(it, where + ":inner")
                     strong = not where.endswith(":mention")
                     if debut is not None and debut > n and strong:
                         problems.append(("18", f"lição {les['lesson']} {st['id']}",

@@ -1,0 +1,765 @@
+# Lição 04 — Partículas vêm depois; だれか, どこか, なにか.
+# Base: faixa 4 da aula-teste de japonês (em inglês), refeita para quem fala português.
+# Hipóteses (tudo sem revisão nativa): と como "com" e como "e" (ともだちと, ともだちと たべもの,
+# マリオと アナ); いった como "foi" no informal; だれと いった？ sem か no informal;
+# omissão coloquial de partícula em だれか いった, どこか いった, どこ いった？, だれか なにか いった？
+# (no padrão escrito seria だれかが, どこかに/へ, どこに/へ; aqui é fala informal, como na aula-teste);
+# だれですか e なんですか com um colega (formal neutro; どなた fica de fora); なに virando なん antes de です;
+# a ordem livre antes do verbo (どこか だれかと いった aceito).
+# Não se ensina ともだち と いった como "disse que é amigo" (a 03 deixou isso de fora de propósito).
+# Sem だ informal: nenhum nome + よ no informal.
+# v2 (2026-11-26): correções da revisão roteiro/revisoes/04-2026-11-26.md: C1, C2, C3, C4, S1, S2, S5, S7.
+# v3 (2026-11-26): correções da revisão roteiro/revisoes/04-2026-11-26-r2.md: C1, C2, S1, S2.
+lesson: "04"
+version: 3
+title: "Partículas vêm depois; だれか, どこか, なにか"
+requires: []
+introduces: [particles, to-with, to-and, itta-went, verb-final, dare, dareka, doko, dokoka, nani, nanika]
+reviews: [to-quote, itta-said, sokuon, tomodachi, omit-possessive, tabemono, informal, desu, ka, yo, r-tap]
+foreshadows: [masu-form]
+
+steps:
+  - id: s01
+    type: elicit
+    mode: recall
+    purpose: [weave]
+    load: 3
+    concepts: {uses: [to-quote, itta-said, sokuon, samui, informal, omit-subject]}
+    register: informal
+    focus: [to-quote]
+    context: "Oi! Pra começar: você tá num parque com dois amigos. Um deles disse, no informal, tô com frio. O outro tava no celular e não ouviu."
+    prompt:
+      - pt: "Como você contaria pro outro amigo: ele disse que tá com frio."
+    expect: ["さむい と いった"]
+    scaffold:
+      - prompt:
+          - pt: "Primeiro, o que ele disse, do jeito dele: tô com frio."
+        expect: ["さむい"]
+      - prompt:
+          - pt: "Agora as aspas faladas, logo depois."
+        expect: ["さむい と"]
+    known_errors:
+      - heard: ["いった さむい", "いったさむい", "いった と さむい"]
+        diagnosis: "ordem do português: disse antes da citação"
+        respond: hint
+        say:
+          - pt: "Hum, e a ordem? O que ele disse vem primeiro."
+      - heard: ["さむい いった", "さむいいった"]
+        diagnosis: "sem と; faltaram as aspas faladas"
+        respond: hint
+        say:
+          - pt: "Falta pouco. Entre o frio e o disse, faltam as aspas faladas."
+    hints:
+      - pt: "O que ele disse, as aspas faladas, e disse no fim."
+      - pt: "さむい, depois と, depois いった."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! Tá frio, aspas, disse."
+        - pt: "Boa, você lembrou da ordem."
+
+  - id: s02
+    type: explain
+    info: key
+    purpose: [introduce, reframe]
+    load: 2
+    concepts: {new: [particles], uses: [to-quote, ka, yo]}
+    say:
+      - pt: "Repara nesse と. E no か, e no よ. Os três vêm sempre depois da palavra. Essas palavrinhas se chamam partículas."
+      - pt: "E elas fazem bem mais do que pontuar. O か e o よ ficam no fim da frase, mas outras fazem o trabalho das nossas preposições, como com. Pra essas, uma partícula é uma preposição que vem depois."
+      - pause: 0.4
+      - pt: "E cada uma tem vários trabalhos. O と, por exemplo, não é só aspas. Vamos ver outro trabalho dele."
+
+  - id: s03
+    type: explain
+    info: key
+    purpose: [introduce, preventive-correction]
+    load: 2
+    concepts: {new: [to-with], uses: [particles, tomodachi, omit-possessive]}
+    say:
+      - pt: "Em português, a gente diz com o amigo. O com vem antes."
+      - pt: "Em japonês, o と vem depois: amigo com. E o meu nem precisa, o contexto diz. Ouça."
+      - pause: 0.4
+      - ja: "ともだちと"
+
+  - id: s04
+    type: elicit
+    mode: build
+    purpose: [introduce, friction]
+    load: 2
+    concepts: {uses: [particles, to-with, tomodachi, omit-possessive]}
+    register: informal
+    focus: [to-with]
+    context: "Seu irmão pergunta se você vai sozinho no bufê. Não vai: vai com um amigo."
+    prompt:
+      - pt: "Responde só isso, no informal: com um amigo."
+    literal: "amigo com"
+    expect: ["ともだち と"]
+    known_errors:
+      - heard: ["と ともだち", "とともだち"]
+        diagnosis: "ordem do português: a preposição antes do nome"
+        respond: hint
+        say:
+          - pt: "Quase! Esse é o jeito do português. Em japonês, a partícula vem depois."
+      - heard: ["ともだち"]
+        diagnosis: "sem と; faltou a partícula do com"
+        respond: hint
+        say:
+          - pt: "Isso é só amigo. Cadê o com?"
+    hints:
+      - pt: "Primeiro amigo, depois a partícula."
+      - pt: "ともだち, e depois と."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Amigo com. Você pôs a partícula depois, do jeito japonês."
+        - pt: "Certinho. O と vem atrás, sempre."
+
+  - id: s05
+    type: explain
+    info: key
+    purpose: [introduce, preventive-correction]
+    load: 2
+    concepts: {new: [to-and], uses: [particles, to-with, tomodachi, tabemono]}
+    say:
+      - pt: "Mais um trabalho do mesmo と. Entre dois nomes, duas coisas, ele faz o papel do e."
+      - pt: "Amigos e comida, por exemplo. Ouça."
+      - pause: 0.4
+      - ja: "ともだちと たべもの"
+      - pause: 0.4
+      - pt: "Então nada de decorar um sentido só pra cada partícula. Aspas, com, e: é o と fazendo trabalhos diferentes."
+
+  - id: s06
+    type: elicit
+    mode: build
+    purpose: [introduce, consciousness]
+    load: 3
+    concepts: {uses: [particles, to-and, tomodachi, tabemono]}
+    register: informal
+    focus: [to-and]
+    context: "Seu amigo pergunta, filosofando, o que faz a vida ser boa. Você já tem a resposta."
+    prompt:
+      - pt: "Como você responderia, no informal: amigos e comida."
+    expect: ["ともだち と たべもの"]
+    accept_with_note:
+      - form: "たべもの と ともだち"
+        note: "Certo. Você trocou a ordem, comida e amigos, e o と no meio continua fazendo o e."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro, só amigos, e a partícula logo depois."
+        expect: ["ともだち と"]
+      - prompt:
+          - pt: "Agora, a comida."
+        expect: ["ともだち と たべもの"]
+    known_errors:
+      - heard: ["ともだち たべもの", "ともだちたべもの"]
+        diagnosis: "sem と; faltou ligar as duas coisas"
+        respond: hint
+        say:
+          - pt: "Perto! Entre amigos e comida falta uma partícula. A mesma do com."
+    hints:
+      - pt: "Amigos, a partícula, e comida."
+      - pt: "ともだち, depois と, depois たべもの."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! O segredo da vida feliz, né?"
+        - pt: "Boa. O mesmo と, agora fazendo o e."
+
+  - id: s07
+    type: explain
+    info: key
+    purpose: [introduce, weave]
+    load: 2
+    concepts: {new: [itta-went], uses: [itta-said, sokuon, informal, omit-subject]}
+    say:
+      - pt: "Lembra que eu falei que いった também quer dizer foi? Por coincidência, disse e foi ficaram iguais no japonês."
+      - pt: "Então fui, ela foi, eles foram, no informal, é tudo いった. Só o contexto diz quem foi, e se foi ou disse."
+
+  - id: s08
+    type: explain
+    info: key
+    purpose: [introduce, import]
+    load: 2
+    concepts: {new: [verb-final], uses: [itta-went, to-with, tomodachi]}
+    say:
+      - pt: "E agora, uma regra grande. Em português, o verbo fica no meio: fui com um amigo."
+      - pt: "Em japonês, o verbo vai no fim. Você já fez isso: o いった vinha no fim, depois das aspas. Com foi é igual: amigo com, fui. Ouça."
+      - pause: 0.4
+      - ja: "ともだちと いった"
+      - pause: 0.4
+      - pt: "Repara: parece com さむい と いった. Lá, o と era aspas e o いった era disse. Aqui, o と é com e o いった é foi. Quem decide é o contexto, e depois de amigo o normal é com."
+
+  - id: s09
+    type: elicit
+    mode: build
+    purpose: [introduce, friction]
+    load: 3
+    concepts: {uses: [verb-final, particles, to-with, itta-went, sokuon, tomodachi, omit-possessive, informal, omit-subject]}
+    register: informal
+    focus: [verb-final]
+    context: "Na segunda, seu colega de faculdade pergunta como foi o fim de semana. Você foi no cinema com um amigo seu."
+    prompt:
+      - pt: "Como você diria pra ele, no informal: fui com meu amigo."
+    literal: "amigo com fui"
+    expect: ["ともだち と いった"]
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: com meu amigo. Sem o meu, e a partícula depois."
+        expect: ["ともだち と"]
+      - prompt:
+          - pt: "Agora o fui, lá no fim."
+        expect: ["ともだち と いった"]
+    known_errors:
+      - heard: ["いった ともだち と", "いったともだちと", "いった と ともだち"]
+        diagnosis: "ordem do português: o verbo no meio, antes do com o amigo"
+        respond: hint
+        say:
+          - pt: "Quase! Essa é a ordem do português. Em japonês, o verbo vai no fim."
+      - heard: ["と ともだち いった", "とともだちいった"]
+        diagnosis: "ordem do português: a preposição antes do nome"
+        respond: hint
+        say:
+          - pt: "Perto! O verbo tá no lugar certo. Só a partícula vem depois do amigo."
+    hints:
+      - pt: "Amigo com, e o verbo no fim."
+      - pt: "ともだち と, e depois いった."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Amigo com, fui. Você segurou o verbo até o fim."
+        - pt: "Boa. E sem o meu, nem o eu."
+
+  - id: s10
+    type: elicit
+    mode: build
+    purpose: [weave, mask-repetition]
+    load: 2
+    concepts: {uses: [particles, to-and]}
+    register: informal
+    context: "Seu amigo quer saber quem do grupo apareceu na festa de ontem. Foram dois: o Mario e a Ana."
+    prompt:
+      - pt: "Responde só os nomes, no informal: o Mario e a Ana."
+    expect: ["マリオ と アナ"]
+    accept_with_note:
+      - form: "アナ と マリオ"
+        note: "Certo. A ordem dos nomes tanto faz. O と no meio faz o e."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: o Mario, e a partícula do e logo depois."
+        expect: ["マリオ と"]
+      - prompt:
+          - pt: "Agora a Ana."
+        expect: ["マリオ と アナ"]
+    known_errors:
+      - heard: ["マリオ アナ", "マリオアナ"]
+        diagnosis: "sem と entre os nomes"
+        respond: hint
+        say:
+          - pt: "Falta o e entre os dois. Qual partícula faz esse trabalho?"
+    hints:
+      - pt: "Mario, a partícula do e, e Ana."
+      - pt: "マリオ, depois と, depois アナ."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso. Dois nomes, e o と no meio."
+        - pt: "Sem o, sem a, só os nomes. Perfeito."
+
+  - id: s11
+    type: explain
+    info: key
+    purpose: [introduce, import]
+    load: 2
+    concepts: {new: [dare], uses: [r-tap]}
+    say:
+      - pt: "Agora, uma palavra de pergunta. Quem, em japonês, é assim. Ouça."
+      - pause: 0.4
+      - ja: "だれ"
+        slow: true
+
+  - id: s11b
+    type: model
+    purpose: [weave]
+    load: 1
+    concepts: {uses: [dare, r-tap]}
+    say:
+      - pt: "Repete comigo."
+      - ja: "だれ"
+        slow: true
+    expect: ["だれ"]
+    note:
+      - pt: "O r é o mesmo de caro, que você já conhece: a língua só encosta e sai."
+
+  - id: s12
+    type: elicit
+    mode: build
+    purpose: [weave, friction]
+    load: 3
+    concepts: {uses: [dare, verb-final, particles, to-with, itta-went, sokuon, informal, ka-informal-nuance, omit-subject]}
+    register: informal
+    focus: [verb-final]
+    context: "Sua amiga conta que foi no show de ontem, mas não diz com quem. Você quer saber."
+    prompt:
+      - pt: "Pergunta pra ela, no informal: com quem você foi?"
+    literal: "quem com foi"
+    expect: ["だれ と いった？"]
+    accept_with_note:
+      - form: "だれ と いったか"
+        note: "Dá pra entender, mas com o か numa frase informal fica afiado, meio cobrando. Só querendo saber, é sem."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: com quem. Quem, e a partícula depois."
+        expect: ["だれ と"]
+      - prompt:
+          - pt: "Agora o foi, no fim."
+        expect: ["だれ と いった"]
+    known_errors:
+      - heard: ["いった だれ と", "いっただれと"]
+        diagnosis: "ordem do português: o verbo antes do com quem"
+        respond: hint
+        say:
+          - pt: "Hum, e o verbo? Em japonês ele vai lá no fim, mesmo na pergunta."
+      - heard: ["と だれ いった", "とだれいった"]
+        diagnosis: "ordem do português: a preposição antes do quem"
+        respond: hint
+        say:
+          - pt: "Quase! A partícula vem depois do quem."
+      - heard: ["だれ と いったですか", "だれといったですか"]
+        diagnosis: "pôs a forma do formal num verbo informal, com amiga"
+        respond: hint
+        say:
+          - pt: "Hum, いった já é informal. Com amiga, a pergunta não leva forma nenhuma."
+    hints:
+      - pt: "Quem, a partícula do com, e o foi no fim. A pergunta fica só na voz."
+      - pt: "だれ と, e depois いった, perguntando."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! Quem com, foi. E a pergunta fica só na voz."
+        - pt: "Boa. O verbo no fim, até na pergunta."
+
+  - id: s13
+    type: elicit
+    mode: build
+    purpose: [weave, mask-repetition]
+    load: 2
+    concepts: {uses: [dare, desu, ka, omit-subject]}
+    register: formal
+    focus: [ka]
+    context: "No escritório, uma colega te mostra uma foto da festa da empresa. Tem um rapaz que você não conhece."
+    prompt:
+      - pt: "Pergunta pra ela, no formal: quem é?"
+    literal: "quem é"
+    expect: ["だれですか"]
+    known_errors:
+      - heard: ["だれです"]
+        diagnosis: "pergunta formal sem か"
+        respond: hint
+        say:
+          - pt: "Quase! No formal, falta o ponto de interrogação falado."
+    hints:
+      - pt: "Quem, です, e o ponto de interrogação falado."
+      - pt: "だれ, depois です, depois か."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Quem é, e você lembrou do か no fim."
+        - pt: "Boa. A mesma frase serve pra quem é ele, quem é ela."
+
+  - id: s14
+    type: explain
+    info: key
+    purpose: [introduce, import, consciousness]
+    load: 2
+    concepts: {new: [dareka], uses: [dare, ka]}
+    say:
+      - pt: "Agora, uma ideia bonita. Quando alguém te pergunta quem, e você não quer dizer, o que você responde? Alguém."
+      - pt: "Alguém é a resposta que não responde ao quem. E o japonês monta essa palavra assim: quem, mais o ponto de interrogação falado. Ouça."
+      - pause: 0.4
+      - ja: "だれか"
+        slow: true
+      - pause: 0.4
+      - pt: "É como se a pergunta continuasse ali, sem resposta. O か também serve pra fazer palavras."
+
+  - id: s15
+    type: elicit
+    mode: build
+    purpose: [introduce, friction]
+    load: 3
+    concepts: {uses: [dareka, particles, to-with, itta-went, sokuon, verb-final, informal, omit-subject]}
+    register: informal
+    focus: [dareka]
+    context: "Sua irmã saiu no sábado. Sua mãe pergunta se ela foi sozinha. Você sabe que não, mas não sabe com quem."
+    prompt:
+      - pt: "Como você responderia pra sua mãe, no informal: ela foi com alguém."
+    literal: "alguém com foi"
+    expect: ["だれか と いった"]
+    scaffold:
+      - prompt:
+          - pt: "Primeiro, só a palavra alguém. Quem, mais か."
+        expect: ["だれか"]
+      - prompt:
+          - pt: "Agora: com alguém. A partícula depois."
+        expect: ["だれか と"]
+    known_errors:
+      - heard: ["だれ と いった", "だれといった"]
+        diagnosis: "sem o か de だれか; ficou com quem foi"
+        respond: hint
+        say:
+          - pt: "Hum, assim é com quem ela foi, uma pergunta. Alguém é quem, mais か."
+      - heard: ["いった だれか と", "いっただれかと"]
+        diagnosis: "ordem do português: o verbo antes do com alguém"
+        respond: hint
+        say:
+          - pt: "Perto! Alguém com vem antes; o foi fecha a frase."
+    hints:
+      - pt: "Alguém é quem, mais か. Depois a partícula do com, e o foi."
+      - pt: "だれか, depois と, depois いった."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! Respondeu sem responder."
+        - pt: "Boa. Alguém com, foi."
+
+  - id: s16
+    type: explain
+    info: key
+    purpose: [introduce]
+    load: 2
+    concepts: {new: [doko], uses: [desu, ka]}
+    say:
+      - pt: "Mais uma palavra de pergunta. Onde, em japonês, é assim. Ouça."
+      - pause: 0.4
+      - ja: "どこ"
+        slow: true
+      - pause: 0.4
+      - pt: "E pra perguntar onde é, onde ele tá, onde eles estão, no formal, é uma frase só. Ouça."
+      - pause: 0.4
+      - ja: "どこですか"
+
+  - id: s17
+    type: elicit
+    mode: build
+    purpose: [introduce, consciousness]
+    load: 2
+    concepts: {uses: [doko, desu, ka, omit-subject]}
+    register: formal
+    focus: [ka]
+    context: "Num shopping, você pergunta pelo bufê e o funcionário diz que mudou de lugar. Você não sabe pra onde."
+    prompt:
+      - pt: "Pergunta pra ele, no formal: onde é?"
+    literal: "onde é"
+    expect: ["どこですか"]
+    known_errors:
+      - heard: ["どこです"]
+        diagnosis: "pergunta formal sem か"
+        respond: hint
+        say:
+          - pt: "Quase! No formal, a pergunta precisa do ponto de interrogação falado."
+      - heard: ["だれですか"]
+        diagnosis: "usou だれ, quem, no lugar de どこ, onde"
+        respond: hint
+        say:
+          - pt: "Hum, isso é quem é. Você quer saber o lugar."
+    hints:
+      - pt: "Onde, です, e o か."
+      - pt: "どこ, depois です, depois か."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso. Sem o ele, sem o bufê. O contexto diz."
+        - pt: "Boa. Onde é, e o か no fim."
+
+  - id: s18
+    type: elicit
+    mode: build
+    purpose: [weave, mask-repetition]
+    load: 2
+    concepts: {uses: [doko, itta-went, sokuon, verb-final, informal, omit-subject]}
+    register: informal
+    context: "Seu amigo sumiu da festa. Você encontra a namorada dele e quer saber onde ele foi."
+    prompt:
+      - pt: "Pergunta pra ela, no informal: onde ele foi?"
+    literal: "onde foi"
+    expect: ["どこ いった？"]
+    known_errors:
+      - heard: ["いった どこ", "いったどこ"]
+        diagnosis: "ordem do português: o verbo antes do onde"
+        respond: hint
+        say:
+          - pt: "Quase! Em japonês, o foi espera até o fim."
+      - heard: ["どこですか"]
+        diagnosis: "perguntou onde é, no formal, sem o foi"
+        respond: hint
+        say:
+          - pt: "Isso é onde é, no formal. Ela é sua amiga, e você quer saber onde ele foi."
+    hints:
+      - pt: "Onde, e o foi no fim. A pergunta fica só na voz."
+      - pt: "どこ, e depois いった, perguntando."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! Onde, foi. O verbo no fim, e a voz pergunta."
+        - pt: "Sem o ele, e sem forma nenhuma. Bem informal."
+
+  - id: s19
+    type: explain
+    info: key
+    purpose: [introduce, weave]
+    load: 2
+    concepts: {new: [dokoka], uses: [doko, dareka]}
+    say:
+      - pt: "Agora, o mesmo truque. Quem, mais か, virou alguém. Então onde, mais か, vira algum lugar. Ouça."
+      - pause: 0.4
+      - ja: "どこか"
+        slow: true
+
+  - id: s20
+    type: elicit
+    mode: derive
+    purpose: [introduce, weave]
+    load: 2
+    concepts: {uses: [dokoka, itta-went, sokuon, verb-final, yo, informal, omit-subject]}
+    register: informal
+    focus: [dokoka]
+    context: "Na festa, você perguntou pra namorada do seu amigo onde ele foi. Ela não sabe direito, e já tá meio cansada de perguntas."
+    prompt:
+      - pt: "Como ela responderia, no informal: foi pra algum lugar, ué!"
+    literal: "algum lugar foi"
+    expect: ["どこか いったよ"]
+    accept_with_note:
+      - form: "どこか いった"
+        note: "Certo. Com o ponto de exclamação falado no fim, fica o ué de quem não sabe mais nada."
+    known_errors:
+      - heard: ["どこ いったよ", "どこいったよ", "どこ いった"]
+        diagnosis: "sem o か de どこか; ficou onde foi"
+        respond: hint
+        say:
+          - pt: "Hum, assim é onde ele foi. Algum lugar é onde, mais か."
+    hints:
+      - pt: "Algum lugar é onde, mais か. Depois o foi, e o ponto de exclamação falado."
+      - pt: "どこか, depois いった, e o よ."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! Onde, mais か, e pronto: algum lugar."
+        - pt: "Boa. E o よ dá o tom de chega de pergunta."
+
+  - id: s21
+    type: elicit
+    mode: build
+    purpose: [weave]
+    load: 4
+    concepts: {uses: [dareka, dokoka, particles, to-with, itta-went, sokuon, verb-final, informal, omit-subject]}
+    register: informal
+    focus: [verb-final]
+    context: "Agora, a frase grande. Sua prima sumiu o dia todo, e a tia pergunta por ela. Você só sabe que ela saiu com alguém, pra algum lugar."
+    prompt:
+      - pt: "Como você contaria pra tia, no informal: ela foi pra algum lugar com alguém."
+    literal: "alguém com, algum lugar, foi"
+    expect: ["だれか と どこか いった"]
+    accept_with_note:
+      - form: "どこか だれか と いった"
+        note: "Certo também. Antes do verbo, a ordem pode trocar. O que não muda é o いった no fim."
+    scaffold:
+      - prompt:
+          - pt: "Uma ideia por vez. Primeiro: com alguém."
+        expect: ["だれか と"]
+      - prompt:
+          - pt: "Agora junta o algum lugar."
+        expect: ["だれか と どこか"]
+      - prompt:
+          - pt: "E o verbo, no fim: foi."
+        expect: ["だれか と どこか いった"]
+    known_errors:
+      - heard: ["いった だれか と どこか", "いっただれかとどこか", "いった どこか だれか と"]
+        diagnosis: "ordem do português: o verbo no começo"
+        respond: hint
+        say:
+          - pt: "As peças tão certas. Só o verbo vai lá pro fim."
+      - heard: ["と だれか どこか いった", "とだれかどこかいった"]
+        diagnosis: "ordem do português: a preposição antes do alguém"
+        respond: hint
+        say:
+          - pt: "Quase! A partícula vem depois do alguém."
+      - heard: ["だれ と どこ いった", "だれとどこいった"]
+        diagnosis: "sem os か; virou com quem e onde ela foi"
+        respond: hint
+        say:
+          - pt: "Hum, assim virou pergunta: com quem, onde. Alguém e algum lugar levam か."
+    hints:
+      - pt: "Uma ideia por vez: com alguém, algum lugar, e o verbo no fim."
+      - pt: "だれか と, depois どこか, depois いった."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Bravo! Alguém com, algum lugar, foi. Uma ideia de cada vez."
+        - pt: "Isso! Uma frase inteira, com o verbo lá no fim."
+
+  - id: s22
+    type: explain
+    info: key
+    purpose: [reset-load, introduce]
+    load: 2
+    concepts: {new: [nani], uses: [desu, ka]}
+    say:
+      - pt: "Agora deixa essa frase ir. Não precisa guardar. Ela volta quando for útil."
+      - pause: 0.6
+      - pt: "Última palavra de pergunta de hoje. O quê, em japonês, é assim. Ouça."
+      - pause: 0.4
+      - ja: "なに"
+        slow: true
+      - pause: 0.4
+      - pt: "Antes de です, o なに encurta um pouquinho e vira なん. Ouça."
+      - pause: 0.4
+      - ja: "なんですか"
+
+  - id: s22b
+    type: model
+    purpose: [weave]
+    load: 1
+    concepts: {uses: [nani, desu, ka]}
+    say:
+      - pt: "Repete: o que é?"
+      - ja: "なんですか"
+    expect: ["なんですか"]
+
+  - id: s23
+    type: elicit
+    mode: build
+    purpose: [introduce, consciousness]
+    load: 2
+    concepts: {uses: [nani, desu, ka, omit-subject]}
+    register: formal
+    focus: [ka]
+    context: "Num almoço do trabalho, um colega te oferece um petisco que você nunca viu."
+    prompt:
+      - pt: "Pergunta pra ele, no formal: o que é isso?"
+    literal: "o que é"
+    expect: ["なんですか"]
+    accept_with_note:
+      - form: "なにですか"
+        note: "Dá pra entender. Antes de です, o なに costuma encurtar pra なん."
+    known_errors:
+      - heard: ["なんです", "なにです"]
+        diagnosis: "pergunta formal sem か"
+        respond: hint
+        say:
+          - pt: "Quase! Falta o ponto de interrogação falado, no fim."
+      - heard: ["だれですか", "どこですか"]
+        diagnosis: "trocou a palavra de pergunta"
+        respond: hint
+        say:
+          - pt: "Hum, você quer saber que coisa é. Qual era o o quê?"
+    hints:
+      - pt: "O quê, já encurtado, depois です e か. Sem o isso."
+      - pt: "なん, depois です, depois か."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso. Sem o isso: o petisco tá na sua frente."
+        - pt: "Boa. O quê é, e o か no fim."
+
+  - id: s24
+    type: elicit
+    mode: method
+    purpose: [consciousness, weave]
+    load: 2
+    concepts: {new: [nanika], uses: [nani, dareka, dokoka, ka]}
+    answer_lang: pt
+    prompt:
+      - pt: "Agora, pensa. Quem, mais か, virou alguém. Onde, mais か, virou algum lugar."
+      - pt: "Então o quê, mais か, vira o quê? Responde em português."
+      - pause: 0.4
+      - ja: "なにか"
+    expect_meaning: "alguma coisa, algo"
+    hints:
+      - pt: "Pensa: se alguém pergunta o que você comeu, e você não quer dizer, o que você responde?"
+      - pt: "É a resposta que não responde ao o quê: alguma."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! Alguma coisa. A resposta que não responde."
+        - pt: "Boa. O mesmo truque, três palavras novas."
+
+  - id: s25
+    type: elicit
+    mode: build
+    purpose: [weave, consciousness]
+    load: 2
+    concepts: {uses: [nanika, itta-said, sokuon, informal, omit-subject]}
+    register: informal
+    focus: [nanika]
+    context: "Você tava de fone, e seu amigo mexeu a boca olhando pra você. Você tira o fone."
+    prompt:
+      - pt: "Pergunta pra ele, no informal: você disse alguma coisa?"
+    literal: "alguma coisa disse"
+    expect: ["なにか いった？"]
+    known_errors:
+      - heard: ["なに いった", "なにいった"]
+        diagnosis: "sem o か de なにか; ficou o que você disse"
+        respond: hint
+        say:
+          - pt: "Hum, assim é o que você disse. Você só quer saber se ele disse alguma coisa. Alguma coisa leva か."
+      - heard: ["いった なにか", "いったなにか"]
+        diagnosis: "ordem do português: o verbo antes"
+        respond: hint
+        say:
+          - pt: "Tá tudo aí, só a ordem: o disse fecha a frase."
+    hints:
+      - pt: "Alguma coisa, e o disse no fim. A pergunta fica só na voz."
+      - pt: "なにか, e depois いった, perguntando."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! E aqui o いった é disse. O contexto decide."
+        - pt: "Alguma coisa, disse, e a voz pergunta. Certinho."
+
+  - id: s26
+    type: elicit
+    mode: build
+    purpose: [weave]
+    load: 3
+    concepts: {uses: [dareka, nanika, itta-said, sokuon, verb-final, informal, omit-subject]}
+    register: informal
+    focus: [nanika]
+    context: "Pra fechar. Você volta pro grupo depois de atender o telefone e quer saber se perdeu alguma coisa."
+    prompt:
+      - pt: "Pergunta pros seus amigos, no informal: alguém disse alguma coisa?"
+    literal: "alguém, alguma coisa, disse"
+    expect: ["だれか なにか いった？"]
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: alguém."
+        expect: ["だれか"]
+      - prompt:
+          - pt: "Agora junta o alguma coisa."
+        expect: ["だれか なにか"]
+    known_errors:
+      - heard: ["だれ なに いった", "だれなにいった"]
+        diagnosis: "sem os か; virou quem disse o quê"
+        respond: hint
+        say:
+          - pt: "Hum, assim é quem disse o quê. Alguém e alguma coisa levam か."
+      - heard: ["だれか いった なにか", "だれかいったなにか"]
+        diagnosis: "ordem do português: o verbo no meio"
+        respond: hint
+        say:
+          - pt: "As duas palavras com か tão certas. Falta mandar o disse pro fim."
+    hints:
+      - pt: "Alguém, alguma coisa, e o disse no fim. A pergunta fica só na voz."
+      - pt: "だれか, depois なにか, depois いった."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Duas palavras com か, e você deixou o verbo pro fim."
+        - pt: "Bravo. Alguém, alguma coisa, disse."
+
+  - id: s27
+    type: cue
+    purpose: [cue, weave]
+    load: 1
+    say:
+      - pt: "Por hoje é isso. Hoje você viu que as partículas vêm depois, e fazem vários trabalhos. E que o verbo vai no fim."
+      - pt: "Os verbos de hoje foram informais. Na próxima, a gente vê a forma formal dos verbos, que termina em ます. Até lá."

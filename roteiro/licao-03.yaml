@@ -1,0 +1,601 @@
+# Lição 03 — いった e と, as aspas faladas.
+# Base: faixa 3 da aula-teste de japonês (em inglês), refeita para quem fala português.
+# Hipóteses (tudo sem revisão nativa): いった sozinho como "ele disse" / "eu disse" / "você disse?";
+# いったよ como "disse sim, viu!"; citação mantendo o registro de quem falou (さむいです と いった
+# numa conversa informal) quando se repetem as palavras de quem falou, e a forma informal também
+# aceita, como fala indireta (さむい と いった, さむいか と いった); pergunta citada com か no lugar de
+# "perguntou se" (さむいですか と いった);
+# よ dentro da citação (まずいよ と いった, つめたいよ と いった); ともだちです para "é meu amigo" sem possessivo.
+# Sem だ informal: nenhum nome + よ no informal, nenhum nome sozinho citado com と.
+# Perguntas citadas: esperado no formal (ですか と いった); forma informal aceita com nota.
+# v2 (2026-11-26): correções da revisão revisoes/03-2026-11-26.md: B2 (parte da lição), C1, C2, C3, C4, S1, S2.
+#   Não aplicados: B1 [humano] (s22 ainda ensina ともだち と いった, que a 04 lê como "foi com um amigo");
+#   B2 no curso.yaml (summary de quote-register: fora do que o criador pode mudar).
+# v3 (2026-11-26): correções da revisão revisoes/03-2026-11-26-r2.md: B1, S1, S3.
+#   Não aplicados: C1 e S2 (curso.yaml e plano da 03: decisão do aluno).
+lesson: "03"
+version: 3
+title: "いった e と, as aspas faladas"
+requires: []
+introduces: [itta-said, sokuon, to-quote, quote-register, tomodachi, omit-possessive]
+reviews: [informal, ka-informal-nuance, yo, ka, desu, samui, tsumetai, tabemono, adj-before-noun, byuffe, ts-sound, warui, mazui]
+foreshadows: [particles, itta-went]
+
+steps:
+  - id: s01
+    type: elicit
+    mode: recall
+    purpose: [weave]
+    load: 3
+    concepts: {uses: [warui, tabemono, adj-before-noun, desu, yo, omit-subject]}
+    register: formal
+    focus: [adj-before-noun]
+    context: "E aí, tudo bem? Pra começar: um colega vai almoçar um pastel de feira pingando óleo, e você quer avisar."
+    prompt:
+      - pt: "Como você diria pra ele, no formal: isso é porcaria, viu! Comida que faz mal."
+    expect: ["わるい たべものですよ"]
+    accept_with_note:
+      - form: "わるい たべものです"
+        note: "Certo. Com o ponto de exclamação falado no fim, vira aviso."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: comida ruim, que faz mal. Lembra da ordem."
+        expect: ["わるい たべもの"]
+      - prompt:
+          - pt: "Agora no formal: é comida ruim."
+        expect: ["わるい たべものです"]
+    known_errors:
+      - heard: ["たべもの わるいですよ", "たべものわるいですよ", "たべもの わるいです"]
+        diagnosis: "ordem do português: o adjetivo depois do nome"
+        respond: hint
+        say:
+          - pt: "Perto! Em japonês, o ruim vem antes da comida."
+      - heard: ["まずい たべものですよ", "まずいたべものですよ"]
+        diagnosis: "usou まずい, gosto ruim, no lugar de comida que faz mal"
+        respond: hint
+        say:
+          - pt: "Hum, não é sobre o gosto. É comida que faz mal. Qual era o ruim de qualidade?"
+    hints:
+      - pt: "Ruim de qualidade, depois comida, depois です, e o ponto de exclamação falado."
+      - pt: "Começa com わるい, depois たべもの."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! Ruim antes da comida, e o よ do aviso no fim."
+        - pt: "Boa, você lembrou de tudo."
+
+  - id: s02
+    type: explain
+    info: key
+    purpose: [introduce, import]
+    load: 2
+    concepts: {new: [itta-said], uses: [informal, omit-subject]}
+    say:
+      - pt: "Agora, uma palavra nova. Disse, em japonês informal, é assim. Ouça."
+      - pause: 0.4
+      - ja: "いった"
+        slow: true
+      - pause: 0.4
+      - pt: "E serve pra todo mundo: eu disse, ele disse, a gente disse. Quem disse, o contexto diz. Você já faz isso em português, quando diz só disse."
+
+  - id: s03
+    type: model
+    purpose: [introduce]
+    load: 2
+    concepts: {new: [sokuon], uses: [itta-said, byuffe]}
+    say:
+      - pt: "Repete."
+      - ja: "いった"
+    expect: ["いった"]
+    note:
+      - pt: "Repara na pausa no meio da palavra. É uma batida de silêncio, a mesma do bufê, ビュッフェ. O português não tem essa pausa, então vale exagerar no começo."
+
+  - id: s04
+    type: elicit
+    mode: build
+    purpose: [import]
+    load: 2
+    concepts: {uses: [itta-said, sokuon, informal, omit-subject]}
+    register: informal
+    context: "Seu amigo quer saber se o Mario já contou a novidade pra todo mundo. Ele contou."
+    prompt:
+      - pt: "Como você responderia pro seu amigo, no informal: ele disse."
+    expect: ["いった"]
+    hints:
+      - pt: "Só a palavra disse. Sem ele."
+      - pt: "Só いった, sem ele."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso. Uma palavra só, e sem o ele."
+        - pt: "Boa. Uma palavra, e serve pra ele também."
+
+  - id: s05
+    type: elicit
+    mode: transform
+    purpose: [weave, mask-repetition]
+    load: 2
+    concepts: {uses: [itta-said, sokuon, yo, informal, omit-subject]}
+    register: informal
+    focus: [yo]
+    context: "Agora seu amigo duvida: ah, o Mario não falou nada. Você tem certeza que falou."
+    prompt:
+      - pt: "Como você retrucaria, no informal: disse sim, viu!"
+    expect: ["いったよ"]
+    known_errors:
+      - heard: ["いった"]
+        diagnosis: "sem よ; faltou o tom de contradição"
+        respond: hint
+        say:
+          - pt: "Certo, mas você tá discordando dele. Cadê o ponto de exclamação falado?"
+    hints:
+      - pt: "Disse, e o ponto de exclamação falado no fim."
+      - pt: "いった, e o よ."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! O よ faz o sim, viu."
+        - pt: "Boa. O mesmo よ do ué, agora com disse."
+
+  - id: s06
+    type: elicit
+    mode: transform
+    purpose: [weave, consciousness]
+    load: 2
+    concepts: {uses: [itta-said, sokuon, informal, ka-informal-nuance, omit-subject]}
+    register: informal
+    focus: [informal]
+    context: "Agora é você quem quer saber. Seu amigo ia contar pra namorada que vai viajar."
+    prompt:
+      - pt: "Pergunta pra ele, no informal, só querendo saber: você disse?"
+    expect: ["いった？"]
+    accept_with_note:
+      - form: "いったか"
+        note: "Dá pra entender, mas com o か numa frase informal fica afiado, meio desafiando. Só perguntando, é sem o か."
+    known_errors:
+      - heard: ["いったですか"]
+        diagnosis: "pôs a forma do formal numa palavra informal, com amigo"
+        respond: hint
+        say:
+          - pt: "Hum, いった já é informal. Com amigo, a pergunta não leva forma nenhuma."
+    hints:
+      - pt: "A mesma palavra, disse. No informal, quem pergunta é a voz."
+      - pt: "Só いった, perguntando."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso. E agora o disse é você. O contexto decide."
+        - pt: "Boa. Sem forma nenhuma, igualzinho ao português."
+
+  - id: s07
+    type: explain
+    info: key
+    purpose: [introduce, reframe]
+    load: 2
+    concepts: {new: [to-quote], uses: [itta-said, ka, yo]}
+    say:
+      - pt: "Você já tem dois sinais falados: o ponto de interrogação falado, か, e o ponto de exclamação falado, よ."
+      - pt: "Tem mais um, e é aquela palavrinha que eu prometi: as aspas faladas, と. Em português, o que marca a citação vem antes: disse que tá frio. Em japonês, o と vem depois."
+      - pt: "Então o japonês põe primeiro o que ele disse, depois as aspas faladas, e só no fim, disse. Tipo: tá frio, aspas, disse. Ouça."
+      - pause: 0.4
+      - ja: "さむい と いった"
+
+  - id: s08
+    type: elicit
+    mode: build
+    purpose: [introduce]
+    load: 3
+    concepts: {uses: [to-quote, itta-said, sokuon, samui, informal, omit-subject]}
+    register: informal
+    focus: [to-quote]
+    context: "Você saiu com dois amigos. Um deles disse, no informal: tô com frio. O outro não ouviu."
+    prompt:
+      - pt: "Como você contaria pro outro amigo: ele disse que tá com frio."
+    expect: ["さむい と いった"]
+    scaffold:
+      - prompt:
+          - pt: "Primeiro, só o que ele disse, do jeito que ele disse: tô com frio."
+        expect: ["さむい"]
+      - prompt:
+          - pt: "Agora as aspas faladas, logo depois."
+        expect: ["さむい と"]
+    known_errors:
+      - heard: ["いった さむい", "いったさむい", "いった と さむい"]
+        diagnosis: "ordem do português: disse antes da citação"
+        respond: hint
+        say:
+          - pt: "Hum, e a ordem? Em japonês, o que ele disse vem primeiro."
+      - heard: ["さむい いった", "さむいいった"]
+        diagnosis: "sem と; faltaram as aspas faladas"
+        respond: hint
+        say:
+          - pt: "Falta pouco. Entre o que ele disse e o disse, faltam as aspas faladas."
+    hints:
+      - pt: "O que ele disse, depois as aspas faladas, depois disse."
+      - pt: "さむい, depois と, depois いった."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! Tá frio, aspas, disse."
+        - pt: "Boa. O disse lá no fim."
+
+  - id: s09
+    type: elicit
+    mode: build
+    purpose: [weave, mask-repetition]
+    load: 3
+    concepts: {uses: [to-quote, itta-said, sokuon, mazui, yo, informal, omit-subject]}
+    register: informal
+    focus: [to-quote]
+    context: "Seu amigo provou o café da lanchonete e disse, no informal: tá ruim, viu! Agora você conta pra sua irmã."
+    prompt:
+      - pt: "Como você contaria: ele disse que tá ruim, viu."
+    expect: ["まずいよ と いった"]
+    accept_with_note:
+      - form: "まずい と いった"
+        note: "Certo. Ele tinha dito com o よ, e dá pra pôr o よ dentro das aspas também."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro, o que ele disse, do jeito dele: tá ruim, viu!"
+        expect: ["まずいよ"]
+      - prompt:
+          - pt: "Agora as aspas faladas, logo depois."
+        expect: ["まずいよ と"]
+    known_errors:
+      - heard: ["いった まずいよ", "いったまずいよ", "いった と まずいよ"]
+        diagnosis: "ordem do português: disse antes da citação"
+        respond: hint
+        say:
+          - pt: "Perto! Em japonês, a citação vem antes do disse, inteirinha."
+      - heard: ["わるいよ と いった", "わるい と いった"]
+        diagnosis: "usou わるい para gosto ruim"
+        respond: hint
+        say:
+          - pt: "Hum, é sobre o gosto do café. Ruim de gosto é outra palavra."
+    hints:
+      - pt: "Ruim de gosto com o よ, as aspas faladas, e disse."
+      - pt: "まずいよ, depois と, depois いった."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! Até o よ dele vai pra dentro das aspas."
+        - pt: "Boa. As aspas guardam o jeito que ele falou."
+
+  - id: s10
+    type: explain
+    info: key
+    purpose: [introduce, preventive-correction]
+    load: 2
+    concepts: {new: [quote-register], uses: [to-quote, itta-said, informal, desu, samui]}
+    say:
+      - pt: "Agora, um detalhe. E se quem falou foi formal?"
+      - pt: "Imagina: um cliente te disse, no formal, さむいです. Depois você conta pro seu amigo. O いった é informal, porque você tá falando com seu amigo."
+      - pt: "Mas quando você repete as palavras dele, do jeitinho que ele falou, o です fica. Como aspas de verdade. Ouça."
+      - pause: 0.4
+      - ja: "さむいです と いった"
+
+  - id: s11
+    type: elicit
+    mode: build
+    purpose: [introduce, friction]
+    load: 3
+    concepts: {uses: [quote-register, to-quote, itta-said, sokuon, samui, desu, informal, omit-subject]}
+    register: informal
+    focus: [quote-register]
+    context: "O senhor Tanaka, um cliente, chegou na reunião e disse, no formal: tá frio. À noite, você conta pro seu amigo."
+    prompt:
+      - pt: "Como você contaria pro seu amigo, repetindo as palavras do senhor Tanaka: ele disse que tá frio."
+    expect: ["さむいです と いった"]
+    accept_with_note:
+      - form: "さむい と いった"
+        note: "Certo também: assim você conta com as suas palavras. Repetindo as dele, ficaria com です."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro, o que o senhor Tanaka disse, do jeito dele, no formal."
+        expect: ["さむいです"]
+      - prompt:
+          - pt: "Agora as aspas faladas, logo depois."
+        expect: ["さむいです と"]
+    known_errors:
+      - heard: ["さむいです と いったです", "さむいですといったです"]
+        diagnosis: "pôs です também no いった; quem fala com o amigo é você, e o disse fica informal"
+        respond: hint
+        say:
+          - pt: "Quase! O です é do senhor Tanaka. O disse é seu, e você tá falando com o amigo."
+      - heard: ["いった さむいです", "いったさむいです"]
+        diagnosis: "ordem do português: disse antes da citação"
+        respond: hint
+        say:
+          - pt: "Hum, e a ordem? Primeiro o que ele disse. O disse vai no fim."
+    hints:
+      - pt: "Nas aspas, do jeito do senhor Tanaka, com です."
+      - pt: "さむいです, depois と, depois いった."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! Ele falou com forma, e as aspas guardam a forma."
+        - pt: "Boa. O いった é seu, informal. O です é dele."
+
+  - id: s12
+    type: elicit
+    mode: derive
+    purpose: [consciousness]
+    load: 4
+    concepts: {uses: [quote-register, to-quote, itta-said, sokuon, samui, desu, ka, informal, omit-subject]}
+    register: informal
+    focus: [ka]
+    context: "Agora o senhor Tanaka te perguntou, no formal: tá frio lá fora? E você conta pro seu amigo."
+    prompt:
+      - pt: "Como você contaria pro seu amigo, repetindo as palavras do senhor Tanaka: ele perguntou se tá frio."
+    expect: ["さむいですか と いった"]
+    accept_with_note:
+      - form: "さむいか と いった"
+        note: "Certo também: contando com as suas palavras, o か só marca que foi pergunta. Repetindo as dele, ficaria com です."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro, a pergunta do senhor Tanaka, do jeito dele, no formal: tá frio?"
+        expect: ["さむいですか"]
+      - prompt:
+          - pt: "Agora as aspas faladas, logo depois."
+        expect: ["さむいですか と"]
+    known_errors:
+      - heard: ["さむいです と いった", "さむいですといった", "さむい と いった", "さむいといった"]
+        diagnosis: "citou uma afirmação; a pergunta citada precisa do か"
+        respond: hint
+        say:
+          - pt: "Quase! Assim ele disse que tá frio. Ele perguntou. O que faz a pergunta, no formal?"
+    hints:
+      - pt: "Você não precisa de perguntou. Cite a pergunta dele, com o ponto de interrogação falado."
+      - pt: "さむいですか, depois と, depois いった."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! O か dentro das aspas já faz o perguntou."
+        - pt: "Bravo. Tá frio, ponto de interrogação, aspas, disse."
+
+  - id: s13
+    type: explain
+    info: interest
+    purpose: [reset-load, consciousness]
+    load: 1
+    concepts: {uses: [to-quote]}
+    say:
+      - pt: "Repara no que você fez. Você não sabe dizer perguntou, nem se. E disse a mesma coisa."
+      - pt: "É isso que a gente chama de traduzir a ideia, não as palavras. Com pouco japonês, dá pra dizer muito."
+
+  - id: s14
+    type: explain
+    info: key
+    purpose: [introduce]
+    load: 2
+    concepts: {new: [tomodachi]}
+    say:
+      - pt: "Mais uma palavra. Amigo, amiga, amigos, é tudo uma palavra só. Ouça."
+      - pause: 0.4
+      - ja: "ともだち"
+        slow: true
+
+  - id: s15
+    type: model
+    purpose: [introduce, import]
+    load: 1
+    concepts: {uses: [tomodachi]}
+    say:
+      - pt: "Repete."
+      - ja: "ともだち"
+    expect: ["ともだち"]
+    note:
+      - pt: "O fim da palavra soa como o ti de tia, do jeito que muito brasileiro fala: tchi."
+
+  - id: s16
+    type: explain
+    info: key
+    purpose: [introduce, import]
+    load: 2
+    concepts: {new: [omit-possessive], uses: [tomodachi, desu, omit-subject]}
+    say:
+      - pt: "E como seria: é meu amigo? Você já sabe que o japonês tira o eu, o ele, quando o contexto diz."
+      - pt: "Com o meu, o seu, o dele, é parecido. Dá pra dizer meu, mas quase nunca precisa. Na maioria das vezes, só amigo é. Ouça."
+      - pause: 0.4
+      - ja: "ともだちです"
+
+  - id: s17
+    type: elicit
+    mode: build
+    purpose: [import]
+    load: 2
+    concepts: {uses: [omit-possessive, tomodachi, desu, omit-subject]}
+    register: formal
+    context: "Você tá numa reunião com um rapaz, e o seu chefe pergunta quem ele é."
+    prompt:
+      - pt: "Como você responderia pro chefe, no formal: é meu amigo."
+    literal: "amigo é"
+    expect: ["ともだちです"]
+    hints:
+      - pt: "Sem o meu. Só amigo, e です."
+      - pt: "ともだち, e o です no fim."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso. Sem o meu: o contexto já diz de quem é."
+        - pt: "Boa. Amigo é, e pronto."
+
+  - id: s18
+    type: elicit
+    mode: transform
+    purpose: [mask-repetition, weave]
+    load: 2
+    concepts: {uses: [omit-possessive, tomodachi, informal, omit-subject]}
+    register: informal
+    focus: [informal]
+    context: "Agora, numa festa, seu amigo tá conversando com uma moça que você não conhece."
+    prompt:
+      - pt: "Pergunta pra ele, no informal: é sua amiga?"
+    expect: ["ともだち？"]
+    known_errors:
+      - heard: ["ともだちですか"]
+        diagnosis: "pergunta formal com amigo"
+        respond: hint
+        say:
+          - pt: "Tá certo pra um colega. Pro amigo, menos forma: a pergunta fica só na voz."
+    hints:
+      - pt: "Sem o sua, e sem forma. Quem pergunta é a voz."
+      - pt: "Só ともだち, perguntando."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! Sem sua, sem forma. Uma palavra só."
+        - pt: "Boa. E a mesma palavra serve pra amigo e pra amiga."
+
+  - id: s19
+    type: elicit
+    mode: build
+    purpose: [weave]
+    load: 3
+    concepts: {uses: [quote-register, to-quote, omit-possessive, tomodachi, itta-said, sokuon, desu, informal, omit-subject]}
+    register: informal
+    focus: [to-quote]
+    context: "No trabalho, a moça da recepção disse pra você, no formal, que um rapaz na porta é amigo dela. Depois, você conta pro seu amigo."
+    prompt:
+      - pt: "Como você contaria pro seu amigo, repetindo as palavras dela: ela disse que é amigo dela."
+    expect: ["ともだちです と いった"]
+    scaffold:
+      - prompt:
+          - pt: "Primeiro, o que ela disse, do jeito dela, no formal: é meu amigo."
+        expect: ["ともだちです"]
+      - prompt:
+          - pt: "Agora as aspas faladas, logo depois."
+        expect: ["ともだちです と"]
+    known_errors:
+      - heard: ["いった ともだちです", "いったともだちです", "いった と ともだちです"]
+        diagnosis: "ordem do português: disse antes da citação"
+        respond: hint
+        say:
+          - pt: "Perto! Em japonês, a citação vem antes do disse."
+    hints:
+      - pt: "O que ela disse, com です, as aspas faladas, e disse."
+      - pt: "ともだちです, depois と, depois いった."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! Sem dela, e com a forma dela nas aspas."
+        - pt: "Boa. Amigo é, aspas, disse."
+
+  - id: s20
+    type: elicit
+    mode: build
+    purpose: [weave, consciousness]
+    load: 4
+    concepts: {uses: [quote-register, to-quote, tsumetai, ts-sound, tabemono, adj-before-noun, desu, ka, itta-said, sokuon, informal, omit-subject]}
+    register: informal
+    focus: [to-quote]
+    context: "Num restaurante, um cliente perguntou pro garçom, no formal, se a comida era fria, servida gelada. Você viu tudo, e depois conta pro seu amigo."
+    prompt:
+      - pt: "Como você contaria pro seu amigo, repetindo as palavras do cliente: ele perguntou se é comida fria."
+    expect: ["つめたい たべものですか と いった"]
+    accept_with_note:
+      - form: "つめたい たべものか と いった"
+        note: "Certo também: contando com as suas palavras, o か só marca que foi pergunta. Repetindo as do cliente, ficaria com です."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: comida fria, fria ao toque. Lembra da ordem."
+        expect: ["つめたい たべもの"]
+      - prompt:
+          - pt: "Agora a pergunta do cliente, do jeito dele, no formal: é comida fria?"
+        expect: ["つめたい たべものですか"]
+      - prompt:
+          - pt: "Agora as aspas faladas, e disse."
+        expect: ["つめたい たべものですか と いった"]
+    known_errors:
+      - heard: ["たべもの つめたいですか と いった", "たべものつめたいですかといった"]
+        diagnosis: "ordem do português: o adjetivo depois do nome"
+        respond: hint
+        say:
+          - pt: "Perto! O frio vem antes da comida."
+      - heard: ["いった つめたい たべものですか", "いったつめたいたべものですか"]
+        diagnosis: "ordem do português: disse antes da citação"
+        respond: hint
+        say:
+          - pt: "Hum, e a ordem? Primeiro a pergunta dele, inteirinha. O disse vai no fim."
+      - heard: ["つめたい たべものです と いった", "つめたいたべものですといった"]
+        diagnosis: "citou uma afirmação; a pergunta citada precisa do か"
+        respond: hint
+        say:
+          - pt: "Quase! Ele perguntou. O que faz a pergunta, dentro das aspas?"
+      - heard: ["さむい たべものですか と いった", "さむいたべものですかといった"]
+        diagnosis: "usou さむい, frio do tempo, para comida fria ao toque"
+        respond: hint
+        say:
+          - pt: "Hum, comida é fria ao toque. Qual era o frio de coisa?"
+    hints:
+      - pt: "Monte por partes: a pergunta do cliente, no formal. Depois as aspas faladas, depois disse."
+      - pt: "つめたい たべものですか, depois と, depois いった."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Bravo! Uma frase inteira, e sem saber dizer perguntou."
+        - pt: "Isso! O frio antes da comida, o か do cliente, e o disse no fim."
+
+  - id: s21
+    type: explain
+    info: interest
+    purpose: [reset-load, weave]
+    load: 1
+    concepts: {uses: [itta-said, to-quote, ka, yo]}
+    say:
+      - pt: "Uma curiosidade: いった também quer dizer foi. Por coincidência, disse e foi ficaram iguais. Só o contexto separa."
+      - pt: "E esses sinais falados, か, よ, と, vêm sempre depois. Eles fazem mais trabalho do que pontuação. A gente começa a ver isso na próxima."
+
+  - id: s22
+    type: elicit
+    mode: transform
+    purpose: [weave, consciousness]
+    load: 3
+    concepts: {uses: [quote-register, to-quote, tsumetai, ts-sound, itta-said, sokuon, informal, omit-subject]}
+    register: informal
+    focus: [quote-register]
+    context: "Pra fechar. Seu amigo provou o suco que você trouxe e disse, no informal: tá gelado! Depois, você conta pra sua irmã."
+    prompt:
+      - pt: "Como você contaria pra sua irmã, repetindo as palavras dele: ele disse que tá gelado."
+    expect: ["つめたい と いった"]
+    accept_with_note:
+      - form: "つめたいよ と いった"
+        note: "Certo. O よ dele vai junto pra dentro das aspas."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro, o que ele disse, do jeito dele, no informal: tá gelado."
+        expect: ["つめたい"]
+      - prompt:
+          - pt: "Agora as aspas faladas, logo depois."
+        expect: ["つめたい と"]
+    known_errors:
+      - heard: ["つめたいです と いった", "つめたいですといった"]
+        diagnosis: "pôs です na citação; quem falou foi informal"
+        respond: hint
+        say:
+          - pt: "Quase! Dessa vez ele falou no informal, sem forma. Repetindo as palavras dele, fica sem."
+      - heard: ["さむい と いった", "さむいといった"]
+        diagnosis: "usou さむい, frio do tempo, para suco gelado ao toque"
+        respond: hint
+        say:
+          - pt: "Hum, suco é frio ao toque. Qual era o frio de coisa?"
+      - heard: ["いった つめたい", "いったつめたい", "いった と つめたい"]
+        diagnosis: "ordem do português: disse antes da citação"
+        respond: hint
+        say:
+          - pt: "Falta pouco. Em japonês, a citação vem antes do disse."
+    hints:
+      - pt: "Ele falou sem forma. Repetindo as palavras dele, fica sem."
+      - pt: "つめたい, depois と, depois いった."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso! Ele falou sem forma, e as palavras dele ficam sem."
+        - pt: "Boa. Repetindo as palavras de quem falou, a forma é a dele."
+
+  - id: s23
+    type: cue
+    purpose: [cue]
+    load: 1
+    say:
+      - pt: "Por hoje é isso. Hoje você contou o que os outros disseram, e até o que perguntaram. Até a próxima."

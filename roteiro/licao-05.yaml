@@ -1,0 +1,696 @@
+# Lição 05 — Verbos: ます no formal, う no informal.
+# Base: faixa 5 da aula-teste de japonês (em inglês), refeita para quem fala português.
+# Hipóteses (tudo sem revisão nativa): たべます/たべる e のみます/のむ como formal/informal;
+# o presente servindo de futuro (たなかさんと たべます = vou almoçar com o senhor Tanaka);
+# のみますか sugerindo bebida alcoólica, como o nosso "você bebe?"; なにか のむ？ como oferta
+# ("quer beber alguma coisa?"); なにか のむ？ e なにか たべる？ sem を (fala informal);
+# のみものですか para "são bebidas?" com um garçom; だれか と たべる？ sem が/に.
+# Reenquadramento didático, não descrição padrão: "trocar もの por ます" (s17) é ponte de memória
+# entre palavras que de fato dividem a raiz (たべ-, のみ-), não uma regra produtiva de derivação.
+# を só é antecipado no fecho (s26), sem nome e sem exemplo.
+# v2 (2026-11-26): correções da revisão 05-2026-11-26.md: B1, C1, C2, S1, S2, S3 (plano 06), S5, S6.
+# v3 (2026-11-26): correções da revisão 05-2026-11-26-r2.md: C2, S1, S2, S4, S5 (e a dica da s01 sem "quem pergunta é a voz").
+lesson: "05"
+version: 3
+title: "Verbos: ます no formal, う no informal"
+requires: []
+introduces: [masu-form, taberu, u-form, no-future, plural-context, nomimono, mono-derivation, nomu, implied-want]
+reviews: [verb-final, tabemono, to-with, dare, dareka, nanika, itta-went, informal, ka, omit-subject, ii-refusal, san]
+foreshadows: [o-particle]
+
+steps:
+  - id: s01
+    type: elicit
+    mode: recall
+    purpose: [weave]
+    load: 1
+    concepts: {uses: [dare, informal]}
+    register: informal
+    context: "Oi! Pra aquecer. O telefone da sua casa tocou, e seu irmão atendeu. Você quer saber quem ligou."
+    prompt:
+      - pt: "Pergunta pra ele, com uma palavra só, no informal: quem?"
+    expect: ["だれ？"]
+    hints:
+      - pt: "A palavra de pergunta pra pessoa. Sem か; a voz sobe no fim."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Uma palavra, e a voz faz a pergunta."
+        - pt: "Isso. Quem, sem forma nenhuma."
+
+  - id: s02
+    type: elicit
+    mode: recall
+    purpose: [weave]
+    load: 2
+    concepts: {uses: [dareka, informal]}
+    register: informal
+    focus: [dareka]
+    context: "Seu irmão atendeu o telefone, mas a pessoa desligou sem dizer o nome. Você pergunta quem era."
+    prompt:
+      - pt: "Como ele responderia, com uma palavra só, no informal: alguém."
+    expect: ["だれか"]
+    known_errors:
+      - heard: ["だれ"]
+        diagnosis: "sem o か; ficou quem, a pergunta, e não alguém"
+        respond: hint
+        say:
+          - pt: "Hum, assim é quem, a pergunta. Alguém é a resposta que não responde."
+    hints:
+      - pt: "Alguém é quem, mais aquele ponto de interrogação falado."
+      - pt: "だれ, e o か colado."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Quem, mais か: a resposta que não responde."
+        - pt: "Perfeito. Você lembrou do truque do か."
+
+  - id: s03
+    type: explain
+    info: key
+    purpose: [introduce, weave]
+    load: 2
+    concepts: {new: [masu-form], uses: [itta-went, informal, verb-final, desu]}
+    say:
+      - pt: "Hoje, verbos. Na lição passada, o único verbo foi いった, e ele era informal."
+      - pt: "No formal, no presente, todo verbo japonês termina com o mesmo pedaço: ます."
+      - pause: 0.4
+      - pt: "Pensa no です. É o jeito formal de dizer é. O ます faz isso com os verbos. E, como todo verbo, ele vai no fim da frase."
+
+  - id: s04
+    type: explain
+    info: key
+    purpose: [introduce, weave]
+    load: 2
+    concepts: {new: [taberu], uses: [masu-form, tabemono]}
+    say:
+      - pt: "Lembra de たべもの, comida? O começo tinha a ver com comer."
+      - pt: "Pois o verbo comer, no formal, é assim. Ouça."
+      - pause: 0.4
+      - ja: "たべます"
+        slow: true
+
+  - id: s05
+    type: model
+    purpose: [introduce]
+    load: 1
+    concepts: {uses: [taberu, masu-form]}
+    say:
+      - pt: "Repete comigo."
+      - ja: "たべます"
+    expect: ["たべます"]
+
+  - id: s06
+    type: elicit
+    mode: build
+    purpose: [introduce, friction]
+    load: 3
+    concepts: {uses: [taberu, masu-form, verb-final, to-with, particles, tomodachi, omit-subject, omit-possessive]}
+    register: formal
+    focus: [masu-form, verb-final]
+    context: "No trabalho, uma colega pergunta se você almoça sozinho. Não: você almoça sempre com um amigo."
+    prompt:
+      - pt: "Como você responderia pra ela, no formal: eu como com um amigo."
+    literal: "amigo com como"
+    expect: ["ともだち と たべます"]
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: com um amigo. A partícula vem depois."
+        expect: ["ともだち と"]
+      - prompt:
+          - pt: "Agora o verbo comer, formal, lá no fim."
+        expect: ["ともだち と たべます"]
+    known_errors:
+      - heard: ["ともだち と たべますです", "ともだちとたべますです"]
+        diagnosis: "pôs です depois do verbo; o ます já é o formal"
+        respond: hint
+        say:
+          - pt: "Tem uma peça sobrando. O ます já faz o papel do です. Não precisa dos dois."
+      - heard: ["たべます ともだち と", "たべますともだちと"]
+        diagnosis: "ordem do português: o verbo antes do com um amigo"
+        respond: hint
+        say:
+          - pt: "As peças tão certas. Só que o verbo espera até o fim."
+      - heard: ["ともだち と たべもの", "ともだちとたべもの"]
+        diagnosis: "disse comida, o nome, no lugar do verbo comer"
+        respond: hint
+        say:
+          - pt: "Isso é amigo e comida. Você precisa do verbo, comer, que termina em ます."
+    hints:
+      - pt: "Amigo, a partícula do com, e o verbo comer no fim."
+      - pt: "ともだち と, e depois たべます."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Amigo com, como. O verbo no fim, com o ます do formal."
+        - pt: "Certinho. E sem o eu, sem o meu."
+
+  - id: s07
+    type: explain
+    info: key
+    purpose: [introduce, preventive-correction]
+    load: 2
+    concepts: {new: [u-form], uses: [masu-form, taberu, informal, ka]}
+    say:
+      - pt: "E no informal? Lembra: informal é menos forma. O verbo troca o ます por outro fim."
+      - pt: "No presente, a forma informal termina num som de u. O いった, que é passado, tem outro fim. Comer, no informal, é assim. Ouça."
+      - pause: 0.4
+      - ja: "たべる"
+        slow: true
+      - pause: 0.4
+      - pt: "E a pergunta informal continua do mesmo jeito: sem o か, só com a voz."
+
+  - id: s08
+    type: elicit
+    mode: build
+    purpose: [introduce, friction]
+    load: 3
+    concepts: {uses: [u-form, taberu, dare, to-with, particles, verb-final, informal, ka-informal-nuance, omit-subject]}
+    register: informal
+    focus: [u-form]
+    context: "Seu irmão mais novo conta que no colégio ele nunca almoça sozinho. Você fica curioso."
+    prompt:
+      - pt: "Pergunta pra ele, no informal: com quem você come?"
+    literal: "quem com come"
+    expect: ["だれ と たべる？"]
+    accept_with_note:
+      - form: "だれ と たべるか"
+        note: "Dá pra entender, mas com o か numa frase informal fica afiado, meio cobrando. Só querendo saber, é sem."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: com quem. Quem, e a partícula depois."
+        expect: ["だれ と"]
+      - prompt:
+          - pt: "Agora o comer, no informal, no fim."
+        expect: ["だれ と たべる"]
+    known_errors:
+      - heard: ["だれ と たべますか", "だれとたべますか", "だれ と たべます", "だれとたべます"]
+        diagnosis: "usou a forma formal do verbo com o irmão"
+        respond: hint
+        say:
+          - pt: "Hum, isso é o formal, pra colega de trabalho. Com o seu irmão, o verbo troca o ます pelo som de u."
+      - heard: ["たべる だれ と", "たべるだれと"]
+        diagnosis: "ordem do português: o verbo antes do com quem"
+        respond: hint
+        say:
+          - pt: "Perto! O com quem vem primeiro, e o comer fecha a pergunta."
+    hints:
+      - pt: "Quem, a partícula do com, e o comer informal no fim. No informal, nada depois do verbo."
+      - pt: "だれ と, e depois たべる, com a voz subindo."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Sem ます, sem か. Bem de irmão."
+        - pt: "Isso. O verbo informal, com aquele som de u no fim, e a voz pergunta."
+
+  - id: s09
+    type: explain
+    info: key
+    purpose: [introduce, import]
+    load: 2
+    concepts: {new: [no-future], uses: [masu-form, taberu, itta-went, to-with, tomodachi]}
+    say:
+      - pt: "Agora, uma coisa que o português já faz. A gente diz amanhã eu janto com ela. Janto, no presente, e todo mundo entende que é amanhã."
+      - pt: "O japonês tem passado, como o いった, foi. Mas não tem um futuro. O presente serve pros dois. Ouça."
+      - pause: 0.4
+      - ja: "ともだちと たべます"
+      - pause: 0.4
+      - pt: "Pode ser como com um amigo, ou vou comer com um amigo. Quem diz quando é o contexto."
+
+  - id: s10
+    type: elicit
+    mode: build
+    purpose: [import, weave]
+    load: 3
+    concepts: {uses: [no-future, taberu, masu-form, san, to-with, particles, verb-final, omit-subject]}
+    register: formal
+    focus: [san, no-future]
+    context: "No trabalho, sua chefe pergunta se você vai almoçar sozinho amanhã. Não: você vai almoçar com o senhor Tanaka, um cliente."
+    prompt:
+      - pt: "Como você responderia pra ela, no formal: vou comer com o senhor Tanaka."
+    literal: "Tanaka senhor com como"
+    expect: ["たなかさん と たべます"]
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: com o senhor Tanaka. Ele é cliente, de fora do seu grupo."
+        expect: ["たなかさん と"]
+      - prompt:
+          - pt: "Agora o comer, formal. O presente já basta pro amanhã."
+        expect: ["たなかさん と たべます"]
+    known_errors:
+      - heard: ["たなか と たべます", "たなかとたべます"]
+        diagnosis: "sem さん para um cliente, de fora do grupo"
+        respond: hint
+        say:
+          - pt: "O Tanaka é cliente, de fora do seu grupo. Falta um detalhe de respeito, logo depois do nome."
+      - heard: ["たなかさん と いった", "たなかさんといった"]
+        diagnosis: "usou いった, que é passado; pro vou comer, o presente basta"
+        respond: hint
+        say:
+          - pt: "Hum, いった é foi, já aconteceu. Pra amanhã, o japonês usa o presente mesmo: como."
+      - heard: ["たなかさん と たべる", "たなかさんとたべる"]
+        diagnosis: "usou a forma informal do verbo com a chefe"
+        respond: hint
+        say:
+          - pt: "Com a chefe, o verbo vai no formal, com ます."
+    hints:
+      - pt: "Tanaka com さん, a partícula do com, e o comer formal no fim."
+      - pt: "たなかさん と, e depois たべます."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Vou comer, sem nenhum vou. O amanhã já tava na pergunta dela."
+        - pt: "Muito bem. E com o さん pro cliente."
+
+  - id: s11
+    type: elicit
+    mode: build
+    purpose: [weave, mask-repetition]
+    load: 3
+    concepts: {uses: [no-future, u-form, taberu, dareka, to-with, particles, verb-final, informal, ka-informal-nuance, omit-subject]}
+    register: informal
+    focus: [dareka, u-form]
+    context: "Sábado de manhã. Sua amiga diz que vai jantar fora hoje à noite. Você quer saber se ela vai sozinha."
+    prompt:
+      - pt: "Pergunta pra ela, no informal: você vai comer com alguém?"
+    literal: "alguém com come"
+    expect: ["だれか と たべる？"]
+    accept_with_note:
+      - form: "だれか と たべるか"
+        note: "Dá pra entender, mas o か no informal fica afiado. Só querendo saber, a pergunta fica sem ele."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: com alguém. Alguém, e a partícula depois."
+        expect: ["だれか と"]
+      - prompt:
+          - pt: "Agora o comer, no informal."
+        expect: ["だれか と たべる"]
+    known_errors:
+      - heard: ["だれ と たべる", "だれとたべる"]
+        diagnosis: "sem o か de だれか; virou com quem você vai comer"
+        respond: hint
+        say:
+          - pt: "Assim é com quem, e você ainda nem sabe se tem alguém. Alguém é quem, mais か."
+      - heard: ["だれか と たべますか", "だれかとたべますか", "だれか と たべます", "だれかとたべます"]
+        diagnosis: "usou a forma formal do verbo com a amiga"
+        respond: hint
+        say:
+          - pt: "Ela é sua amiga. O verbo vai sem o ます."
+    hints:
+      - pt: "Alguém, a partícula do com, e o comer informal. Do jeito de casa, sem forma nenhuma."
+      - pt: "だれか と, e depois たべる."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Hoje à noite, e o verbo no presente. Do jeito japonês."
+        - pt: "Alguém com, come. Você nem precisou de um vai."
+
+  - id: s12
+    type: explain
+    info: key
+    purpose: [introduce, import, reset-load]
+    load: 1
+    concepts: {new: [plural-context], uses: [tomodachi, tabemono, omit-subject, ii]}
+    say:
+      - pt: "Agora, respira. Uma coisa simples."
+      - pt: "O japonês também deixa o plural pro contexto."
+      - pt: "Você já viu algo parecido na primeira lição: いいです servia pra é bom e pra eles são bons, sem mudar nada. Com os nomes é igual: ともだち é amigo, ou amigos. たべもの, comida ou comidas."
+
+  - id: s13
+    type: elicit
+    mode: build
+    purpose: [consciousness, weave]
+    load: 3
+    concepts: {uses: [plural-context, no-future, u-form, taberu, tomodachi, to-with, particles, verb-final, informal, omit-subject, omit-possessive]}
+    register: informal
+    focus: [u-form]
+    context: "Seu pai pergunta se você janta em casa amanhã. Não: você vai comer com uns amigos."
+    prompt:
+      - pt: "Como você responderia pra ele, no informal: vou comer com meus amigos."
+    literal: "amigo com como"
+    expect: ["ともだち と たべる"]
+    accept_with_note:
+      - form: "ともだち と たべるよ"
+        note: "Certo. Com o ponto de exclamação falado, fica um vou sim, com a informação nova bem marcada."
+    scaffold:
+      - prompt:
+          - pt: "Primeiro: com meus amigos. Sem meus, e sem plural."
+        expect: ["ともだち と"]
+      - prompt:
+          - pt: "Agora o comer, no informal."
+        expect: ["ともだち と たべる"]
+    known_errors:
+      - heard: ["ともだち と たべます", "ともだちとたべます"]
+        diagnosis: "usou a forma formal do verbo com o pai"
+        respond: hint
+        say:
+          - pt: "Com o seu pai, nada de ます. No presente, o informal termina num som de u."
+      - heard: ["たべる ともだち と", "たべるともだちと"]
+        diagnosis: "ordem do português: o verbo antes do com os amigos"
+        respond: hint
+        say:
+          - pt: "Tá tudo aí. Só manda o verbo pro fim."
+    hints:
+      - pt: "Amigos, sem plural, a partícula do com, e o comer informal."
+      - pt: "ともだち と, e depois たべる."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Amigos, sem plural nenhum, e o amanhã sem futuro. O contexto faz tudo."
+        - pt: "Exato. ともだち serve pra um amigo ou pra vários."
+
+  - id: s14
+    type: explain
+    info: key
+    purpose: [introduce, weave]
+    load: 2
+    concepts: {new: [nomimono], uses: [tabemono]}
+    say:
+      - pt: "Lembra que たべもの termina em もの, coisa? Coisa de comer. Bebida termina igual. Ouça."
+      - pause: 0.4
+      - ja: "のみもの"
+        slow: true
+      - pause: 0.4
+      - pt: "Coisa de beber: bebida."
+
+  - id: s15
+    type: model
+    purpose: [introduce]
+    load: 1
+    concepts: {uses: [nomimono]}
+    say:
+      - pt: "Repete."
+      - ja: "のみもの"
+    expect: ["のみもの"]
+
+  - id: s16
+    type: elicit
+    mode: build
+    purpose: [consciousness]
+    load: 2
+    concepts: {uses: [nomimono, plural-context, desu, ka, omit-subject]}
+    register: formal
+    focus: [nomimono, ka]
+    context: "Num restaurante chique, o garçom põe na mesa uns copinhos coloridos. Parecem sobremesa, mas você desconfia."
+    prompt:
+      - pt: "Pergunta pro garçom, no formal: são bebidas?"
+    literal: "bebida é?"
+    expect: ["のみものですか"]
+    known_errors:
+      - heard: ["のみものです"]
+        diagnosis: "pergunta formal sem か"
+        respond: hint
+        say:
+          - pt: "Assim você afirma. Pro garçom, a pergunta precisa do ponto de interrogação falado."
+      - heard: ["たべものですか"]
+        diagnosis: "trocou bebida por comida"
+        respond: hint
+        say:
+          - pt: "Assim fica são comidas. Você desconfia que é de beber."
+    hints:
+      - pt: "Bebida, です, e o ponto de interrogação falado. Sem plural."
+      - pt: "のみもの, depois です, depois か."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Sem eles, sem plural. Só bebida, é, e o か."
+        - pt: "Pergunta certinha. A mesma frase serve pra é bebida e pra são bebidas."
+
+  - id: s17
+    type: explain
+    info: key
+    purpose: [introduce, import]
+    load: 2
+    concepts: {new: [mono-derivation], uses: [tabemono, taberu, nomimono, masu-form]}
+    say:
+      - pt: "Agora repara num padrão. たべもの é comida, coisa de comer. たべます é comer."
+      - pt: "O começo é o mesmo. Só o fim muda: もの, coisa, vira ます, o verbo."
+      - pause: 0.4
+      - pt: "Não é regra pra tudo, mas mostra como o japonês monta palavras: um pedaço que quer dizer comer, mais coisa, e você tem comida."
+
+  - id: s18
+    type: elicit
+    mode: derive
+    purpose: [introduce, consciousness]
+    load: 2
+    concepts: {new: [nomu], uses: [mono-derivation, nomimono, masu-form]}
+    register: formal
+    prompt:
+      - pt: "Agora pensa. Comida é たべもの, e comer é たべます. Bebida é のみもの."
+      - pt: "Então como fica o verbo beber, no formal?"
+    expect: ["のみます"]
+    known_errors:
+      - heard: ["のみもの"]
+        diagnosis: "repetiu o nome, bebida, sem trocar o fim"
+        respond: hint
+        say:
+          - pt: "Isso é bebida, a coisa. Pro verbo, troca o fim."
+      - heard: ["たべます"]
+        diagnosis: "disse comer no lugar de beber"
+        respond: hint
+        say:
+          - pt: "Esse é o comer. Faz a mesma troca, mas partindo de bebida."
+    hints:
+      - pt: "Troca o もの do fim por ます."
+      - pt: "O começo de のみもの fica, e no lugar do もの vem ます."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Você descobriu sozinho. Beber, no formal."
+        - pt: "Exato! Trocou a coisa pelo verbo."
+
+  - id: s19
+    type: model
+    purpose: [introduce]
+    load: 1
+    concepts: {uses: [nomu, masu-form]}
+    say:
+      - pt: "Repete comigo."
+      - ja: "のみます"
+    expect: ["のみます"]
+
+  - id: s20
+    type: elicit
+    mode: transform
+    purpose: [consciousness, weave]
+    load: 1
+    concepts: {uses: [mono-derivation, nomu, nomimono]}
+    register: formal
+    prompt:
+      - pt: "Agora, de trás pra frente. Se beber é のみます, como era a palavra bebida? Troca o ます por もの."
+    expect: ["のみもの"]
+    known_errors:
+      - heard: ["たべもの"]
+        diagnosis: "disse comida no lugar de bebida"
+        respond: hint
+        say:
+          - pt: "Essa é a coisa de comer. Parte do beber."
+    hints:
+      - pt: "O começo de のみます fica, e o fim vira もの."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Pra lá e pra cá: coisa de beber, beber."
+        - pt: "Isso mesmo. Duas palavras com o mesmo começo."
+
+  - id: s21
+    type: elicit
+    mode: build
+    purpose: [import, weave]
+    load: 2
+    concepts: {uses: [nomu, masu-form, ka, omit-subject]}
+    register: formal
+    focus: [nomu, ka]
+    context: "Na festa da empresa, você vai servir saquê pra um colega mais velho. Antes, quer saber se ele bebe. Repara: como no nosso você bebe?, em japonês perguntar se alguém bebe costuma querer dizer bebida alcoólica."
+    prompt:
+      - pt: "Pergunta pra ele, no formal: o senhor bebe?"
+    literal: "bebe?"
+    expect: ["のみますか"]
+    known_errors:
+      - heard: ["のみます"]
+        diagnosis: "pergunta formal sem か"
+        respond: hint
+        say:
+          - pt: "Desse jeito é uma afirmação. Falta o ponto de interrogação falado, no fim."
+      - heard: ["のみものですか"]
+        diagnosis: "usou bebida, o nome, no lugar do verbo"
+        respond: hint
+        say:
+          - pt: "Assim fica é bebida. Você quer saber se ele bebe: o verbo, com ます."
+    hints:
+      - pt: "Beber, no formal, e o ponto de interrogação falado. Sem o senhor."
+      - pt: "のみます, e depois か."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Sem o senhor, sem o saquê. Só bebe, e o か."
+        - pt: "Isso. Beber no formal, e a pergunta no fim."
+
+  - id: s22
+    type: elicit
+    mode: build
+    purpose: [weave]
+    load: 4
+    concepts: {uses: [nomu, masu-form, no-future, dare, to-with, particles, verb-final, ka, omit-subject]}
+    register: formal
+    focus: [verb-final, ka]
+    context: "Agora, a frase grande. Sexta-feira, fim do expediente. Um colega de outro setor diz que vai sair pra beber depois do trabalho."
+    prompt:
+      - pt: "Pergunta pra ele, no formal: com quem você vai beber?"
+    literal: "quem com bebe?"
+    expect: ["だれ と のみますか"]
+    scaffold:
+      - prompt:
+          - pt: "Vai por partes. Primeiro: com quem."
+        expect: ["だれ と"]
+      - prompt:
+          - pt: "Agora o beber, formal. Sem nenhum vai."
+        expect: ["だれ と のみます"]
+      - prompt:
+          - pt: "E o que faz virar pergunta, no formal?"
+        expect: ["だれ と のみますか"]
+    known_errors:
+      - heard: ["のみますか だれ と", "のみますかだれと", "のみます だれ と"]
+        diagnosis: "ordem do português: o verbo antes do com quem"
+        respond: hint
+        say:
+          - pt: "As peças tão todas aí. O verbo e o か vão lá pro fim."
+      - heard: ["と だれ のみますか", "とだれのみますか"]
+        diagnosis: "ordem do português: a preposição antes do quem"
+        respond: hint
+        say:
+          - pt: "Falta só mudar uma peça de lugar: a partícula vem depois do quem."
+      - heard: ["だれ と のみます", "だれとのみます"]
+        diagnosis: "pergunta formal sem か"
+        respond: hint
+        say:
+          - pt: "Com um colega de outro setor, a pergunta precisa do ponto de interrogação falado."
+      - heard: ["だれか と のみますか", "だれかとのみますか"]
+        diagnosis: "usou だれか, alguém; virou vai beber com alguém?"
+        respond: hint
+        say:
+          - pt: "Assim é vai beber com alguém? Você quer saber com quem. Sem o か no quem."
+    hints:
+      - pt: "Com quem, o beber formal, e o ponto de interrogação falado no fim."
+      - pt: "だれ と, depois のみます, depois か."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Muito bem! Quem com, bebe, e o か no fim. Pedaço por pedaço."
+        - pt: "Frase inteira, verbo no fim, e nenhum vai. Muito bom."
+
+  - id: s23
+    type: explain
+    info: key
+    purpose: [introduce, import, reset-load]
+    load: 2
+    concepts: {new: [implied-want], uses: [nomu, u-form, nanika, informal]}
+    say:
+      - pt: "Essa frase pode ir embora. Quando precisar, ela aparece de novo."
+      - pause: 0.6
+      - pt: "Beber, no informal, é assim. Ouça."
+      - pause: 0.4
+      - ja: "のむ"
+        slow: true
+      - pause: 0.4
+      - pt: "Cada verbo tem o seu jeito, mas no presente o informal termina num som de u."
+      - pt: "Agora imagina: um amigo chega na sua casa. Você abre a geladeira e diz: bebe alguma coisa? Ele entende quer beber. O japonês oferece igualzinho. Ouça."
+      - pause: 0.4
+      - ja: "なにか のむ？"
+
+  - id: s24
+    type: elicit
+    mode: build
+    purpose: [import, friction]
+    load: 3
+    concepts: {uses: [implied-want, u-form, nomu, nanika, verb-final, informal, omit-subject]}
+    register: informal
+    focus: [u-form, nanika]
+    context: "Seu melhor amigo acabou de chegar na sua casa, depois de uma caminhada no sol. Você vai até a geladeira."
+    prompt:
+      - pt: "Oferece pra ele, no informal: bebe alguma coisa?"
+    literal: "alguma coisa bebe?"
+    expect: ["なにか のむ？"]
+    accept_with_note:
+      - form: "なに のむ？"
+        note: "Certo também, mas aí é o que você vai beber, já contando que ele vai beber. Pra bebe alguma coisa, é com なにか."
+    known_errors:
+      - heard: ["なにか のみますか", "なにかのみますか", "なにか のみます", "なにかのみます"]
+        diagnosis: "usou a forma formal do verbo com o melhor amigo"
+        respond: hint
+        say:
+          - pt: "Hum, isso é pra visita cerimoniosa. Com o seu melhor amigo, o verbo vai sem ます."
+      - heard: ["のむ なにか", "のむなにか"]
+        diagnosis: "ordem do português: o verbo antes do alguma coisa"
+        respond: hint
+        say:
+          - pt: "O beber fecha a frase. Alguma coisa vem antes."
+    hints:
+      - pt: "Alguma coisa, e o beber informal no fim. A voz sobe, e pronto."
+      - pt: "なにか, e depois のむ."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Bebe alguma coisa, e ele já entende o quer."
+        - pt: "Sem ます, sem か, sem quer. Bem de casa."
+
+  - id: s25
+    type: elicit
+    mode: recall
+    purpose: [weave]
+    load: 1
+    concepts: {uses: [ii-refusal, informal]}
+    register: informal
+    context: "Seu amigo não quer nada pra beber. Ele tá bem assim."
+    prompt:
+      - pt: "Como ele recusa, no informal, com uma palavra só?"
+    expect: ["いい"]
+    accept_with_note:
+      - form: "いいです"
+        note: "Certo, mas é o formal. Entre amigos, sem o です."
+    hints:
+      - pt: "Lembra da primeira lição: bom também servia pra recusar."
+      - pt: "A palavra bom, sem です."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Isso. Bom, e quer dizer tô bem, obrigado."
+        - pt: "Uma palavra só, e a recusa tá feita."
+
+  - id: s26
+    type: elicit
+    mode: transform
+    purpose: [weave, mask-repetition]
+    load: 2
+    concepts: {uses: [implied-want, u-form, taberu, nanika, verb-final, informal, omit-subject]}
+    register: informal
+    context: "Ele recusou a bebida. Mas já é hora do almoço, e tem comida na geladeira."
+    prompt:
+      - pt: "Agora oferece comida, no informal: come alguma coisa?"
+    literal: "alguma coisa come?"
+    expect: ["なにか たべる？"]
+    accept_with_note:
+      - form: "なに たべる？"
+        note: "Certo também, mas aí é o que você vai comer, já contando que ele vai comer. Pra come alguma coisa, é com なにか."
+    known_errors:
+      - heard: ["なにか たべますか", "なにかたべますか"]
+        diagnosis: "usou a forma formal do verbo com o amigo"
+        respond: hint
+        say:
+          - pt: "Com amigo, em casa, o verbo vai no informal."
+    hints:
+      - pt: "Igual à oferta da bebida, só que com o comer informal."
+      - pt: "なにか, e depois たべる."
+    feedback:
+      echo: true
+      affirm:
+        - pt: "Trocou só o verbo, e virou outra oferta."
+        - pt: "Isso aí. Come alguma coisa, que no fundo quer dizer quer comer."
+
+  - id: s27
+    type: cue
+    purpose: [cue, weave]
+    load: 1
+    say:
+      - pt: "Por hoje é isso. Todo verbo tem duas caras no presente: no formal, termina em ます. No informal, num som de u. E nenhum dos dois precisa de futuro."
+      - pt: "Uma coisa pra próxima: entre o que se come ou bebe e o verbo, o japonês tem mais uma partícula. Na conversa, ainda mais no informal, ela costuma cair. Na próxima, ela aparece. Até lá."
